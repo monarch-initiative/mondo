@@ -131769,8 +131769,8 @@ subset: otar {source="MONDO:OTAR"}
 subset: rare
 synonym: "Meningitis, Tuberculous" EXACT [NORD:1437] {OMO:0002001="https://w3id.org/information-resource-registry/nord"}
 synonym: "TB meningitis" EXACT [GARD:0007828]
-synonym: "TBM" EXACT ABBREVIATION []
-synonym: "tubercular meningitis" EXACT []
+synonym: "TBM" EXACT ABBREVIATION [MEDGEN:21725]
+synonym: "tubercular meningitis" EXACT [MEDGEN:21725]
 synonym: "tuberculous meningitis" EXACT [ICD10CM:A17.0, MONDO:0044684]
 xref: EFO:1000039 {source="MONDO:equivalentTo", source="MONDO:EFO"}
 xref: GARD:0007828 {source="MONDO:GARD"}
@@ -131789,7 +131789,7 @@ is_a: MONDO:0020010 {source="Orphanet:499004"} ! infectious disorder of the nerv
 intersection_of: MONDO:0018076 ! tuberculosis
 intersection_of: MONDO:0021108 ! meningitis
 intersection_of: disease_has_inflammation_site UBERON:0002360 ! meninx
-intersection_of: disease_has_inflammation_site UBERON:0003889 ! fallopian tube
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10854" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/4239" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/9097" xsd:anyURI
 
