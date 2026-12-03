@@ -5,6 +5,7 @@
 Name | Description
 -- | -- 
 [Monarch Initiative](https://monarchinitiative.org/) | Monarch is a system that allows for cross-species disease discovery, and Mondo was initially developed for the Monarch Initiative and is used for integrating disease data across species. 
+[Atlas Médico](https://atlasmedico.org/) | A free, multilingual medical reference site. Its disease pages show Mondo labels, definitions and relationships, with links to each term.
 [Biolookup](http://biolookup.io/) | The Biolookup Service provides metadata and ontological information about biomedical entities based on their [compact identifiers](https://en.wikipedia.org/wiki/CURIE) (CURIEs).
 [ClinGen](https://clinicalgenome.org/) | ClinGen is a curated database of clinically relevant genes and variants. Mondo is used annotating diseases associated with gene variants.
 [Critcal Path Institute](https://c-path.org/) | An independent nonprofit, public-private partnership with the U.S. Food and Drug Administration (FDA) focused on the medical product development process.
