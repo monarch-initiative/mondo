@@ -49,11 +49,15 @@ Then `mv NORM mondo-edit.obo`. This deduplicates source qualifiers on identical 
 
 NORM does **not** dedupe synonyms across different scopes (e.g. an EXACT and a RELATED with the same text both stay) — handle in Step 5.
 
-## Step 3 — Checkout both terms
+## Step 3 — Locate both stanzas
+
+Steps 4 to 6 edit `src/ontology/mondo-edit.obo` directly, one stanza at a time (see "Edits" in `CLAUDE.md`). Get the line numbers:
 
 ```bash
-obo-checkout.pl src/ontology/mondo-edit.obo MONDO:XXXXXXX MONDO:YYYYYYY
+grep -n -E '^id: MONDO:(XXXXXXX|YYYYYYY)$' src/ontology/mondo-edit.obo
 ```
+
+Read each stanza with offset/limit, never the whole file. Line numbers move after every edit, so grep again before the next Read.
 
 ## Step 4 — Clean up the OBSOLETED term
 
@@ -72,7 +76,7 @@ The obsoleted stanza must contain ONLY the lines below. Delete anything else owl
 
 owltools transfers content but several things need manual attention:
 
-1. **Fix synonym evidence.** owltools added a synonym like `synonym: "<obsoleted name>" EXACT [MONDO:XXXXXXX]`. Replace `MONDO:XXXXXXX` with one of the *transferred* xrefs (e.g. `[Orphanet:NNNNNN]`) — but only if that source actually uses the name. Picking any xref at random fabricates evidence. To confirm: either reuse a citation from the pre-merge obsolete stanza if the same synonym was already cited there, or open the xref at source (`orpha.net/en/disease/detail/NNNNNN`, etc.; for OMIM xrefs follow the OMIM rule in `CLAUDE.md`, never omim.org pages) and check the name appears as a label or synonym. If no transferred xref carries the name, leave `[]` and flag in the Step 8 summary. If the obsoleted name duplicates an existing synonym with a different scope, reconcile manually — pick the correct scope, drop the duplicate.
+1. **Fix synonym evidence.** owltools added a synonym like `synonym: "<obsoleted name>" EXACT [MONDO:XXXXXXX]`. Replace `MONDO:XXXXXXX` with one of the *transferred* xrefs (e.g. `[Orphanet:NNNNNN]`) — but only if that source actually uses the name. Picking any xref at random fabricates evidence. To confirm: either reuse a citation from the pre-merge obsolete stanza if the same synonym was already cited there, or open the xref at source (`orpha.net/en/disease/detail/NNNNNN`, etc.; for OMIM xrefs use the `omim` skill, never omim.org pages) and check the name appears as a label or synonym. If no transferred xref carries the name, leave `[]` and flag in the Step 8 summary. If the obsoleted name duplicates an existing synonym with a different scope, reconcile manually — pick the correct scope, drop the duplicate.
 
 2. **Remove obsoletion-tracking metadata** that came from the obsoleted term:
    - `subset: obsoletion_candidate`
@@ -95,22 +99,17 @@ owltools usually rewires `is_a` children, but does **not** touch references in `
 obo-grep.pl --noheader -r 'MONDO:XXXXXXX' src/ontology/mondo-edit.obo
 ```
 
-For each hit outside the obsoleted stanza itself, checkout that term, repoint the axiom to `MONDO:YYYYYYY`, and check it back in.
+For each hit outside the obsoleted stanza itself, repoint the axiom to `MONDO:YYYYYYY` in that stanza (locate it with `grep -n`, Read with offset/limit, Edit).
 
-## Step 7 — Check in, normalize, run QC
+## Step 7 — Normalize, run QC
 
-1. Check in:
-   ```bash
-   obo-checkin.pl src/ontology/mondo-edit.obo MONDO:XXXXXXX MONDO:YYYYYYY [any rewired children]
-   ```
-
-2. Normalize:
+1. Normalize:
    ```
    make NORM
    ```
    then `mv NORM mondo-edit.obo`.
 
-3. Run targeted QC. The merge-relevant SPARQL checks live under `src/sparql/qc/general/` and `src/sparql/qc/mondo/`. Run them via `robot verify` (this is a body — wrap with `sh run.sh` or docker per the warning at the top of the skill):
+2. Run targeted QC. The merge-relevant SPARQL checks live under `src/sparql/qc/general/` and `src/sparql/qc/mondo/`. Run them via `robot verify` (this is a body — wrap with `sh run.sh` or docker per the warning at the top of the skill):
 
    ```
    robot verify --catalog catalog-v001.xml -i mondo-edit.obo \
