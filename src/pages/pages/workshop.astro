@@ -49,7 +49,7 @@ const inline = (s: string) => md(s).replace(/^<p>|<\/p>$/g, "");
           </ul>
 
           {w.outcome && (
-            <p class="outcome"><Icon name="target" size={18} /><span><strong>Outcome:</strong> {w.outcome}</span></p>
+            <p class="outcome"><Icon name="target" size={18} /><span><strong>Outcome:</strong> <span set:html={inline(w.outcome)} /></span></p>
           )}
 
           {w.resources?.length > 0 && (
@@ -106,6 +106,7 @@ const inline = (s: string) => md(s).replace(/^<p>|<\/p>$/g, "");
 
   .outcome { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0 0 !important; padding: 12px 14px; border-radius: 10px; background: var(--teal-wash); color: var(--ink); font-size: 0.93rem; }
   .outcome .ico { color: var(--teal-deep); margin-top: 2px; }
+  .outcome :global(a) { color: var(--teal-deep); }
 
   .resources { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .res { display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--teal-deep); color: var(--teal-deep); background: #fff; text-decoration: none; font-size: 0.87rem; font-weight: 500; }
