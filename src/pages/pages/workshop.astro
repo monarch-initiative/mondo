@@ -17,6 +17,7 @@ const md = (s: string) =>
     "</p>"
   ).join("");
 const inline = (s: string) => md(s).replace(/^<p>|<\/p>$/g, "");
+// Recordings always lead each workshop's buttons; everything else keeps its order from workshops.yaml.
 ---
 <Page title="Mondo Workshops" eyebrow="Community" intro="Expert workshops that shape how Mondo classifies disease." wide>
   <section class="ws-intro">
@@ -54,7 +55,7 @@ const inline = (s: string) => md(s).replace(/^<p>|<\/p>$/g, "");
 
           {w.resources?.length > 0 && (
             <ul class="resources" aria-label={`Materials for ${w.title}`}>
-              {w.resources.map((r: any) => (
+              {[...w.resources].sort((a: any, b: any) => Number(b.kind === "recording") - Number(a.kind === "recording")).map((r: any) => (
                 <li>
                   <a class={`res res-${r.kind}`} href={r.url}>
                     <Icon name={r.kind === "recording" ? "play" : r.kind} />
