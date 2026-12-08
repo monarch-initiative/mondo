@@ -8,16 +8,16 @@ import { latestReleaseDate } from "../../lib/github-release";
 const released = await latestReleaseDate();
 
 const editions = [
-  { id: "international", name: "International edition", file: "mondo-international.owl", href: "https://purl.obolibrary.org/obo/mondo/mondo-international.owl", fmt: "OWL",
-    desc: "Like the main OWL edition, plus language translations.",
-    note: 'Created in 2025 for the first community-curated translation, <a href="https://github.com/dbcls/mondo-japanese">Japanese</a>, led by Toyofumi Fujiwara and Terue Takatsuki for the <a href="https://dbcls.rois.ac.jp/index-en.html">Database Center for Life Science</a> (DBCLS).' },
-  { id: "rare", name: "Rare disease subset", file: "mondo-rare.owl", href: "https://purl.obolibrary.org/obo/mondo/subsets/mondo-rare.owl", fmt: "OWL",
-    desc: "All human rare diseases, as designated by a rare disease authoritative resource such as GARD, NORD or Orphanet.",
-    note: `Each term records which authority calls it rare (<code>gard_rare</code>, <code>nord_rare</code>, <code>orphanet_rare</code>). <a href="${url("/pages/rare-disease/")}">More on rare diseases in Mondo</a>.` },
   { name: "OBO-format edition", file: "mondo.obo", href: "https://purl.obolibrary.org/obo/mondo.obo", fmt: "OBO",
     desc: "As OWL, but omits equivalence axioms. xrefs can be used as a proxy for equivalence. Uses Mondo IDs." },
   { name: "JSON edition", file: "mondo.json", href: "https://purl.obolibrary.org/obo/mondo.json", fmt: "JSON",
     desc: "Equivalent to the OWL edition." },
+  { id: "rare", name: "Rare disease subset", file: "mondo-rare.owl", href: "https://purl.obolibrary.org/obo/mondo/subsets/mondo-rare.owl", fmt: "OWL",
+    desc: "All human rare diseases, as designated by a rare disease authoritative resource such as GARD, NORD or Orphanet.",
+    note: `Each term records which authority calls it rare (<code>gard_rare</code>, <code>nord_rare</code>, <code>orphanet_rare</code>). <a href="${url("/pages/rare-disease/")}">More on rare diseases in Mondo</a>.` },
+  { id: "international", name: "International edition", file: "mondo-international.owl", href: "https://purl.obolibrary.org/obo/mondo/mondo-international.owl", fmt: "OWL",
+    desc: "Like the main OWL edition, plus language translations.",
+    note: 'Created in 2025 for the first community-curated translation, <a href="https://github.com/dbcls/mondo-japanese">Japanese</a>, led by Toyofumi Fujiwara and Terue Takatsuki for the <a href="https://dbcls.rois.ac.jp/index-en.html">Database Center for Life Science</a> (DBCLS).' },
 ];
 
 const viewers = [
