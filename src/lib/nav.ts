@@ -25,7 +25,7 @@ export const nav: NavItem[] = [
   {
     label: "Community",
     children: [
-      { label: "Community Calls", href: "/pages/community-calls/", blurb: "Monthly community use-case talks" },
+      { label: "Community Calls", href: "/pages/community-calls/", blurb: "Community use-case talks" },
       { label: "Workshops", href: "/pages/workshop/", blurb: "Expert workshops, reports and recordings" },
       { label: "Contribute", href: "/pages/contributors/", blurb: "Ways to get involved, and thanks to our contributors" },
     ],
