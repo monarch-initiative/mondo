@@ -1,6 +1,5 @@
 ---
 import Page from "../../layouts/Page.astro";
-import Icon from "../../components/Icon.astro";
 import { loadYaml } from "../../lib/data";
 
 const talks = loadYaml<any[]>("presentations.yaml");
@@ -21,11 +20,11 @@ const kind = (t: any) => (/poster/i.test(t.type) ? "Poster" : /keynote/i.test(t.
         {talks.filter((t) => t.year === y).map((t) => (
           <article class="card talk" data-kind={kind(t)}>
             <span class="pill alt">{t.type}</span>
-            <h3>{t.url ? <a href={t.url}>{t.title}</a> : t.title}</h3>
+            <h3>{t.url ? <a href={t.url} target="_blank" rel="noopener">{t.title}<span class="sr"> (opens in a new tab)</span></a> : t.title}</h3>
             <p class="who">{t.who}</p>
             <p class="event">{t.event}{t.date ? ` · ${t.date}` : ""}</p>
             {t.extra && (
-              <p class="extra">{t.extra.map((e: any) => <a href={e.url}>{e.label} <Icon name="external" size={14} /></a>)}</p>
+              <p class="extra">{t.extra.map((e: any) => <a href={e.url} target="_blank" rel="noopener">{e.label}<span class="sr"> (opens in a new tab)</span></a>)}</p>
             )}
           </article>
         ))}
@@ -47,8 +46,9 @@ const kind = (t: any) => (/poster/i.test(t.type) ? "Poster" : /keynote/i.test(t.
   @media (max-width: 560px) { .talks { grid-template-columns: 1fr; } }
   .year-block h2 { font-size: 1.3rem; color: var(--teal-deep); margin: 0 0 14px; }
   .talk h3 { font-size: 1.02rem; margin: 10px 0 6px; font-weight: 500; }
-  .talk h3 a { color: var(--ink); text-decoration: none; }
-  .talk h3 a:hover { color: var(--teal-deep); text-decoration: underline; }
+  .talk h3 a { color: var(--teal-deep); text-decoration: underline; text-underline-offset: 2px; }
+  .talk h3 a:hover { color: var(--band-deep); text-decoration-thickness: 2px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .who { font-size: 0.9rem; color: var(--ink); }
   .event { font-size: 0.86rem; color: var(--ink-muted); margin-top: 4px !important; }
   .extra { margin-top: 10px !important; display: flex; gap: 14px; font-size: 0.88rem; }
