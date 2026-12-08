@@ -2,7 +2,7 @@
 layout: ../../layouts/Page.astro
 title: Rare Diseases and Mondo
 eyebrow: Rare Diseases
-intro: An estimated 300 million people worldwide live with a rare disease. Mondo brings together the world's rare disease resources to help shorten diagnostic odysseys.
+intro: An estimated 300 million people worldwide live with a rare disease. Mondo brings together rare disease resources to help shorten diagnostic odysseys.
 ---
 
 ## The Global Challenge of Rare Diseases
