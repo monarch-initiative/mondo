@@ -8,7 +8,7 @@ export default defineConfig({
   // Keep old links working after the reorganization.
   redirects: {
     "/pages/resources": "/pages/publications/",
-    "/pages/about": "/",
+    "/pages/about": "/pages/what-is-mondo/",
     "/pages/outreach-calls": "/pages/community-calls/",
     // Pages retired in the redesign.
     "/pages/editors": "/pages/contributors/",
