@@ -37,6 +37,13 @@ export const nav: NavItem[] = [
       { label: "Presentations", href: "/pages/presentations/", blurb: "Talks, keynotes and posters" },
     ],
   },
+  {
+    label: "Learn More",
+    children: [
+      { label: "What is Mondo?", href: "/pages/what-is-mondo/" },
+      { label: "Training Materials", href: "/pages/training-materials/" },
+    ],
+  },
 ];
 
 // Footer columns mirror the top navigation: one column for the top-level pages,
