@@ -76,12 +76,14 @@ const citation = `${c.authors}. ${c.title}. ${c.venue}. ${c.year}. https://doi.o
   .doi { margin: 2px 0 0; font-size: 0.88rem; overflow-wrap: anywhere; }
   .doi a { color: var(--teal-deep); }
   .tabs-wrap { padding: 44px 0 72px; }
-  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
-  .tabs [role="tab"] { font: inherit; font-weight: 600; font-size: 1.05rem; color: var(--ink-soft); background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; padding: 10px 16px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
-  .tabs [role="tab"]:hover { color: var(--ink); }
-  .tabs [role="tab"][aria-selected="true"] { color: var(--teal-deep); border-bottom-color: var(--teal-deep); }
-  .tabs [role="tab"]:focus-visible { outline: 3px solid var(--teal-deep); outline-offset: -3px; border-radius: 4px 4px 0 0; }
-  .tabs .n { font-size: 0.8rem; font-weight: 500; background: var(--teal-wash); color: var(--teal-deep); border-radius: 999px; padding: 1px 8px; }
+  /* Tabs: a row of large pill buttons, with the open tab filled in, like the Presentations filters. */
+  .tabs { display: flex; flex-wrap: wrap; gap: 10px; padding-bottom: 18px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+  .tabs [role="tab"] { font: inherit; font-weight: 600; font-size: 1.05rem; color: var(--teal-deep); background: #fff; border: 2px solid var(--teal-deep); border-radius: 999px; padding: 8px 20px; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; }
+  .tabs [role="tab"]:hover { background: var(--teal-wash); }
+  .tabs [role="tab"][aria-selected="true"] { background: var(--teal-deep); color: #fff; }
+  .tabs [role="tab"]:focus-visible { outline: 3px solid var(--teal-deep); outline-offset: 3px; }
+  .tabs .n { font-size: 0.8rem; font-weight: 600; background: var(--teal-wash); color: var(--teal-deep); border-radius: 999px; padding: 1px 9px; }
+  .tabs [aria-selected="true"] .n { background: #fff; }
   .panel-title { font-size: 1.5rem; margin: 0 0 4px; }
   .panel + .panel { margin-top: 40px; }
   /* With tabs active, the tab label replaces the visible panel heading. */
