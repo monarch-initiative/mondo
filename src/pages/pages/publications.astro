@@ -52,14 +52,17 @@ const citation = `${c.authors}. ${c.title}. ${c.venue}. ${c.year}. https://doi.o
 
     <div class="panel" id="blogs" role="tabpanel" aria-labelledby="tab-blogs">
       <h2 class="panel-title">Blogs</h2>
-      <ul class="blogs">
+      <ol class="pubs">
         {blogs.map((b: any) => (
           <li>
-            <a href={b.url}>{b.title}</a>
-            <span>{b.authors}{b.date ? ` · ${b.date}` : ""}</span>
+            <span class="year">{b.date ? String(b.date).slice(-4) : ""}</span>
+            <div>
+              <h3><a href={b.url}>{b.title}</a></h3>
+              <p class="authors">{b.authors}{b.date ? ` · ${b.date}` : ""}</p>
+            </div>
           </li>
         ))}
-      </ul>
+      </ol>
     </div>
   </section>
 </Page>
@@ -96,11 +99,10 @@ const citation = `${c.authors}. ${c.title}. ${c.venue}. ${c.year}. https://doi.o
   .pubs h3 { font-size: 1rem; margin: 0; font-weight: 500; }
   .pubs h3 a { color: var(--ink); text-decoration: none; }
   .pubs h3 a:hover { color: var(--teal-deep); text-decoration: underline; }
+  /* Blog titles are teal, underlined links. */
+  #blogs .pubs h3 a { color: var(--teal-deep); text-decoration: underline; text-underline-offset: 2px; }
+  #blogs .pubs h3 a:hover { color: var(--band-deep); text-decoration-thickness: 2px; }
   .authors { font-size: 0.88rem; color: var(--ink-muted); margin: 6px 0 0; }
-  .blogs { list-style: none; margin: 0; padding: 0; }
-  .blogs li { padding: 14px 0; border-bottom: 1px solid var(--line); }
-  .blogs a { font-weight: 500; }
-  .blogs span { display: block; font-size: 0.86rem; color: var(--ink-muted); }
 </style>
 
 <script>
