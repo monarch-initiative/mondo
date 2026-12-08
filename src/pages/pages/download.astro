@@ -3,6 +3,9 @@ import Page from "../../layouts/Page.astro";
 import Icon from "../../components/Icon.astro";
 import { url } from "../../lib/data";
 import { GOVERNANCE_LIVE, governance } from "../../lib/governance";
+import { latestReleaseDate } from "../../lib/github-release";
+
+const released = await latestReleaseDate();
 
 const editions = [
   { id: "international", name: "International edition", file: "mondo-international.owl", href: "https://purl.obolibrary.org/obo/mondo/mondo-international.owl", fmt: "OWL",
@@ -39,6 +42,7 @@ const viewers = [
         <Icon name="github" size={18} /> Latest release on GitHub
       </a>
     </div>
+    {released && <p class="released">Latest Mondo Release: <strong>{released}</strong></p>}
   </section>
 
   <section class="block" aria-labelledby="editions">
@@ -97,6 +101,8 @@ const viewers = [
   .hero-dl .eyebrow { color: var(--teal-deep); margin-bottom: 6px; }
   .hero-actions { display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
   .hero-actions .btn { justify-content: center; }
+  .hero-dl .released { grid-column: 1 / -1; max-width: none; padding-top: 16px; border-top: 1px solid var(--teal-mist); color: var(--ink); }
+  .hero-dl .released strong { color: var(--teal-deep); }
   .btn.big { padding: 14px 26px; font-size: 1rem; }
   .hero-actions .btn-solid { background: var(--teal-deep); }
   .hero-actions .btn-solid:hover { background: #003d43; }
