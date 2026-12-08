@@ -95327,7 +95327,7 @@ property_value: curated_content_resource "https://www.malacards.org/card/herpeti
 [Term]
 id: MONDO:0004617
 name: recurrent hypersomnia
-def: "A hypersomnia characterized by recurring episodes of hypersomnolence during normal waking hours that may impair cognitive functioning. Its clinical forms include Kleine-Levin syndrome, Kleine-Levin syndrome without compulsive eating, menstrual-related hypersomnia, and recurrent hypersomnia with comorbidity, where excessive somnolence can be attributed to a known cause (e.g. an organic insult of the central nervous system such as traumatic brain injury)." [DOID:8619, MESH:D006970, PMID:20970360, PMID:23499199]
+def: "Disorders characterized by hypersomnolence during normal waking hours that may impair cognitive functioning. Subtypes include primary hypersomnia disorders (e.g., idiopathic hypersomnolence; narcolepsy; and kleine-levin syndrome) and secondary hypersomnia disorders where excessive somnolence can be attributed to a known cause (e.g., drug affect, mental disorders, and sleep apnea syndrome). (From J Neurol Sci 1998 Jan 8;153(2):192-202; Thorpy, Principles and Practice of Sleep Medicine, 2nd ed, p320)" [MESH:D006970]
 subset: doid {source="DOID:8619"}
 xref: DOID:8619 {source="MONDO:equivalentTo"}
 xref: ICD10CM:G47.13 {source="MONDO:equivalentTo", source="DOID:8619"}
@@ -95337,9 +95337,7 @@ xref: MESH:D006970 {source="DOID:8619"}
 xref: SCTID:426451004 {source="MONDO:equivalentTo", source="DOID:8619"}
 xref: UMLS:C0751226 {source="MEDGEN:155520", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 is_a: MONDO:0003406 {source="DOID:8619", source="ICD10CM:G47.13", source="ICD10CM:G47.13/inferred"} ! sleep-wake disorder
-is_a: MONDO:0005466 {source="ICD10CM:G47.13", source="PMID:20970360"} ! hypersomnia
 property_value: curated_content_resource "https://www.malacards.org/card/recurrent_hypersomnia" xsd:anyURI {source="MONDO:MalaCards"}
-property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10876" xsd:anyURI
 
 [Term]
 id: MONDO:0004618
