@@ -58,6 +58,8 @@ This means:
 | **[Orphanet](https://www.orpha.net/)** | European reference for rare diseases; comprehensive disease descriptions, diagnostic tests, orphan drug data | `orphanet_rare` |
 | **[GARD](https://rarediseases.info.nih.gov/)** | NIH's Genetic and Rare Diseases Information Center; patient-friendly information for US audiences | `gard_rare` |
 | **[NORD](https://rarediseases.org/)** | National Organization for Rare Disorders; patient advocacy, education, and research support | `nord_rare` |
+| **[DO](https://disease-ontology.org/)** | Human Disease Ontology; diseases it designates as rare | `doid_rare` |
+| **[NCIt](https://ncithesaurus.nci.nih.gov/)** | National Cancer Institute Thesaurus; diseases it designates as rare | `ncit_rare` |
 | **Literature** | Diseases reported as rare in peer-reviewed publications but not yet in authoritative lists | `mondo_rare` |
 | **Ontology inference** | Children of rare disease terms inherit the "rare" designation | `inferred_rare` |
 
@@ -109,7 +111,7 @@ Filter where in_subset contains "gard_rare" OR "nord_rare"
 Each rare disease term in Mondo has:
 
 - **`rare`**: Present on ALL terms in the rare disease subset (union of all sources)
-- **`orphanet_rare`**, **`gard_rare`**, **`nord_rare`**: Indicates the specific authority
+- **`orphanet_rare`**, **`gard_rare`**, **`nord_rare`**, **`doid_rare`**, **`ncit_rare`**: Indicates the specific authority
 - **`mondo_rare`**: Manually curated from literature (community-reported)
 - **`inferred_rare`**: Inherited from a parent term that is rare
 - **`rare_grouping`**: Parent terms included for classification context (not themselves rare diseases)
