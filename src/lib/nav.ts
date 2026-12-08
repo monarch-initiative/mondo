@@ -40,8 +40,8 @@ export const nav: NavItem[] = [
   {
     label: "Learn More",
     children: [
-      { label: "What is Mondo?", href: "/pages/what-is-mondo/" },
-      { label: "Training Materials", href: "/pages/training-materials/" },
+      { label: "What is Mondo?", href: "/pages/what-is-mondo/", blurb: "An introduction to Mondo and why it exists" },
+      { label: "Training Materials", href: "/pages/training-materials/", blurb: "Materials for learning to use Mondo" },
     ],
   },
 ];
