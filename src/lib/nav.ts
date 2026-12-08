@@ -12,7 +12,6 @@ export const nav: NavItem[] = [
     label: "About",
     children: [
       { label: "Sources", href: "/pages/sources/", blurb: "Resources Mondo integrates and aligns with" },
-      { label: "Who Uses Mondo", href: "/pages/users/", blurb: "Organizations building on Mondo" },
       { label: "Team", href: "/pages/team/", blurb: "The people who build and maintain Mondo" },
       { label: "Funding", href: "/pages/funding/", blurb: "Grants that support Mondo" },
       // Hidden until the governance site is published (see src/lib/governance.ts).

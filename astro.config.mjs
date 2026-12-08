@@ -16,5 +16,6 @@ export default defineConfig({
     "/pages/analysis": "/pages/rare-disease/",
     "/pages/disease-naming": "/pages/publications/",
     "/pages/howToMakeAGoodTermRequest": "/pages/contributors/",
+    "/pages/users": "/",
   },
 });

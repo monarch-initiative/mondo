@@ -21,7 +21,6 @@ Most updates are a single entry in a YAML (a plain-text data format) file. No HT
 | Community calls | `src/data/community-calls.yaml` (add new calls at the top) |
 | Publications and blogs | `src/data/publications.yaml` |
 | Presentations and posters | `src/data/presentations.yaml` |
-| Who uses Mondo | `src/data/users.yaml` |
 | Sources (also drives the homepage ring diagram) | `src/data/sources.yaml` |
 | Homepage stats and charts | `src/data/stats.md` (see below) |
 | Workshops | `src/data/workshops.yaml` |
