@@ -4,12 +4,14 @@ import NetBg from "../components/NetBg.astro";
 import SchematicHub from "../components/SchematicHub.astro";
 import DiseaseBars from "../components/DiseaseBars.astro";
 import { loadStats, loadYaml, fmt, url } from "../lib/data";
+import { latestReleaseDate } from "../lib/github-release";
 
 const { metrics } = loadStats();
 const get = (label: string) => metrics.find((r) => r.label.toLowerCase() === label.toLowerCase())?.count ?? 0;
 const synRows = metrics.filter((m) => /synonyms$/i.test(m.label));
 const synonyms = synRows.reduce((a, m) => a + m.count, 0);
 const defs = get("Term definitions");
+const released = await latestReleaseDate();
 
 // "Happening now" callouts. The workshop and paper come from the data files, so they stay current.
 const workshop = loadYaml<any[]>("workshops.yaml")[0];
@@ -80,7 +82,7 @@ const callouts = [
     <div class="container">
       <p class="eyebrow">What's inside</p>
       <h2>Disease coverage</h2>
-      <p class="lede">Counts from the latest release. See every release and its statistics on <a href="https://github.com/monarch-initiative/mondo/releases/latest">GitHub</a>.</p>
+      <p class="lede wide">Counts from the latest release{released && <>, <strong class="date">{released}</strong></>}. See every release and its statistics on <a href="https://github.com/monarch-initiative/mondo/releases/latest">GitHub</a>.</p>
       <div class="coverage">
         <div class="panel"><DiseaseBars /></div>
         <div class="panel richness">
@@ -145,6 +147,8 @@ const callouts = [
 
   .coverage { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: start; }
   @media (max-width: 900px) { .coverage { grid-template-columns: 1fr; } }
+  .section .lede.wide { max-width: 840px; }
+  .lede .date { color: var(--teal-deep); font-weight: 600; }
   .panel { background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 24px; }
   .richness h3 { margin: 0 0 8px; font-size: 1.1rem; }
   .richness .big { font-size: 1rem; margin: 10px 0; }
