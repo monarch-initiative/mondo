@@ -2,6 +2,7 @@
 layout: ../../layouts/Page.astro
 title: "What is Mondo?"
 eyebrow: Learn More
+toc: true
 intro: The Mondo Disease Ontology (Mondo) aims to harmonize disease definitions, with a particular focus on rare diseases.
 ---
 

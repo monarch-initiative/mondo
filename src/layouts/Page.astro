@@ -1,10 +1,16 @@
 ---
 // Layout for inner pages, including Markdown pages (set `layout:` in frontmatter).
+// Add `toc: true` to get an "On this page" menu of the page's main (h2) sections, which stays in view
+// on the left as you scroll on wide screens. Markdown pages get their headings automatically;
+// .astro pages pass `headings={[{ depth: 2, slug, text }]}` and give each h2 the matching id.
 import Base from "./Base.astro";
 import NetBg from "../components/NetBg.astro";
 
 const fm = Astro.props.frontmatter ?? Astro.props;
-const { title, eyebrow, intro, wide = false } = fm;
+const { title, eyebrow, intro, wide = false, toc = false } = fm;
+const sections: { slug: string; text: string }[] = toc
+  ? (Astro.props.headings ?? []).filter((h: { depth: number }) => h.depth === 2)
+  : [];
 ---
 <Base title={title} description={intro}>
   <section class="page-hero">
@@ -15,9 +21,23 @@ const { title, eyebrow, intro, wide = false } = fm;
       {intro && <p>{intro}</p>}
     </div>
   </section>
-  <div class={wide ? "container page-body" : "prose"}>
-    <slot />
-  </div>
+  {sections.length ? (
+    <div class:list={["container with-toc", { wide }]}>
+      <nav class="toc" aria-labelledby="toc-heading">
+        <h2 id="toc-heading">On this page</h2>
+        <ul>
+          {sections.map((s) => <li><a href={`#${s.slug}`}>{s.text}</a></li>)}
+        </ul>
+      </nav>
+      <div class={wide ? "toc-body" : "prose"}>
+        <slot />
+      </div>
+    </div>
+  ) : (
+    <div class={wide ? "container page-body" : "prose"}>
+      <slot />
+    </div>
+  )}
 </Base>
 
 <script>
@@ -29,4 +49,46 @@ const { title, eyebrow, intro, wide = false } = fm;
     t.replaceWith(w);
     w.appendChild(t);
   });
+
+  // Mark the section you're reading in the "On this page" menu.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>(".toc a")];
+  if (links.length) {
+    const targets = links
+      .map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))))
+      .filter((el): el is HTMLElement => !!el);
+    const update = () => {
+      // The current section is the last one whose heading has scrolled past the top of the window.
+      let current = targets[0];
+      for (const t of targets) if (t.getBoundingClientRect().top <= 120) current = t;
+      // At the very bottom, short last sections never reach the top, so mark the last one.
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) current = targets[targets.length - 1];
+      links.forEach((a) => {
+        if (a.hash.slice(1) === current?.id) a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
+      });
+    };
+    addEventListener("scroll", update, { passive: true });
+    update();
+  }
 </script>
+
+<style>
+  .with-toc { display: grid; grid-template-columns: 220px minmax(0, 860px); gap: 48px; justify-content: center; }
+  .with-toc .prose { margin: 0; padding-left: 0; padding-right: 0; }
+  .with-toc.wide { grid-template-columns: 220px minmax(0, 1fr); }
+  /* Card grids lose a column to make room for the menu. */
+  @media (min-width: 1025px) { .toc-body :global(.grid-cols-4) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .toc { position: sticky; top: 92px; align-self: start; max-height: calc(100vh - 112px); overflow-y: auto; padding: 48px 0 24px; }
+  .toc h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); margin: 0 0 10px; }
+  .toc ul { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+  .toc a { display: block; padding: 6px 12px; margin-left: -2px; border-left: 2px solid transparent; color: var(--ink-soft); text-decoration: none; font-size: 0.9rem; line-height: 1.35; }
+  .toc a:hover { color: var(--teal-deep); text-decoration: underline; }
+  .toc a:focus-visible { outline: 3px solid var(--teal-deep); outline-offset: 2px; }
+  .toc a[aria-current] { color: var(--teal-deep); font-weight: 600; border-left-color: var(--teal-deep); }
+  /* On smaller screens there's no room beside the text, so the menu is left out. */
+  @media (max-width: 1024px) {
+    .with-toc { display: block; }
+    .with-toc .prose { margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+    .toc { display: none; }
+  }
+</style>

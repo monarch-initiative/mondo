@@ -5,11 +5,13 @@ import { loadYaml } from "../../lib/data";
 const sources = loadYaml<any[]>("sources.yaml");
 const roles = ["Source", "xref/Alignments", "linkouts"];
 const label: Record<string, string> = { Source: "Sources merged into Mondo", "xref/Alignments": "Cross-references and alignments", linkouts: "Linkouts" };
+const slug = (r: string) => label[r].toLowerCase().replace(/[^a-z]+/g, "-");
+const headings = roles.map((r) => ({ depth: 2, slug: slug(r), text: label[r] }));
 ---
-<Page title="Sources" eyebrow="About" intro="Mondo uses the following ontologies and resources as sources, or for cross-references (xrefs) and alignments." wide>
+<Page title="Sources" eyebrow="About" intro="Mondo uses the following ontologies and resources as sources, or for cross-references (xrefs) and alignments." wide toc headings={headings}>
   {roles.map((r) => (
     <section class="role">
-      <h2>{label[r]} <span>{sources.filter((s) => s.role === r).length}</span></h2>
+      <h2 id={slug(r)}>{label[r]} <span>{sources.filter((s) => s.role === r).length}</span></h2>
       <div class="grid grid-cols-4">
         {sources.filter((s) => s.role === r).map((s) => s.url ? (
             <a class="card src" href={s.url}>
