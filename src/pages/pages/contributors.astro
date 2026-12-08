@@ -48,7 +48,8 @@ const actions = [...governance.routes]
 
   <section class="thanks" aria-labelledby="thanks">
     <h2 id="thanks">Thank you for contributing</h2>
-    <p>Mondo is built by hundreds of people who request terms, report issues, share expertise and write code. We appreciate every one of you.</p>
+    <p>Mondo is built by hundreds of people who request terms, report issues, share expertise and write code.</p>
+    <p>We appreciate every one of you.</p>
   </section>
   <section class="team-band" aria-labelledby="team">
     <div>
@@ -63,9 +64,9 @@ const actions = [...governance.routes]
 <style>
   .block { padding: 48px 0 0; }
   .block h2, .team-band h2, .thanks h2 { font-size: 1.4rem; margin: 0 0 6px; }
-  .lede-sm { margin: 0 0 18px; max-width: 65ch; }
   .block-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; margin: 0 0 6px; }
   .block-head h2 { margin: 0; }
+  .lede-sm { margin: 0 0 18px; max-width: 65ch; }
   .fine { font-size: 0.9rem; color: var(--ink-soft); margin: 14px 0 0; }
   .fine a { color: var(--teal-deep); }
 
@@ -83,7 +84,8 @@ const actions = [...governance.routes]
   .team-band { margin: 0 0 72px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; padding: 22px 26px; border-radius: var(--radius-lg); background: var(--teal-wash); }
   .team-band p { margin: 0; }
   .thanks { margin: 40px 0 24px; padding: 22px 26px; border-left: 4px solid var(--teal-deep); border-radius: 0 var(--radius-lg) var(--radius-lg) 0; background: #fff; border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .thanks p { margin: 0; max-width: 65ch; }
+  .thanks p { margin: 0; text-wrap: pretty; }
+  .thanks p + p { margin-top: 4px; }
   .btn-team { display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border-radius: 999px; background: var(--teal-deep); color: #fff; text-decoration: none; font-weight: 500; }
   .btn-team:hover { background: #003d43; color: #fff; }
   .btn-team:focus-visible { outline: 3px solid var(--teal-deep); outline-offset: 3px; }
