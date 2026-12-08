@@ -28,12 +28,12 @@ const actions = [...governance.routes]
       {actions.map((a) => (
         <li>
           {a.href ? (
-            <a class="card" href={a.href}>
+            <a class="route" href={a.href}>
               <span class="a-label">{a.label}</span>
               <span class="a-blurb">{a.blurb}</span>
             </a>
           ) : (
-            <div class="card">
+            <div class="route">
               <span class="a-label">{a.label}</span>
               <span class="a-blurb">{a.blurb}</span>
             </div>
@@ -73,9 +73,9 @@ const actions = [...governance.routes]
   .actions { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   @media (max-width: 900px) { .actions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 560px) { .actions { grid-template-columns: 1fr; } }
-  .actions .card { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: #fff; text-decoration: none; color: var(--ink); }
+  .actions .route { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: #fff; text-decoration: none; color: var(--ink); }
   .actions a .a-label { text-decoration: underline; text-underline-offset: 2px; }
-  div.card .a-label { color: var(--ink); }
+  div.route .a-label { color: var(--ink); }
   .actions a:hover { border-color: var(--teal-deep); }
   .actions a:focus-visible { outline: 3px solid var(--teal-deep); outline-offset: 2px; }
   .a-label { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 600; color: var(--teal-deep); }
