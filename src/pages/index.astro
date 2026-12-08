@@ -133,7 +133,8 @@ const callouts = [
   .hero-meta { margin: 20px 0 0; font-size: 0.9rem; color: var(--on-band); }
   .hero-meta a { color: #fff; }
   .hero-visual { max-width: 460px; justify-self: center; width: 100%; }
-  @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } .hero-visual { max-width: 360px; } }
+  /* On smaller screens the schematic is decorative clutter, so the hero shows the heading and buttons only. */
+  @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } .hero-visual { display: none; } }
 
   .now { position: relative; margin-top: 48px; }
   .join { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; background: #fff; color: var(--ink); border-radius: 4px; padding: 20px 22px; margin-bottom: 14px; }
