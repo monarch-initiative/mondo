@@ -28,7 +28,7 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          # Raises the GitHub API rate limit for pulling repo contributors onto the Contribute page.
+          # Raises the GitHub API rate limit for reading the latest Mondo release date.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/upload-pages-artifact@v5
         with:
