@@ -4,7 +4,7 @@ import { nav, footerLinks } from "../lib/nav";
 import { url } from "../lib/data";
 
 interface Props { title?: string; description?: string }
-const { title, description = "The Mondo Disease Ontology harmonizes disease definitions across the world. Open, community-driven and free to use." } = Astro.props;
+const { title, description = "The Mondo Disease Ontology harmonizes disease definitions. Open, community-driven and free to use." } = Astro.props;
 const fullTitle = title ? `${title} | Mondo Disease Ontology` : "Mondo Disease Ontology";
 const here = Astro.url.pathname.replace(/\/?$/, "/");
 const isCurrent = (href?: string) => !!href && url(href) === here;
