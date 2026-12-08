@@ -11,13 +11,19 @@ const label: Record<string, string> = { Source: "Sources merged into Mondo", "xr
     <section class="role">
       <h2>{label[r]} <span>{sources.filter((s) => s.role === r).length}</span></h2>
       <div class="grid grid-cols-4">
-        {sources.filter((s) => s.role === r).map((s) => (
-          <a class="card src" href={s.url}>
-            <h3>{s.name}</h3>
-            <p>{s.prefix.split(",").map((p: string) => <code>{p.trim()}</code>)}</p>
-            {s.historic && <span class="pill">Historic</span>}
-          </a>
-        ))}
+        {sources.filter((s) => s.role === r).map((s) => s.url ? (
+            <a class="card src" href={s.url}>
+              <h3>{s.name}</h3>
+              <p>{s.prefix.split(",").map((p: string) => <code>{p.trim()}</code>)}</p>
+              {s.historic && <span class="pill">Historic</span>}
+            </a>
+          ) : (
+            <div class="card src">
+              <h3>{s.name}</h3>
+              <p>{s.prefix.split(",").map((p: string) => <code>{p.trim()}</code>)}</p>
+              {s.historic && <span class="pill">Historic</span>}
+            </div>
+          ))}
       </div>
     </section>
   ))}
