@@ -17,7 +17,8 @@ const citation = `${c.authors}. ${c.title}. ${c.venue}. ${c.year}. https://doi.o
     <div>
       <span class="pill alt">How to cite Mondo</span>
       <h2><a href={c.url}>{c.title}</a></h2>
-      <p class="venue"><em>{c.venue}</em> ({c.year}) · doi:{c.doi}</p>
+      <p class="venue"><em>{c.venue}</em> ({c.year})</p>
+      <p class="doi"><a href={`https://doi.org/${c.doi}`}>https://doi.org/{c.doi}</a></p>
       <Authors authors={c.authors} show={8} />
     </div>
     <div class="cite-actions">
@@ -41,6 +42,7 @@ const citation = `${c.authors}. ${c.title}. ${c.venue}. ${c.year}. https://doi.o
             <div>
               <h3><a href={p.url}>{p.title}</a></h3>
               <p class="venue"><em>{p.venue}</em></p>
+              {p.doi && <p class="doi"><a href={`https://doi.org/${p.doi}`}>https://doi.org/{p.doi}</a></p>}
               <Authors authors={p.authors} />
             </div>
           </li>
@@ -71,6 +73,8 @@ const citation = `${c.authors}. ${c.title}. ${c.venue}. ${c.year}. https://doi.o
   .cite-actions button { font: inherit; cursor: pointer; background: none; }
   @media (max-width: 760px) { .cite { grid-template-columns: 1fr; } .cite-actions { flex-direction: row; flex-wrap: wrap; } }
   .venue { margin: 2px 0 0; font-size: 0.92rem; }
+  .doi { margin: 2px 0 0; font-size: 0.88rem; overflow-wrap: anywhere; }
+  .doi a { color: var(--teal-deep); }
   .tabs-wrap { padding: 44px 0 72px; }
   .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
   .tabs [role="tab"] { font: inherit; font-weight: 600; font-size: 1.05rem; color: var(--ink-soft); background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; padding: 10px 16px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
