@@ -17,10 +17,10 @@ const pubs = loadYaml<any>("publications.yaml");
 const journal = String(pubs.cite.venue).split(",")[0];
 const callouts = [
   {
-    tag: "Workshop",
-    title: `${workshop.title} ${String(workshop.date).slice(0, 4)}`,
-    text: `${workshop.summary} See the workshop page for dates, the agenda and how to join.`,
-    href: url(`/pages/workshop/#${workshop.id}`),
+    tag: "Get involved",
+    title: "Join the Community",
+    text: "Request a term, report an issue or lend your expertise. Everyone is welcome to contribute.",
+    href: url("/pages/contributors/"),
     wide: true,
   },
   {
@@ -36,10 +36,10 @@ const callouts = [
     href: url("/pages/sources/"),
   },
   {
-    tag: "Get involved",
-    title: "Contribute to Mondo",
-    text: "Request a term, report an issue or lend your expertise. Everyone is welcome to contribute.",
-    href: url("/pages/contributors/"),
+    tag: "Workshop",
+    title: `${workshop.title} ${String(workshop.date).slice(0, 4)}`,
+    text: `${workshop.summary} See the workshop page for dates, the agenda and how to join.`,
+    href: url(`/pages/workshop/#${workshop.id}`),
     full: true,
   },
 ];
