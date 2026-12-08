@@ -3,18 +3,22 @@ import Page from "../../layouts/Page.astro";
 import { url } from "../../lib/data";
 import { GOVERNANCE_LIVE, governance } from "../../lib/governance";
 
-// Used until the governance site launches: the links the old Contributors page already had.
-const fallbackActions = [
-  { label: "Report an issue or request a term", href: "https://github.com/monarch-initiative/mondo/issues", blurb: "The GitHub tracker is the best way to contribute." },
-  { label: "How to make a good term request", href: "https://mondo.readthedocs.io/en/latest/editors-guide/c-make-good-term-request/", blurb: "A short guide to writing a request the team can act on." },
-  { label: "Lend medical expertise", href: "https://github.com/monarch-initiative/mondo/labels/medical%20input%20needed", blurb: "Issues that need medical input." },
-  { label: "Join a community call or workshop", href: url("/pages/community-calls/"), blurb: "Community talks and expert workshops." },
-];
-const actions = GOVERNANCE_LIVE ? governance.routes : fallbackActions;
+// The ways to contribute, from the Mondo Governance and Operations docs. Until that site is published,
+// the cards show without links. The community calls card always links to our own page.
+const communityCard = { label: "Join a community call or workshop", href: url("/pages/community-calls/"), blurb: "Community talks and expert workshops." };
+// Display order, by the governance page each card comes from.
+const ORDER = ["ontology-and-project-code", "curation-assistants", "domain-experts", "workshops-and-community", "emc-maintainers", "code-and-ontology-editing"];
+const page = (href: string) => href.split("/").pop()!.replace(".html", "");
+const actions = [...governance.routes]
+  .sort((a, b) => ORDER.indexOf(page(a.href)) - ORDER.indexOf(page(b.href)))
+  .map((r) => (page(r.href) === "workshops-and-community" ? communityCard : { ...r, href: GOVERNANCE_LIVE ? r.href : undefined }));
 ---
 <Page title="Contribute" eyebrow="Community" intro="Mondo is built by a global community of curators, clinicians, ontologists and developers. Here is how to join them." wide>
   <section class="block" aria-labelledby="involved">
-    <h2 id="involved">Ways to contribute</h2>
+    <div class="block-head">
+      <h2 id="involved">Ways to contribute</h2>
+      <a class="btn-team" href="https://github.com/monarch-initiative/mondo/issues">Mondo issue tracker</a>
+    </div>
     <p class="lede-sm">
       {GOVERNANCE_LIVE
         ? "There are several ways to contribute, depending on your interests and expertise. Each one is described in the Mondo Governance and Operations documentation."
@@ -23,10 +27,17 @@ const actions = GOVERNANCE_LIVE ? governance.routes : fallbackActions;
     <ul class="actions">
       {actions.map((a) => (
         <li>
-          <a href={a.href}>
-            <span class="a-label">{a.label}</span>
-            <span class="a-blurb">{a.blurb}</span>
-          </a>
+          {a.href ? (
+            <a class="card" href={a.href}>
+              <span class="a-label">{a.label}</span>
+              <span class="a-blurb">{a.blurb}</span>
+            </a>
+          ) : (
+            <div class="card">
+              <span class="a-label">{a.label}</span>
+              <span class="a-blurb">{a.blurb}</span>
+            </div>
+          )}
         </li>
       ))}
     </ul>
@@ -53,11 +64,17 @@ const actions = GOVERNANCE_LIVE ? governance.routes : fallbackActions;
   .block { padding: 48px 0 0; }
   .block h2, .team-band h2, .thanks h2 { font-size: 1.4rem; margin: 0 0 6px; }
   .lede-sm { margin: 0 0 18px; max-width: 65ch; }
+  .block-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; margin: 0 0 6px; }
+  .block-head h2 { margin: 0; }
   .fine { font-size: 0.9rem; color: var(--ink-soft); margin: 14px 0 0; }
   .fine a { color: var(--teal-deep); }
 
-  .actions { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-  .actions a { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: #fff; text-decoration: none; color: var(--ink); }
+  .actions { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 900px) { .actions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .actions { grid-template-columns: 1fr; } }
+  .actions .card { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: #fff; text-decoration: none; color: var(--ink); }
+  .actions a .a-label { text-decoration: underline; text-underline-offset: 2px; }
+  div.card .a-label { color: var(--ink); }
   .actions a:hover { border-color: var(--teal-deep); }
   .actions a:focus-visible { outline: 3px solid var(--teal-deep); outline-offset: 2px; }
   .a-label { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 600; color: var(--teal-deep); }
