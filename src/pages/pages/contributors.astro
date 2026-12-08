@@ -1,6 +1,5 @@
 ---
 import Page from "../../layouts/Page.astro";
-import Icon from "../../components/Icon.astro";
 import { url } from "../../lib/data";
 import { GOVERNANCE_LIVE, governance } from "../../lib/governance";
 
@@ -25,7 +24,7 @@ const actions = GOVERNANCE_LIVE ? governance.routes : fallbackActions;
       {actions.map((a) => (
         <li>
           <a href={a.href}>
-            <span class="a-label">{a.label}<Icon name="arrow-right" /></span>
+            <span class="a-label">{a.label}</span>
             <span class="a-blurb">{a.blurb}</span>
           </a>
         </li>
@@ -45,7 +44,7 @@ const actions = GOVERNANCE_LIVE ? governance.routes : fallbackActions;
       <h2 id="team">Meet the Mondo team</h2>
       <p>The people who build and maintain Mondo.</p>
     </div>
-    <a class="btn-team" href={url("/pages/team/")}>Meet the team <Icon name="arrow-right" size={14} /></a>
+    <a class="btn-team" href={url("/pages/team/")}>Meet the team</a>
   </section>
 
 </Page>
@@ -62,7 +61,6 @@ const actions = GOVERNANCE_LIVE ? governance.routes : fallbackActions;
   .actions a:hover { border-color: var(--teal-deep); }
   .actions a:focus-visible { outline: 3px solid var(--teal-deep); outline-offset: 2px; }
   .a-label { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 600; color: var(--teal-deep); }
-  .actions a:hover .ico-arrow-right { transform: translateX(3px); }
   .a-blurb { font-size: 0.9rem; color: var(--ink-soft); }
 
   .team-band { margin: 0 0 72px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; padding: 22px 26px; border-radius: var(--radius-lg); background: var(--teal-wash); }
