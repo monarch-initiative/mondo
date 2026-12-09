@@ -618009,15 +618009,23 @@ relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/
 [Term]
 id: MONDO:0979876
 name: Wilms tumor 7
+def: "Any hereditary Wilms tumor in which the cause of the disease is a variation in the TRIM28 gene. Germline loss-of-function variants affect one copy, and the tumors lose the remaining wild-type allele (loss of heterozygosity), acting as a tumor suppressor. Onset is early. The tumors are mainly of epithelial or epithelial-predominant histology and can be unilateral or bilateral." [PMID:29912901, PMID:30694527, PMID:30885698]
 subset: gard_rare {source="GARD:0028125", source="MONDO:GARD"}
 subset: omim {source="OMIM:621332"}
 subset: rare
+synonym: "TRIM28-related Wilms tumor" EXACT [PMID:30694527]
+synonym: "Wilms tumor 7" EXACT [OMIM:621332]
+synonym: "WT7" EXACT ABBREVIATION [OMIM:621332]
 xref: GARD:0028125 {source="MONDO:GARD"}
 xref: MEDGEN:1896135 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: OMIM:621332 {source="MONDO:equivalentTo"}
 xref: UMLS:C6065906 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:1896135"}
 is_a: MONDO:0003321 {source="OMIM:621332", source="https://orcid.org/0000-0002-4142-7153"} ! hereditary Wilms tumor
-relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/16384 {source="OMIM:621332"} ! TRIM28
+is_a: MONDO:0006058 {source="PMID:30694527"} ! Wilms tumor
+intersection_of: MONDO:0003321 ! hereditary Wilms tumor
+intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/16384 ! TRIM28
+relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/16384 {source="OMIM:621332", source="PMID:30694527"} ! TRIM28
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10889" xsd:anyURI
 
 [Term]
 id: MONDO:0979877
