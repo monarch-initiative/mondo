@@ -398648,7 +398648,7 @@ is_a: MONDO:0005027 {source="https://orcid.org/0000-0001-5208-3432", source="htt
 is_a: MONDO:0019956 {source="MESH:C535291", source="MONDO:Redundant", source="NCIT:C125384", source="Orphanet:1929/inferred"} ! encephalitis
 is_a: MONDO:0020068 {source="Orphanet:1929"} ! postinfectious encephalitis
 is_a: MONDO:0800495 {source="https://www.epilepsydiagnosis.org/syndrome/rasmussen-overview.html"} ! variable-age epilepsy syndrome with developmental and/or epileptic encephalopathy or progressive neurological deterioration
-relationship: excluded_subClassOf MONDO:0100028 {source="https://orcid.org/0000-0001-5208-3432", source="https://orcid.org/0000-0001-8486-0558"} ! immune epilepsy
+relationship: excluded_subClassOf MONDO:0100028 {source="https://orcid.org/0000-0001-5208-3432", source="https://orcid.org/0000-0001-8486-0558"} ! obsolete immune epilepsy
 relationship: has_characteristic PATO:0000389 ! acute
 property_value: curated_content_resource "https://www.malacards.org/card/rasmussen_subacute_encephalitis" xsd:anyURI {source="MONDO:MalaCards"}
 property_value: seeAlso "https://www.epilepsydiagnosis.org/aetiology/rasmussen-overview.html" xsd:anyURI
@@ -579175,29 +579175,32 @@ consider: MONDO:0018214
 
 [Term]
 id: MONDO:0100028
-name: immune epilepsy
-def: "Epilepsies that have a distinct immune-mediated etiology with evidence of central nervous system inflammation, that has been demonstrated to be associated with a substantially increased risk of developing epilepsy." [https://orcid.org/0000-0001-8486-0558, https://www.epilepsydiagnosis.org/etiology/immune-groupoverview.html]
-comment: Reason of obsoletion: out of scope - MONDO:excludeGroupingClass. Term to consider: antibody mediated epilepsy-MONDO:0100029
-subset: obsoletion_candidate
-xref: MEDGEN:1371634 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
-xref: UMLS:C4510729 {source="MEDGEN:1371634", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
-is_a: MONDO:0005027 {source="https://orcid.org/0000-0001-8486-0558"} ! epilepsy
-property_value: http://purl.org/dc/elements/1.1/date "2018-06-23T00:11:14Z" xsd:dateTime
+name: obsolete immune epilepsy
+def: "OBSOLETE. Epilepsies that have a distinct immune-mediated etiology with evidence of central nervous system inflammation, that has been demonstrated to be associated with a substantially increased risk of developing epilepsy." [https://orcid.org/0000-0001-8486-0558, https://www.epilepsydiagnosis.org/etiology/immune-groupoverview.html]
+xref: MEDGEN:1371634 {source="MONDO:obsoleteEquivalent", source="MONDO:MEDGEN"}
+xref: UMLS:C4510729 {source="MONDO:obsoleteEquivalent", source="MEDGEN:1371634", source="MONDO:MEDGEN"}
 property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0001-5208-3432
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/9267" xsd:anyURI
-property_value: IAO:0006012 "2025-10-01" xsd:string
+is_obsolete: true
+consider: MONDO:0100029
 
 [Term]
 id: MONDO:0100029
 name: antibody mediated epilepsy
-def: "An immune epilepsy where the underlying cause is antibody mediated." [https://www.epilepsydiagnosis.org/etiology/antibody-mediated-overview.html]
+def: "An immune epilepsy where the underlying cause is antibody mediated or autoimmune." [https://www.epilepsydiagnosis.org/etiology/antibody-mediated-overview.html]
 comment: This term is represented in the International League Against Epilepsy (ILAE) classification (2022) but the classes that are grouped with it (anti-NMDA receptor encephalitis (MONDO:0021081), steroid-responsive encephalopathy associated with thyroid disease (MONDO:0019385), and ‘celiac disease, epilepsy and cerebral calcification syndrome’ (MONDO:0009187)) are not actual types of epilepsy, they are diseases that have seizures a feature, so they are not classified as children in Mondo.
+subset: doid {source="DOID:0080994"}
 subset: obsoletion_protected
-is_a: MONDO:0100028 ! immune epilepsy
+synonym: "autoimmune epilepsy" EXACT [DOID:0080994]
+xref: DOID:0080994 {source="MONDO:equivalentTo"}
+is_a: MONDO:0005027 {source="DOID:0080994", source="https://orcid.org/0000-0001-5208-3432"} ! epilepsy
 relationship: excluded_from_qc_check http://purl.obolibrary.org/obo/mondo/sparql/qc/general/qc-single-child.sparql
+property_value: curated_content_resource "https://www.malacards.org/card/autoimmune_epilepsy" xsd:anyURI {source="MONDO:MalaCards"}
 property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0001-5208-3432
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/7700" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/8295" xsd:anyURI
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/8451" xsd:anyURI
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/9267" xsd:anyURI
 property_value: seeAlso "https://www.epilepsydiagnosis.org/aetiology/antibody-mediated-overview.html" xsd:anyURI
 
 [Term]
@@ -602177,19 +602180,12 @@ property_value: curated_content_resource "https://www.malacards.org/card/rhabdom
 
 [Term]
 id: MONDO:0850416
-name: autoimmune epilepsy
-def: "An epilepsy that is characterized by new-onset refractory seizures along with subacute progressive cognitive decline and behavioral or psychiatric dysfunction." [DOID:0080994]
-comment: The term is scheduled to be merged with MONDO:0100029 antibody mediated epilepsy'. This ID will therefore be obsoleted and replaced with MONDO:0100029
-subset: doid {source="DOID:0080994"}
-subset: obsoletion_candidate
-xref: DOID:0080994 {source="MONDO:equivalentTo"}
-is_a: MONDO:0000568 {source="DOID:0080994"} ! autoimmune disorder of central nervous system
-is_a: MONDO:0005027 {source="DOID:0080994"} ! epilepsy
-is_a: MONDO:0100028 {source="https://orcid.org/0000-0001-5208-3432"} ! immune epilepsy
-property_value: curated_content_resource "https://www.malacards.org/card/autoimmune_epilepsy" xsd:anyURI {source="MONDO:MalaCards"}
+name: obsolete autoimmune epilepsy
+property_value: IAO:0000231 MONDO:TermsMerged
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/8451" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/9267" xsd:anyURI
-property_value: IAO:0006012 "2025-10-01" xsd:string
+is_obsolete: true
+replaced_by: MONDO:0100029
 
 [Term]
 id: MONDO:0850417
