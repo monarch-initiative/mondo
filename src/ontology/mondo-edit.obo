@@ -117275,11 +117275,13 @@ xref: HP:0100786 {source="MONDO:otherHierarchy"}
 xref: ICD10CM:G47.1 {source="https://orcid.org/0009-0001-6494-4831", source="MONDO:equivalentTo", source="https://orcid.org/0000-0002-5002-8648"}
 xref: ICD9:780.54 {source="MONDO:equivalentTo", source="MONDO:i2s"}
 xref: MEDGEN:214588 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
+xref: MESH:D006970 {source="MONDO:mondoIsNarrowerThanSource"}
 xref: NCIT:C78346 {source="EFO:0005246", source="MONDO:equivalentTo"}
 xref: SCTID:77692006 {source="EFO:0005246", source="MONDO:equivalentTo"}
 xref: UMLS:C0917799 {source="MEDGEN:214588", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 is_a: MONDO:0003406 {source="EFO:0005246", source="NCIT:C78346"} ! sleep-wake disorder
 relationship: excluded_subClassOf MONDO:0005071 {source="EFO:0005246", source="https://orcid.org/0000-0001-5208-3432"} ! nervous system disorder
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10876" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/9097" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/9285" xsd:anyURI
 property_value: IAO:0000589 "hypersomnia (disease)" xsd:string
@@ -128943,7 +128945,8 @@ xref: MESH:D027601 {source="MONDO:equivalentTo", source="EFO:0007451"}
 xref: UMLS:C0949804 {source="MONDO:equivalentTo", source="MEDGEN:215447", source="MONDO:MEDGEN"}
 is_a: MONDO:0005108 {source="EFO:0007451", source="MESH:D027601/inferred"} ! viral infectious disease
 intersection_of: MONDO:0005550 ! infectious disease
-intersection_of: MONDO:0100332 NCBITaxon:36362 ! disease has primary infectious agent Polyomavirus sp.
+intersection_of: MONDO:0100332 NCBITaxon:151341 ! disease has primary infectious agent Polyomaviridae
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10853" xsd:anyURI
 
 [Term]
 id: MONDO:0005928
@@ -131769,8 +131772,8 @@ subset: otar {source="MONDO:OTAR"}
 subset: rare
 synonym: "Meningitis, Tuberculous" EXACT [NORD:1437] {OMO:0002001="https://w3id.org/information-resource-registry/nord"}
 synonym: "TB meningitis" EXACT [GARD:0007828]
-synonym: "TBM" EXACT ABBREVIATION []
-synonym: "tubercular meningitis" EXACT []
+synonym: "TBM" EXACT ABBREVIATION [MEDGEN:21725]
+synonym: "tubercular meningitis" EXACT [MEDGEN:21725]
 synonym: "tuberculous meningitis" EXACT [ICD10CM:A17.0, MONDO:0044684]
 xref: EFO:1000039 {source="MONDO:equivalentTo", source="MONDO:EFO"}
 xref: GARD:0007828 {source="MONDO:GARD"}
@@ -131789,7 +131792,7 @@ is_a: MONDO:0020010 {source="Orphanet:499004"} ! infectious disorder of the nerv
 intersection_of: MONDO:0018076 ! tuberculosis
 intersection_of: MONDO:0021108 ! meningitis
 intersection_of: disease_has_inflammation_site UBERON:0002360 ! meninx
-intersection_of: disease_has_inflammation_site UBERON:0003889 ! fallopian tube
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10854" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/4239" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/9097" xsd:anyURI
 
@@ -198580,7 +198583,7 @@ property_value: seeAlso "https://rarediseases.info.nih.gov/diseases/415/pseudopr
 
 [Term]
 id: MONDO:0008695
-name: VPS13A-related neurodegenerative disease
+name: VPS13A-related chorea-acanthocytosis
 def: "A form of neuroacanthocytosis and is characterized clinically by a Huntington disease-like phenotype with progressive neurological symptoms including movement disorders, psychiatric manifestations and cognitive disturbances, and caused by a variation in the VPS13A gene." [https://orcid.org/0000-0002-4142-7153, OMIM:200150, Orphanet:2388]
 subset: doid {source="DOID:0050766"}
 subset: doid_rare {source="DOID:0050766"}
@@ -198594,10 +198597,12 @@ subset: otar {source="MONDO:OTAR"}
 subset: rare
 synonym: "CHAC" EXACT ABBREVIATION [OMIM:200150, Orphanet:2388]
 synonym: "Chac" EXACT ABBREVIATION [OMIM:200150, Orphanet:2388]
-synonym: "chorea-acanthocytosis" EXACT [OMIM:200150, Orphanet:2388] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
+synonym: "chorea-acanthocytosis" EXACT [OMIM:200150, Orphanet:2388]
 synonym: "choreoacanthocytosis" EXACT [OMIM:200150, Orphanet:2388]
 synonym: "Levine-Critchley syndrome" EXACT [DOID:0050766, Orphanet:2388]
 synonym: "VPS13A disease" EXACT [PMID:33510935, PMID:40661849]
+synonym: "VPS13A-related chorea-acanthocytosis" EXACT [https://clinicalgenome.org/affiliation/40005/] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
+synonym: "VPS13A-related neurodegenerative disease" EXACT [https://clinicalgenome.org/affiliation/40005/, PMID:33510935, PMID:40661849]
 xref: DOID:0050766 {source="MONDO:equivalentTo"}
 xref: GARD:0003956 {source="MONDO:GARD"}
 xref: ICD10CM:E78.6 {source="Orphanet:2388", source="DOID:0050766"}
@@ -198608,13 +198613,14 @@ xref: OMIM:200150 {source="Orphanet:2388", source="DOID:0050766", source="MONDO:
 xref: Orphanet:2388 {source="OMIM:200150", source="DOID:0050766", source="MONDO:equivalentTo"}
 xref: SCTID:66881004 {source="MONDO:equivalentTo"}
 xref: UMLS:C0393576 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:98277"}
-is_a: MONDO:0005093 {source="MONDO:0019275-obsoleted"} ! skin disorder
 is_a: MONDO:0016987 {source="DOID:0050766", source="Orphanet:2388", source="PMID:33510935", source="PMID:40661849"} ! neuroacanthocytosis
-is_a: MONDO:0019268 {source="MONDO:0019274-obsoleted"} ! epidermal disease
-is_a: MONDO:0020127 {source="MONDO:0016133-obsoleted"} ! hereditary peripheral neuropathy
+is_a: MONDO:0020127 {source="MONDO:0016133-obsoleted", source="Orphanet:2388", source="PMID:41030128"} ! hereditary peripheral neuropathy
 relationship: disease_has_feature HP:0002072 ! Chorea
+relationship: excluded_subClassOf MONDO:0005093 {source="MONDO:0019275-obsoleted", source="https://orcid.org/0000-0002-7638-4659"} ! skin disorder
+relationship: excluded_subClassOf MONDO:0019268 {source="MONDO:0019274-obsoleted", source="https://orcid.org/0000-0002-7638-4659"} ! epidermal disease
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/1908 {source="OMIM:200150"} ! VPS13A
 property_value: curated_content_resource "https://www.malacards.org/card/choreoacanthocytosis" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10852" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/9825" xsd:anyURI
 
 [Term]
@@ -346631,26 +346637,35 @@ property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/
 
 [Term]
 id: MONDO:0013945
-name: peroxisome biogenesis disorder 9B
+name: adult Refsum disease due to PEX7 defect
+def: "An adult Refsum disease in which the cause of the disease is a variation in the PEX7 gene." [https://www.clinicalgenome.org/affiliation/40049/, PMID:12522768]
 subset: doid {source="DOID:0081438"}
-subset: gard_rare {source="GARD:0015871", source="MONDO:GARD"}
+subset: gard_rare {source="GARD:0026136", source="GARD:0015871", source="MONDO:GARD"}
 subset: nord_rare {source="MONDO:NORD"}
 subset: omim {source="OMIM:614879"}
 subset: rare
-synonym: "PBD9B" RELATED ABBREVIATION []
+synonym: "adult Refsum disease due to PEX7 defect" EXACT [https://www.clinicalgenome.org/affiliation/40049/] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
+synonym: "PBD9B" EXACT ABBREVIATION [OMIM:614879]
 synonym: "peroxisome biogenesis disorder 9B" EXACT [DOID:0081438, OMIM:614879]
+synonym: "peroxisome biogenesis disorder, PEX7-related, atypical" EXACT [OMIM:614879]
+synonym: "Refsum disease, adult, 2" EXACT [OMIM:614879]
 xref: DOID:0081438 {source="MONDO:equivalentTo"}
 xref: GARD:0015871 {source="MONDO:GARD"}
+xref: GARD:0026136 {source="MONDO:GARD"}
 xref: MEDGEN:440765 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: OMIM:614879 {source="MONDO:equivalentTo"}
 xref: UMLS:C2749346 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:440765"}
+is_a: MONDO:0009958 {source="PMID:20301527", source="https://orcid.org/0000-0001-5493-2602"} ! adult Refsum disease
 is_a: MONDO:0019234 {source="OMIM:614879"} ! peroxisome biogenesis disorder
-is_a: MONDO:0100272 {source="OMIM:614879", source="PMID:20301621", source="https://orcid.org/0000-0002-7638-4659"} ! peroxisome biogenesis disorder due to PEX7 defect
+is_a: MONDO:0100272 {source="OMIM:614879", source="PMID:20301621", source="https://orcid.org/0000-0002-7638-4659", source="https://www.clinicalgenome.org/affiliation/40049/"} ! peroxisome biogenesis disorder due to PEX7 defect
+intersection_of: MONDO:0009958 ! adult Refsum disease
+intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/8860 ! PEX7
 relationship: excluded_subClassOf MONDO:0019609 {source="DC-OMIM:614879", source="PMID:20301621", source="https://orcid.org/0000-0002-7638-4659"} ! Zellweger spectrum disorders
 relationship: has_characteristic MONDO:0100357 {source="https://www.clinicalgenome.org/affiliation/40049/"} ! non-classic presentation
-relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/8860 {source="OMIM:614879"} ! PEX7
+relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/8860 {source="OMIM:614879", source="https://www.clinicalgenome.org/affiliation/40049/"} ! PEX7
 property_value: curated_content_resource "https://www.malacards.org/card/peroxisome_biogenesis_disorder_9b" xsd:anyURI {source="MONDO:MalaCards"}
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10377" xsd:anyURI
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10604" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10711" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/2632" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/9285" xsd:anyURI
@@ -405083,7 +405098,7 @@ replaced_by: MONDO:0021081
 [Term]
 id: MONDO:0016318
 name: progressive multifocal leukoencephalopathy
-def: "Progressive multifocal leukoencephalopathy (PML) is a neurological disorder that damages the myelin that covers and protects nerves in the white matter of the brain. It is caused by the JC virus (JCV). By age 10, most people have been infected with this virus, but itrarelycauses symptoms unless the immune system becomes severely weakened.The disease occurs, rarely, in organ transplant patients; people undergoing chronic corticosteroid or immunosuppressive therapy; and individuals with cancer, such as Hodgkins disease, lymphoma, and sarcoidosis. PML is most common among individuals with acquired immune deficiency syndrome (AIDS)." [https://rarediseases.info.nih.gov/diseases/7468/progressive-multifocal-leukoencephalopathy]
+def: "Progressive multifocal leukoencephalopathy (PML) is a neurological disorder that damages the myelin that covers and protects nerves in the white matter of the brain. It is caused by the JC virus (JCV). By age 10, most people have been infected with this virus, but it rarely causes symptoms unless the immune system becomes severely weakened. The disease occurs, rarely, in organ transplant patients; people undergoing chronic corticosteroid or immunosuppressive therapy; and individuals with cancer, such as Hodgkins disease, lymphoma, and sarcoidosis. PML is most common among individuals with acquired immune deficiency syndrome (AIDS)." [https://rarediseases.info.nih.gov/diseases/7468/progressive-multifocal-leukoencephalopathy]
 subset: doid {source="DOID:643"}
 subset: doid_rare {source="DOID:643"}
 subset: gard_rare {source="GARD:0007468", source="MONDO:GARD"}
@@ -405112,8 +405127,10 @@ xref: NORD:1616 {source="MONDO:NORD"}
 xref: Orphanet:217260 {source="MONDO:equivalentTo"}
 xref: SCTID:22255007 {source="DOID:643", source="MONDO:equivalentTo"}
 xref: UMLS:C0023524 {source="MONDO:equivalentTo", source="MEDGEN:7327", source="MONDO:MEDGEN"}
+is_a: MONDO:0005927 {source="MESH:D007968", source="PMID:32631361"} ! polyomavirus infectious disease
 is_a: MONDO:0020067 {source="MESH:D007968/inferred", source="Orphanet:217260"} ! infectious encephalitis
 property_value: curated_content_resource "https://www.malacards.org/card/progressive_multifocal_leukoencephalopathy" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10853" xsd:anyURI
 property_value: seeAlso "https://rarediseases.info.nih.gov/diseases/7468/progressive-multifocal-leukoencephalopathy" xsd:anyURI {source="GARD:0007468"}
 
 [Term]
@@ -407978,7 +407995,9 @@ xref: Orphanet:228379 {source="MONDO:equivalentTo"}
 xref: UMLS:C3267126 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:1432798"}
 is_a: MONDO:0005093 {source="MONDO:0019546-obsoleted"} ! skin disorder
 is_a: MONDO:0005108 {source="Orphanet:228379"} ! viral infectious disease
+is_a: MONDO:0005927 {source="PMID:20686659"} ! polyomavirus infectious disease
 property_value: curated_content_resource "https://www.malacards.org/card/virus_associated_trichodysplasia_spinulosa" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10853" xsd:anyURI
 
 [Term]
 id: MONDO:0016456
@@ -520807,27 +520826,31 @@ property_value: curated_content_resource "https://www.malacards.org/card/autoimm
 [Term]
 id: MONDO:0022529
 name: BK-virus nephropathy
+def: "A renal infectious disease caused by BK polyomavirus (Betapolyomavirus hominis). It occurs in immunocompromised people, mostly kidney transplant recipients." [DOID:0040086, PMID:30907978, PMID:33809472]
 subset: doid {source="DOID:0040086"}
 subset: gard_rare {source="GARD:0010470", source="MONDO:GARD"}
 subset: otar {source="MONDO:OTAR"}
 subset: rare
 synonym: "BK virus nephropathy" EXACT [GARD:0010470]
 synonym: "BKN" EXACT ABBREVIATION [GARD:0010470]
-synonym: "kidney disease caused by BK polyomavirus" EXACT []
-synonym: "nephropathy caused by BK polyomavirus" EXACT []
+synonym: "kidney disease caused by BK polyomavirus" EXACT [MEDGEN:352157]
+synonym: "nephropathy caused by BK polyomavirus" EXACT [MEDGEN:352157]
 synonym: "nephropathy from BK virus" EXACT [GARD:0010470]
-synonym: "Polyomavirus nephropathy" EXACT [GARD:0010470]
+synonym: "polyomavirus nephropathy" BROAD [GARD:0010470, PMID:28036142]
 xref: DOID:0040086 {source="MONDO:equivalentTo"}
 xref: GARD:0010470 {source="MONDO:GARD"}
 xref: ICD9:079.89
 xref: MEDGEN:352157 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: SCTID:713886006 {source="MONDO:equivalentTo"}
 xref: UMLS:C1697878 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:352157"}
-is_a: MONDO:0005784 {source="DOID:0040086"} ! hantavirus hemorrhagic fever with renal syndrome
+is_a: MONDO:0004369 {source="DOID:0040086", source="PMID:33809472", source="https://orcid.org/0000-0001-8175-045X"} ! renal infectious disease
+is_a: MONDO:0005927 {source="DOID:0040086", source="PMID:33809472", source="https://orcid.org/0000-0001-8175-045X"} ! polyomavirus infectious disease
 intersection_of: MONDO:0005240 ! kidney disorder
 intersection_of: MONDO:0005550 ! infectious disease
 intersection_of: MONDO:0100332 NCBITaxon:1891762 ! disease has primary infectious agent Betapolyomavirus hominis
+relationship: excluded_subClassOf MONDO:0005784 {source="DOID:0040086", source="https://orcid.org/0000-0002-7638-4659"} ! hantavirus hemorrhagic fever with renal syndrome
 property_value: curated_content_resource "https://www.malacards.org/card/polyomavirus_associated_nephropathy" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10853" xsd:anyURI
 
 [Term]
 id: MONDO:0022535
@@ -584308,21 +584331,13 @@ property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/
 
 [Term]
 id: MONDO:0100307
-name: adult Refsum disease due to PEX7 defect
-def: "An adult Refsum disease in which the cause of the disease is a mutation in the PEX7 gene." [https://www.clinicalgenome.org/affiliation/40049/, PMID:12522768]
-comment: This term is scheduled to be merged with MONDO:0013945 peroxisome biogenesis disorder 9B, based on the fact that the concept of these 2 terms are the same. This ID will therefore be obsoleted and replaced with MONDO:0013945
-subset: gard_rare {source="GARD:0026136", source="MONDO:GARD"}
-subset: obsoletion_candidate
-subset: rare
-synonym: "adult Refsum disease due to PEX7 defect" EXACT [https://www.clinicalgenome.org/affiliation/40049/] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
-xref: GARD:0026136 {source="MONDO:GARD"}
-is_a: MONDO:0009958 {source="PMID:20301527", source="https://orcid.org/0000-0001-5493-2602"} ! adult Refsum disease
-is_a: MONDO:0100272 {source="https://www.clinicalgenome.org/affiliation/40049/"} ! peroxisome biogenesis disorder due to PEX7 defect
-relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/8860 {source="https://www.clinicalgenome.org/affiliation/40049/"} ! PEX7
-property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0001-5208-3432
+name: obsolete adult Refsum disease due to PEX7 defect
+property_value: IAO:0000231 MONDO:TermsMerged
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10377" xsd:anyURI
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10604" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/2632" xsd:anyURI
-property_value: IAO:0006012 "2026-11-01" xsd:string
+is_obsolete: true
+replaced_by: MONDO:0013945
 
 [Term]
 id: MONDO:0100308
@@ -703056,6 +703071,33 @@ intersection_of: RO:0004004 http://identifiers.org/hgnc/11920 ! has material bas
 relationship: RO:0004004 http://identifiers.org/hgnc/11920 {source="PMID:15459302", source="PMID:41997376"} ! has material basis in somatic mutation in FAS
 property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-7638-4659
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/9630" xsd:anyURI
+
+[Term]
+id: MONDO:1060339
+name: lung-brain developmental disorder
+def: "Any complex neurodevelopmental disorder with or without congenital anomalies in which the cause of the disease is a variation in the TMEM63B gene. It is characterized by early-onset respiratory distress, chronic hypoxemia, and diffuse parenchymal lung abnormalities on chest imaging, with developmental delay in which speech and language development are more severely affected. Inheritance is autosomal recessive." [https://clinicalgenome.org/affiliation/40006/, PMID:42259295]
+synonym: "LBDD" EXACT ABBREVIATION [OMIM:621645]
+synonym: "lung-brain developmental disorder" EXACT [https://clinicalgenome.org/affiliation/40006/, OMIM:621645]
+synonym: "TMEM63B-related syndromic surfactant dysfunction disorder" EXACT [PMID:42259295]
+xref: OMIM:621645 {source="MONDO:equivalentTo"}
+is_a: MONDO:0031199 {source="PMID:42259295"} ! inherited interstitial lung disease
+is_a: MONDO:0100465 {source="PMID:42259295", source="https://clinicalgenome.org/affiliation/40006/"} ! complex neurodevelopmental disorder with or without congenital anomalies
+intersection_of: MONDO:0100465 ! complex neurodevelopmental disorder with or without congenital anomalies
+intersection_of: has_characteristic HP:0000007 ! Autosomal recessive inheritance
+intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/17735 ! TMEM63B
+relationship: has_characteristic HP:0000007 {source="PMID:42259295", source="https://clinicalgenome.org/affiliation/40006/"} ! Autosomal recessive inheritance
+relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/17735 {source="PMID:42259295", source="https://clinicalgenome.org/affiliation/40006/"} ! TMEM63B
+property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-7638-4659
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10843" xsd:anyURI
+
+[Term]
+id: MONDO:1060340
+name: anteroinferior myocardial infarction
+def: "A myocardial infarction that involves both the anterior and the inferior walls of the left ventricle." [https://orcid.org/0000-0002-2908-3327, PMID:9292327]
+synonym: "anterior-inferior ST-elevation myocardial infarction" NARROW [https://orcid.org/0000-0002-2908-3327, PMID:31871313]
+is_a: MONDO:0005068 {source="PMID:9292327", source="https://orcid.org/0000-0002-2908-3327"} ! myocardial infarction
+property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-7638-4659
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10844" xsd:anyURI
 
 [Term]
 id: MONDO:1060345
