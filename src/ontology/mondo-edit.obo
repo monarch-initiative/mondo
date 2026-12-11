@@ -332913,7 +332913,7 @@ property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/
 [Term]
 id: MONDO:0013433
 name: primary sclerosing cholangitis
-def: "Primary sclerosing cholangitis (PSC) is a rare, slowly progressive liver disease characterized by inflammation and destruction of the intra- and/or extra-hepatic bile ducts that lead to cholestasis, liver fibrosis, liver cirrhosis and ultimately liver failure." [Orphanet:171]
+def: "A sclerosing cholangitis that is a rare, slowly progressive liver disease characterized by inflammation and destruction of the intra- and/or extra-hepatic bile ducts that lead to cholestasis, liver fibrosis, liver cirrhosis and ultimately liver failure." [Orphanet:171]
 subset: doid {source="DOID:0060643"}
 subset: doid_rare {source="DOID:0060643"}
 subset: gard_rare {source="GARD:0001280", source="MONDO:GARD"}
@@ -332924,7 +332924,7 @@ subset: ordo_disorder {source="Orphanet:171"}
 subset: orphanet {source="Orphanet:171"}
 subset: orphanet_rare {source="Orphanet:171"}
 subset: rare
-synonym: "cholangitis, primary sclerosing" RELATED []
+synonym: "cholangitis, primary sclerosing" EXACT [OMIM:613806]
 synonym: "PSC" EXACT ABBREVIATION [OMIM:613806, Orphanet:171]
 xref: DOID:0060643 {source="MONDO:equivalentTo"}
 xref: GARD:0001280 {source="MONDO:GARD"}
@@ -332933,6 +332933,7 @@ xref: icd11.foundation:857962451 {source="MONDO:equivalentTo", source="Orphanet:
 xref: MedDRA:10036732 {source="Orphanet:171", source="Orphanet:171/e"}
 xref: MEDGEN:107565 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: MESH:C536419 {source="Orphanet:171", source="Orphanet:171/e"}
+xref: MESH:D015209 {source="MONDO:mondoIsNarrowerThanSource"}
 xref: NANDO:1200440 {source="MONDO:NANDO", source="https://orcid.org/0000-0003-0011-764X", source="https://orcid.org/0000-0002-0170-9172"}
 xref: NANDO:2100265 {source="MONDO:NANDO", source="https://orcid.org/0000-0003-0011-764X", source="https://orcid.org/0000-0002-0170-9172"}
 xref: NCIT:C4828 {source="MONDO:equivalentTo"}
@@ -332943,6 +332944,7 @@ xref: SCTID:197441003 {source="MONDO:equivalentTo"}
 xref: UMLS:C0566602 {source="MEDGEN:107565", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 is_a: MONDO:0018646 {source="DOID:0060643", source="Orphanet:171"} ! sclerosing cholangitis
 property_value: curated_content_resource "https://www.malacards.org/card/cholangitis_primary_sclerosing" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10868" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/9097" xsd:anyURI
 
 [Term]
@@ -455996,7 +455998,7 @@ xref: EFO:0004268 {source="MONDO:equivalentTo", source="MONDO:EFO"}
 xref: GARD:0021868 {source="MONDO:GARD"}
 xref: HP:0030991 {source="MONDO:otherHierarchy"}
 xref: MEDGEN:3036 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
-xref: MESH:D015209 {source="EFO:0004268", source="DOID:14268"}
+xref: MESH:D015209 {source="EFO:0004268", source="MONDO:equivalentTo", source="DOID:14268"}
 xref: NANDO:1200440 {source="MONDO:NANDO", source="https://orcid.org/0000-0003-0011-764X", source="https://orcid.org/0000-0002-0170-9172"}
 xref: NANDO:2100265 {source="MONDO:NANDO", source="https://orcid.org/0000-0003-0011-764X", source="https://orcid.org/0000-0002-0170-9172"}
 xref: Orphanet:447771 {source="MONDO:equivalentTo"}
@@ -456008,6 +456010,7 @@ is_a: MONDO:0004789 {source="DOID:14268", source="NCIT:C4828"} ! cholangitis
 is_a: MONDO:0004868 {source="Orphanet:447771"} ! biliary tract disorder
 relationship: disease_has_location UBERON:0002294 {source="EFO:0000784"} ! biliary system
 property_value: curated_content_resource "https://www.malacards.org/card/sclerosing_cholangitis" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10868" xsd:anyURI
 property_value: IAO:0000589 "sclerosing cholangitis (disease)" xsd:string
 
 [Term]
