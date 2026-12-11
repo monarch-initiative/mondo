@@ -411548,23 +411548,25 @@ property_value: curated_content_resource "https://www.malacards.org/card/dysraph
 [Term]
 id: MONDO:0016605
 name: perinatal lethal hypophosphatasia
-def: "A rare, genetic form of hypophosphatasia (HPP) characterized by markedly impaired bone mineralization in utero due to reduced activity of serum alkaline phosphatase (ALP) and causing stillbirth or respiratory failure within days of birth." [Orphanet:247623]
+def: "A rare, genetic form of hypophosphatasia (HPP) characterized by markedly impaired bone mineralization in utero due to reduced activity of serum alkaline phosphatase (ALP) and causing stillbirth or respiratory failure within days of birth. It is inherited via autosomal recessive inheritance." [Orphanet:247623, PMID:20301329]
 subset: gard_rare {source="GARD:0017191", source="MONDO:GARD"}
 subset: nord_rare {source="MONDO:NORD"}
 subset: ordo_subtype_of_a_disorder {source="Orphanet:247623"}
 subset: orphanet {source="Orphanet:247623"}
 subset: otar {source="MONDO:OTAR"}
 subset: rare
-synonym: "HPPN" EXACT ABBREVIATION []
+synonym: "HPPN" EXACT ABBREVIATION [OMIM:241500]
+synonym: "hypophosphatasia, perinatal lethal" EXACT [OMIM:241500]
 synonym: "perinatal lethal phosphoethanolaminuria" EXACT [Orphanet:247623]
-synonym: "perinatal lethal Rathburn disease" EXACT []
+synonym: "perinatal lethal Rathbun disease" EXACT [Orphanet:247623]
 xref: GARD:0017191 {source="MONDO:GARD"}
 xref: MEDGEN:392928 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: OMIM:241500 {source="MONDO:includedEntryInOMIM"}
 xref: Orphanet:247623 {source="MONDO:equivalentTo"}
 xref: UMLS:C2673477 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:392928"}
 is_a: MONDO:0018570 {source="Orphanet:247623", source="https://orcid.org/0000-0001-5208-3432"} ! hypophosphatasia
-relationship: has_characteristic HP:0000007 {source="Orphanet:247623", source="https://clinicalgenome.org/affiliation/40065/"} ! Autosomal recessive inheritance
+relationship: has_characteristic HP:0000007 {source="Orphanet:247623", source="PMID:20301329", source="https://clinicalgenome.org/affiliation/40065/"} ! Autosomal recessive inheritance
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10750" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/5507" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/5811" xsd:anyURI
 
@@ -411581,7 +411583,7 @@ replaced_by: MONDO:0700424
 [Term]
 id: MONDO:0016607
 name: odontohypophosphatasia
-def: "A particular form of hypophosphatasia (HPP) characterized by reduced activity of unfractionated serum alkaline phosphatase, premature exfoliation of primary and/or permanent teeth and/or severe dental caries, in the absence of skeletal system abnormalities. It can inherited via either autosomal dominant or autosomal recessive inheritance." [Orphanet:247685]
+def: "A particular form of hypophosphatasia (HPP) characterized by reduced activity of unfractionated serum alkaline phosphatase, premature exfoliation of primary and/or permanent teeth and/or severe dental caries, in the absence of skeletal system abnormalities. It can be inherited via either autosomal dominant or autosomal recessive inheritance." [Orphanet:247685, PMID:20301329]
 subset: gard_rare {source="GARD:0017194", source="MONDO:GARD"}
 subset: ncit {source="NCIT:C131309"}
 subset: ncit_rare {source="NCIT:C131309"}
@@ -411590,8 +411592,8 @@ subset: ordo_subtype_of_a_disorder {source="Orphanet:247685"}
 subset: orphanet {source="Orphanet:247685"}
 subset: otar {source="MONDO:OTAR"}
 subset: rare
-synonym: "HPPO" EXACT ABBREVIATION []
-synonym: "odonto-HPP" EXACT []
+synonym: "HPPO" EXACT ABBREVIATION [OMIM:146300]
+synonym: "odonto-HPP" EXACT [PMID:38905292]
 xref: GARD:0017194 {source="MONDO:GARD"}
 xref: MEDGEN:326709 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: MESH:C564146 {source="MONDO:equivalentTo"}
@@ -454350,7 +454352,7 @@ property_value: curated_content_resource "https://www.malacards.org/card/x_linke
 [Term]
 id: MONDO:0018570
 name: hypophosphatasia
-def: "Hypophosphatasia (HPP) is a rare heritable metabolic disorder characterized by defective mineralization of bone and/or teeth in the presence of reduced activity of unfractionated serum alkaline phosphatase (ALP). The clinical spectrum is extremely wide, from stillbirth at one end to fractures of the lower extremities in adulthood, at the other, or even no bone manifestations (odontohypophosphatasia)." [Orphanet:436]
+def: "An inborn error of metabolism characterized by defective mineralization of bone and/or teeth in the presence of reduced activity of unfractionated serum alkaline phosphatase (ALP). Symptoms range from life-threatening, severely impaired mineralization at birth to fractures and musculo-skeletal pain in adulthood. Some individuals have dental manifestations only (odontohypophosphatasia)." [Orphanet:436, PMID:20301329]
 subset: doid {source="DOID:14213"}
 subset: doid_rare {source="DOID:14213"}
 subset: gard_rare {source="GARD:0006734", source="MONDO:GARD"}
@@ -454362,14 +454364,12 @@ subset: orphanet {source="Orphanet:436"}
 subset: orphanet_rare {source="Orphanet:436"}
 subset: otar {source="MONDO:OTAR"}
 subset: rare
-synonym: "childhood hypophosphatasia" NARROW []
-synonym: "deficiency of alkaline phosphatase (disorder) [ambiguous]" EXACT []
+synonym: "ALPL deficiency" EXACT [https://clinicalgenome.org/affiliation/40065/, https://clinicalgenome.org/affiliation/50177/, https://clinicalgenome.org/working-groups/60062/, https://orcid.org/0000-0002-5655-9589, PMID:37428623]
 synonym: "HPP" EXACT ABBREVIATION [Orphanet:436]
-synonym: "hypophospatasia, childhood" NARROW []
 synonym: "hypophosphatasia mild" NARROW [GARD:0006734]
 synonym: "phosphoethanol-aminuria" RELATED [GARD:0006734]
 synonym: "phosphoethanolaminuria" EXACT [Orphanet:436]
-synonym: "Rathburn disease" EXACT []
+synonym: "Rathbun disease" EXACT [Orphanet:436]
 xref: DOID:14213 {source="MONDO:equivalentTo"}
 xref: GARD:0006734 {source="MONDO:GARD"}
 xref: ICD10CM:E83.39 {source="DOID:14213"}
@@ -589364,9 +589364,10 @@ subset: gard_rare {source="GARD:0027292", source="MONDO:GARD"}
 subset: rare
 xref: GARD:0027292 {source="MONDO:GARD"}
 is_a: MONDO:0018570 {source="https://clinicalgenome.org/affiliation/40065/"} ! hypophosphatasia
-intersection_of: MONDO:0018570 ! hypophosphatasia
-intersection_of: has_characteristic HP:0000007 ! Autosomal recessive inheritance
-intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/438 ! ALPL
+is_a: MONDO:1060341 {source="PMID:20301329", source="https://clinicalgenome.org/affiliation/40065/", source="https://clinicalgenome.org/affiliation/50177/", source="https://clinicalgenome.org/working-groups/60062/", source="https://orcid.org/0000-0002-5655-9589"} ! ALPL-related semidominant hypophosphatasia spectrum
+relationship: has_characteristic HP:0000007 {source="https://clinicalgenome.org/affiliation/40065/"} ! Autosomal recessive inheritance
+relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/438 {source="https://clinicalgenome.org/affiliation/40065/"} ! ALPL
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10750" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/8755" xsd:anyURI
 
 [Term]
@@ -590039,7 +590040,7 @@ property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-546
 [Term]
 id: MONDO:0600010
 name: moderate hypophosphatasia
-def: "A rare, moderate form of hypophosphatasia characterized by defective mineralization of bone and/or teeth, premature loss of teeth with intact roots, and reduced serum alkaline phosphatase (ALP) activity. Individuals can present with this form of hypophosphatasia in infancy, childhood, or adulthood. It can inherited via either autosomal dominant or autosomal recessive inheritance." [https://www.clinicalgenome.org/affiliation/40065/, PMID:32973344]
+def: "A rare, moderate form of hypophosphatasia characterized by defective mineralization of bone and/or teeth, premature loss of teeth with intact roots, and reduced serum alkaline phosphatase (ALP) activity. Individuals can present with this form of hypophosphatasia in infancy, childhood, or adulthood. It can be inherited via either autosomal dominant or autosomal recessive inheritance." [https://www.clinicalgenome.org/affiliation/40065/, PMID:32973344]
 subset: gard_rare {source="GARD:0026294", source="MONDO:GARD"}
 subset: rare
 xref: GARD:0026294 {source="MONDO:GARD"}
@@ -595250,7 +595251,7 @@ property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/
 [Term]
 id: MONDO:0700424
 name: prenatal benign hypophosphatasia
-def: "A very rare form of hypophosphatasia characterized by prenatal skeletal manifestations (limb shortening and bowing) that slowly resolve spontaneously and later may develop into the moderate childhood or adult forms of the disease." [Orphanet:247638]
+def: "A very rare form of hypophosphatasia characterized by prenatal skeletal manifestations (limb shortening and bowing) that slowly resolve spontaneously and later may develop into the moderate childhood or adult forms of the disease. It can be inherited via either autosomal dominant or autosomal recessive inheritance." [Orphanet:247638, PMID:20301329]
 subset: gard_rare {source="GARD:0028044", source="MONDO:GARD"}
 subset: ordo_subtype_of_a_disorder {source="Orphanet:247638"}
 subset: orphanet {source="Orphanet:247638"}
@@ -620995,8 +620996,7 @@ intersection_of: MONDO:0700097 MONDO:0007417 {source="https://orcid.org/0000-000
 [Term]
 id: MONDO:1010154
 name: adult hypophosphatasia
-def: "A moderate form of hypophosphatasia characterized by adult onset osteomalacia, chondrocalcinosis, osteoarthropathy, stress fractures , and dental anomalies." [Orphanet:247676]
-comment: The most common form of hypophosphatasia characterized by low alkaline phosphatase, unspecific clinical signs, and typically presents in individuals in adulthood. It is autosomal dominantly inherited.
+def: "A moderate form of hypophosphatasia characterized by adult onset osteomalacia, chondrocalcinosis, osteoarthropathy, stress fractures, and dental anomalies. It can be inherited via either autosomal dominant or autosomal recessive inheritance." [Orphanet:247676, PMID:20301329]
 subset: doid {source="DOID:0110913"}
 subset: doid_rare {source="DOID:0110913"}
 subset: gard_rare {source="GARD:0028131", source="MONDO:GARD"}
@@ -621018,9 +621018,9 @@ xref: SCTID:20756002 {source="MONDO:equivalentTo"}
 xref: UMLS:C0268413 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:120636"}
 is_a: MONDO:0018570 {source="PMID:32973344", source="https://www.clinicalgenome.org/affiliation/40065/"} ! hypophosphatasia
 relationship: excluded_from_qc_check http://purl.obolibrary.org/obo/mondo/sparql/qc/general/qc-single-child.sparql
-relationship: has_characteristic HP:0000006 {source="PMID:32973344", source="https://clinicalgenome.org/affiliation/40065/"} ! Autosomal dominant inheritance
 property_value: curated_content_resource "https://www.malacards.org/card/hypophosphatasia_adult" xsd:anyURI {source="MONDO:MalaCards"}
 property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-5002-8648
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10750" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/7693" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/8755" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/9867" xsd:anyURI
@@ -621148,7 +621148,7 @@ intersection_of: MONDO:0700097 MONDO:0017719 {source="https://orcid.org/0000-000
 [Term]
 id: MONDO:1010168
 name: childhood hypophosphatasia
-def: "Childhood-onset hypophosphatasia is a rare, mildform of hypophosphatasia characterized by onset after six months of age and widely variable clinical features from low bone mineral density for age, to unexplained fractures,skeletal deformities,and rickets with short stature and waddling gait." [Orphanet:247667]
+def: "A rare, mild form of hypophosphatasia characterized by onset after six months of age and widely variable clinical features from low bone mineral density for age, to unexplained fractures, skeletal deformities, and rickets with short stature and waddling gait. It can be inherited via either autosomal dominant or autosomal recessive inheritance." [Orphanet:247667, PMID:20301329]
 subset: doid {source="DOID:0110915"}
 subset: doid_rare {source="DOID:0110915"}
 subset: gard_rare {source="GARD:0028132", source="MONDO:GARD"}
@@ -621159,7 +621159,9 @@ subset: rare
 synonym: "childhood hypophosphatasia" EXACT [DOID:0110915] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
 synonym: "childhood-onset hypophosphatasia" RELATED [GARD:0008735]
 synonym: "hypophosphatasia of childhood" EXACT [MONDO:design_pattern, MONDO:patterns/childhood]
+synonym: "mild childhood hypophosphatasia" NARROW [PMID:20301329]
 synonym: "pediatric hypophosphatasia" EXACT [MONDO:design_pattern, MONDO:patterns/childhood]
+synonym: "severe childhood hypophosphatasia" NARROW [PMID:20301329]
 xref: DOID:0110915 {source="MONDO:equivalentTo"}
 xref: GARD:0028132 {source="MONDO:GARD"}
 xref: MEDGEN:65089 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
@@ -621172,6 +621174,7 @@ is_a: MONDO:0018570 ! hypophosphatasia
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/438 {source="OMIM:241510"} ! ALPL
 property_value: curated_content_resource "https://www.malacards.org/card/hypophosphatasia_childhood" xsd:anyURI {source="MONDO:MalaCards"}
 property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-5002-8648
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10750" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/7693" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/8755" xsd:anyURI
 property_value: seeAlso "https://rarediseases.info.nih.gov/diseases/8735/childhood-hypophosphatasia" xsd:anyURI {source="GARD:0008735"}
@@ -621179,7 +621182,7 @@ property_value: seeAlso "https://rarediseases.info.nih.gov/diseases/8735/childho
 [Term]
 id: MONDO:1010169
 name: infantile hypophosphatasia
-def: "Infantile hypophosphatasia (I-HPP) is a very rare, severe form of hypophosphatasia characterized by infantile rickets without elevated serum alkaline phosphatase (ALP) activity and a wide range of clinical manifestations due to hypomineralization." [Orphanet:247651]
+def: "A rare, severe form of hypophosphatasia characterized by infantile rickets without elevated serum alkaline phosphatase (ALP) activity and a wide range of clinical manifestations due to hypomineralization. An autosomal recessive pattern of inheritance is mostly reported. Few cases may be dominantly inherited." [OMIM:241500, Orphanet:247651]
 subset: doid {source="DOID:0110914"}
 subset: doid_rare {source="DOID:0110914"}
 subset: gard_rare {source="GARD:0028133", source="MONDO:GARD"}
@@ -621187,8 +621190,13 @@ subset: omim {source="OMIM:241500"}
 subset: ordo_subtype_of_a_disorder {source="Orphanet:247651"}
 subset: orphanet {source="Orphanet:247651"}
 subset: rare
+synonym: "HOPS" EXACT ABBREVIATION [OMIM:241500]
+synonym: "HPPI" EXACT ABBREVIATION [OMIM:241500]
+synonym: "hypophosphatasia, infantile" EXACT [OMIM:241500]
 synonym: "infantile hypophosphatasia" EXACT [DOID:0110914, icd11.foundation:1832803655, Orphanet:247651] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
-synonym: "phosphoethanolaminuria" RELATED EXCLUDE []
+synonym: "infantile phosphoethanolaminuria" EXACT [Orphanet:247651]
+synonym: "infantile Rathbun disease" EXACT [Orphanet:247651]
+synonym: "phosphoethanolaminuria" RELATED [OMIM:241500]
 xref: DOID:0110914 {source="MONDO:equivalentTo"}
 xref: GARD:0028133 {source="MONDO:GARD"}
 xref: icd11.foundation:1832803655 {source="MONDO:equivalentTo", source="https://orcid.org/0000-0002-7356-1779"}
@@ -621201,6 +621209,7 @@ is_a: MONDO:0018570 ! hypophosphatasia
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/438 {source="OMIM:241500"} ! ALPL
 property_value: curated_content_resource "https://www.malacards.org/card/hypophosphatasia_infantile" xsd:anyURI {source="MONDO:MalaCards"}
 property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-5002-8648
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10750" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/7693" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/8755" xsd:anyURI
 
@@ -703098,6 +703107,39 @@ synonym: "anterior-inferior ST-elevation myocardial infarction" NARROW [https://
 is_a: MONDO:0005068 {source="PMID:9292327", source="https://orcid.org/0000-0002-2908-3327"} ! myocardial infarction
 property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-7638-4659
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10844" xsd:anyURI
+
+[Term]
+id: MONDO:1060341
+name: ALPL-related semidominant hypophosphatasia spectrum
+def: "Any hypophosphatasia in which the cause of the disease is monoallelic or biallelic loss-of-function variation in the ALPL gene. It encompasses a disease spectrum from early-onset forms (perinatal lethal, prenatal benign, infantile) to later-onset forms (childhood, adult, odontohypophosphatasia), and asymptomatic carriers with a biochemical phenotype." [https://clinicalgenome.org/affiliation/40065/, https://clinicalgenome.org/affiliation/50177/, https://clinicalgenome.org/working-groups/60062/, https://orcid.org/0000-0002-5655-9589, PMID:20301329, PMID:32973344]
+synonym: "ALPL deficiency" BROAD [https://clinicalgenome.org/affiliation/40065/, https://clinicalgenome.org/affiliation/50177/, https://clinicalgenome.org/working-groups/60062/, https://orcid.org/0000-0002-5655-9589]
+synonym: "ALPL-related semidominant hypophosphatasia spectrum" EXACT [https://clinicalgenome.org/affiliation/40065/, https://clinicalgenome.org/affiliation/50177/, https://clinicalgenome.org/working-groups/60062/, https://orcid.org/0000-0002-5655-9589] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
+is_a: MONDO:0018570 {source="PMID:20301329", source="https://clinicalgenome.org/affiliation/40065/", source="https://clinicalgenome.org/affiliation/50177/", source="https://clinicalgenome.org/working-groups/60062/", source="https://orcid.org/0000-0002-5655-9589"} ! hypophosphatasia
+relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/438 {source="PMID:20301329", source="https://clinicalgenome.org/affiliation/40065/", source="https://clinicalgenome.org/affiliation/50177/", source="https://clinicalgenome.org/working-groups/60062/", source="https://orcid.org/0000-0002-5655-9589"} ! ALPL
+property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-7638-4659
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10750" xsd:anyURI
+
+[Term]
+id: MONDO:1060342
+name: ALPL-related dominant-negative hypophosphatasia
+def: "Any hypophosphatasia in which the cause of the disease is a variation in the ALPL gene that has a dominant-negative effect in functional studies. It causes a disease spectrum ranging from early-onset to later-onset forms." [https://clinicalgenome.org/affiliation/40065/, https://clinicalgenome.org/affiliation/50177/, https://clinicalgenome.org/working-groups/60062/, https://orcid.org/0000-0002-5655-9589, PMID:20301329, PMID:32973344]
+synonym: "ALPL-related dominant-negative hypophosphatasia" EXACT [https://clinicalgenome.org/affiliation/40065/, https://clinicalgenome.org/affiliation/50177/, https://clinicalgenome.org/working-groups/60062/, https://orcid.org/0000-0002-5655-9589] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
+is_a: MONDO:0018570 {source="PMID:32973344", source="https://clinicalgenome.org/affiliation/40065/", source="https://clinicalgenome.org/affiliation/50177/", source="https://clinicalgenome.org/working-groups/60062/", source="https://orcid.org/0000-0002-5655-9589"} ! hypophosphatasia
+relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/438 {source="PMID:32973344", source="https://clinicalgenome.org/affiliation/40065/", source="https://clinicalgenome.org/affiliation/50177/", source="https://clinicalgenome.org/working-groups/60062/", source="https://orcid.org/0000-0002-5655-9589"} ! ALPL
+property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-7638-4659
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10751" xsd:anyURI
+
+[Term]
+id: MONDO:1060343
+name: asymptomatic ALPL carrier with biochemical phenotype
+def: "An ALPL-related semidominant hypophosphatasia spectrum characterized by persistently low tissue-nonspecific alkaline phosphatase (TNSALP) activity, with or without elevated TNSALP substrates, in the absence of clinical signs or symptoms specific to hypophosphatasia." [https://clinicalgenome.org/affiliation/40065/, https://clinicalgenome.org/affiliation/50177/, https://clinicalgenome.org/working-groups/60062/, https://orcid.org/0000-0002-5655-9589, PMID:20301329]
+synonym: "asymptomatic ALPL carrier with biochemical phenotype" EXACT [https://clinicalgenome.org/affiliation/40065/, https://clinicalgenome.org/affiliation/50177/, https://clinicalgenome.org/working-groups/60062/, https://orcid.org/0000-0002-5655-9589] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
+synonym: "AWBP" EXACT ABBREVIATION [https://clinicalgenome.org/affiliation/40065/, https://clinicalgenome.org/affiliation/50177/, https://clinicalgenome.org/working-groups/60062/, https://orcid.org/0000-0002-5655-9589]
+synonym: "subclinical hypophosphatasia" EXACT [https://clinicalgenome.org/affiliation/40065/, https://clinicalgenome.org/affiliation/50177/, https://clinicalgenome.org/working-groups/60062/, https://orcid.org/0000-0002-5655-9589]
+is_a: MONDO:1060341 {source="PMID:20301329", source="https://clinicalgenome.org/affiliation/40065/", source="https://clinicalgenome.org/affiliation/50177/", source="https://clinicalgenome.org/working-groups/60062/", source="https://orcid.org/0000-0002-5655-9589"} ! ALPL-related semidominant hypophosphatasia spectrum
+relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/438 {source="PMID:20301329", source="https://clinicalgenome.org/affiliation/40065/", source="https://clinicalgenome.org/affiliation/50177/", source="https://clinicalgenome.org/working-groups/60062/", source="https://orcid.org/0000-0002-5655-9589"} ! ALPL
+property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-7638-4659
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10752" xsd:anyURI
 
 [Term]
 id: MONDO:1061000
