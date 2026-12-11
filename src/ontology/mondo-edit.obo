@@ -459253,23 +459253,11 @@ property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/
 
 [Term]
 id: MONDO:0018804
-name: MYO5B-related progressive familial intrahepatic cholestasis
-comment: This term is scheduled to be merged with MONDO:0030810 cholestasis, progressive familial intrahepatic, 10', based on the fact that the concept of these 2 terms are the same. This ID will therefore be obsoleted and replaced with MONDO:0030810
-subset: gard_rare {source="GARD:0021972", source="MONDO:GARD"}
-subset: nord_rare {source="MONDO:NORD"}
-subset: obsoletion_candidate
-subset: ordo_subtype_of_a_disorder {source="Orphanet:480491"}
-subset: orphanet {source="Orphanet:480491"}
-subset: rare
-synonym: "MYO5B deficiency" EXACT [Orphanet:480491]
-xref: GARD:0021972 {source="MONDO:GARD"}
-xref: MEDGEN:1826070 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
-xref: Orphanet:480491 {source="MONDO:equivalentTo"}
-xref: UMLS:C5680100 {source="MEDGEN:1826070", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
-is_a: MONDO:0015762 {source="Orphanet:480491"} ! progressive familial intrahepatic cholestasis
-property_value: curated_content_resource "https://www.malacards.org/card/cholestasis_progressive_familial_intrahepatic_10" xsd:anyURI {source="MONDO:MalaCards"}
+name: obsolete MYO5B-related progressive familial intrahepatic cholestasis
+property_value: IAO:0000231 MONDO:TermsMerged
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10511" xsd:anyURI
-property_value: IAO:0006012 "2026-12-01" xsd:string
+is_obsolete: true
+replaced_by: MONDO:0030810
 
 [Term]
 id: MONDO:0018805
@@ -542257,18 +542245,32 @@ property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/
 [Term]
 id: MONDO:0030810
 name: cholestasis, progressive familial intrahepatic, 10
-subset: gard_rare {source="GARD:0025641", source="MONDO:GARD"}
+def: "Any progressive familial intrahepatic cholestasis in which the cause of the disease is a variation in the MYO5B gene. Onset is in the first months or years of life, with jaundice, pruritus and hepatomegaly, and increased serum bilirubin and bile acids. Liver transaminases may be variably increased, but gamma-glutamyltransferase (GGT) is normal. Liver biopsy shows hepatocellular and canalicular cholestasis with giant cell change. Some patients have episodes of diarrhea or features of microvillus inclusion disease, but these tend to be transient and cholestasis dominates." [OMIM:619868, PMID:27532546, PMID:32304554]
+subset: gard_rare {source="GARD:0025641", source="GARD:0021972", source="MONDO:GARD"}
 subset: nord_rare {source="MONDO:NORD"}
 subset: omim {source="OMIM:619868"}
+subset: ordo_subtype_of_a_disorder {source="Orphanet:480491"}
+subset: orphanet {source="Orphanet:480491"}
 subset: rare
 synonym: "cholestasis, progressive familial intrahepatic, 10" EXACT [OMIM:619868]
+synonym: "MYO5B deficiency" BROAD [Orphanet:480491]
+synonym: "MYO5B-related progressive familial intrahepatic cholestasis" EXACT [Orphanet:480491]
 synonym: "PFIC10" EXACT ABBREVIATION [OMIM:619868]
+xref: GARD:0021972 {source="MONDO:GARD"}
 xref: GARD:0025641 {source="MONDO:GARD"}
-xref: MEDGEN:1807702 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
+xref: MEDGEN:1807702 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MONDO:preferredExternal"}
+xref: MEDGEN:1826070 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: OMIM:619868 {source="MONDO:equivalentTo"}
-xref: UMLS:C5676981 {source="MEDGEN:1807702", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
-is_a: MONDO:0015762 {source="OMIM:619868"} ! progressive familial intrahepatic cholestasis
+xref: Orphanet:480491 {source="MONDO:equivalentTo"}
+xref: UMLS:C5676981 {source="MEDGEN:1807702", source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MONDO:preferredExternal"}
+xref: UMLS:C5680100 {source="MEDGEN:1826070", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
+is_a: MONDO:0015762 {source="OMIM:619868", source="Orphanet:480491"} ! progressive familial intrahepatic cholestasis
+intersection_of: MONDO:0015762 ! progressive familial intrahepatic cholestasis
+intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/7603 ! MYO5B
+relationship: has_characteristic HP:0000007 {source="OMIM:619868", source="Orphanet:480491"} ! Autosomal recessive inheritance
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/7603 {source="OMIM:619868"} ! MYO5B
+property_value: curated_content_resource "https://www.malacards.org/card/cholestasis_progressive_familial_intrahepatic_10" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10511" xsd:anyURI
 
 [Term]
 id: MONDO:0030813
