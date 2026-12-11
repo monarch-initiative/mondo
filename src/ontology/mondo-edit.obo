@@ -544106,6 +544106,7 @@ property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/
 [Term]
 id: MONDO:0030938
 name: spermatogenic failure 52
+def: "Any spermatogenic failure in which the cause of the disease is a variation in the C14orf39 gene. It is characterized by azoospermic infertility resulting from meiotic arrest at the spermatocyte stage." [OMIM:619202, PMID:33508233]
 subset: doid {source="DOID:0112270"}
 subset: gard_rare {source="GARD:0016436", source="MONDO:GARD"}
 subset: omim {source="OMIM:619202"}
@@ -544119,13 +544120,16 @@ xref: MEDGEN:1785685 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: OMIM:619202 {source="MONDO:equivalentTo"}
 xref: UMLS:C5543094 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:1785685"}
 is_a: MONDO:0004983 {source="DOID:0112270", source="OMIM:619202"} ! spermatogenic failure
+is_a: MONDO:1060347 {source="PMID:33508233", source="https://clinicalgenome.org/affiliation/40073/"} ! C14orf39-related gametogenic failure
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/19849 {source="OMIM:619202"} ! C14orf39
 property_value: curated_content_resource "https://www.malacards.org/card/spermatogenic_failure_52" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10901" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/7693" xsd:anyURI
 
 [Term]
 id: MONDO:0030939
 name: premature ovarian failure 18
+def: "Any inherited primary ovarian failure in which the cause of the disease is a variation in the C14orf39 gene. It is characterized by irregular menstrual cycles and cessation of menstruation in the third decade of life. The uterus is small, and the ovaries may be small or rudimentary and do not show follicular activity." [OMIM:619203, PMID:33508233]
 subset: doid {source="DOID:0112269"}
 subset: gard_rare {source="GARD:0025666", source="MONDO:GARD"}
 subset: nord_rare {source="MONDO:NORD"}
@@ -544139,8 +544143,10 @@ xref: MEDGEN:1785989 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: OMIM:619203 {source="MONDO:equivalentTo"}
 xref: UMLS:C5543095 {source="MEDGEN:1785989", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 is_a: MONDO:0019852 {source="OMIM:619203"} ! inherited primary ovarian failure
+is_a: MONDO:1060347 {source="PMID:33508233", source="https://clinicalgenome.org/affiliation/40073/"} ! C14orf39-related gametogenic failure
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/19849 {source="OMIM:619203"} ! C14orf39
 property_value: curated_content_resource "https://www.malacards.org/card/premature_ovarian_failure_18" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10901" xsd:anyURI
 
 [Term]
 id: MONDO:0030941
@@ -703098,6 +703104,18 @@ synonym: "anterior-inferior ST-elevation myocardial infarction" NARROW [https://
 is_a: MONDO:0005068 {source="PMID:9292327", source="https://orcid.org/0000-0002-2908-3327"} ! myocardial infarction
 property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-7638-4659
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10844" xsd:anyURI
+
+[Term]
+id: MONDO:1060347
+name: C14orf39-related gametogenic failure
+def: "An infertility disorder caused by variation in the C14orf39 gene. Affected males may present with abnormal spermatogenesis due to meiotic arrest at the spermatocyte stage, while affected females may present with primary ovarian insufficiency." [https://clinicalgenome.org/affiliation/40073/, PMID:33508233, PMID:34718620]
+synonym: "C14orf39-related gametogenic failure" EXACT [https://clinicalgenome.org/affiliation/40073/] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
+is_a: MONDO:0005047 {source="https://clinicalgenome.org/affiliation/40073/"} ! infertility disorder
+intersection_of: MONDO:0005047 ! infertility disorder
+intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/19849 ! C14orf39
+relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/19849 {source="PMID:33508233", source="PMID:34718620", source="https://clinicalgenome.org/affiliation/40073/"} ! C14orf39
+property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-7638-4659
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10901" xsd:anyURI
 
 [Term]
 id: MONDO:1061000
