@@ -576906,22 +576906,28 @@ intersection_of: disease_has_feature NCIT:C147564 {source="NCIT:C114933"} ! Horm
 id: MONDO:0056815
 name: liver adenosquamous carcinoma
 def: "A rare carcinoma that arises from the intrahepatic bile ducts and is composed of malignant glandular cells and malignant squamous cells." [NCIT:C118630]
-subset: gard_rare {source="GARD:0025991", source="MONDO:GARD"}
+subset: gard_rare {source="GARD:0026058", source="GARD:0025991", source="MONDO:GARD"}
 subset: ncit {source="NCIT:C118630"}
 subset: otar {source="MONDO:OTAR"}
 subset: rare
+synonym: "adenosquamous intrahepatic cholangiocarcinoma" EXACT [NCIT:C118630]
+synonym: "intrahepatic bile duct adenosquamous carcinoma" EXACT [MONDO:patterns/location]
 synonym: "liver adenosquamous cancer" EXACT [NCIT:C118630]
 synonym: "liver adenosquamous carcinoma" EXACT [NCIT:C118630]
 xref: GARD:0025991 {source="MONDO:GARD"}
+xref: GARD:0026058 {source="MONDO:GARD"}
 xref: MEDGEN:858180 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: NCIT:C118630 {source="MONDO:equivalentTo"}
 xref: UMLS:C3898586 {source="MEDGEN:858180", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
+is_a: MONDO:0003549 {source="NCIT:C118630"} ! adenosquamous bile duct carcinoma
 is_a: MONDO:0006074 {source="NCIT:C118630"} ! adenosquamous carcinoma
 is_a: MONDO:0018531 {source="NCIT:C118630"} ! carcinoma of liver and intrahepatic biliary tract
 intersection_of: MONDO:0006074 ! adenosquamous carcinoma
-intersection_of: disease_has_location UBERON:0002107 ! liver
+intersection_of: disease_has_location UBERON:0003704 ! intrahepatic bile duct
 relationship: excluded_from_qc_check http://purl.obolibrary.org/obo/mondo/sparql/qc/general/qc-single-child.sparql
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10143" xsd:anyURI
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10619" xsd:anyURI
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/1275" xsd:anyURI
 
 [Term]
 id: MONDO:0056816
@@ -581064,21 +581070,11 @@ property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0001-520
 
 [Term]
 id: MONDO:0100132
-name: intrahepatic bile duct adenosquamous carcinoma
-def: "An adenosquamous carcinoma that arises from the intrahepatic bile ducts." [doi:10.1007/BF01222246, https://ci.nii.ac.jp/naid/10015744710/, MONDO:patterns/location]
-comment: This term is scheduled to be merged with MONDO:0056815 liver adenosquamous carcinoma, based on the fact that the concept of these 2 terms are the same. This ID will therefore be obsoleted and replaced with MONDO:0056815
-subset: gard_rare {source="GARD:0026058", source="MONDO:GARD"}
-subset: obsoletion_candidate
-subset: rare
-xref: GARD:0026058 {source="MONDO:GARD"}
-is_a: MONDO:0003549 {source="https://github.com/monarch-initiative/mondo/issues/1275"} ! adenosquamous bile duct carcinoma
-intersection_of: MONDO:0006074 ! adenosquamous carcinoma
-intersection_of: disease_has_location UBERON:0003704 ! intrahepatic bile duct
-relationship: excluded_from_qc_check http://purl.obolibrary.org/obo/mondo/sparql/qc/general/qc-single-child.sparql
-property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0001-5208-3432
-property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10143" xsd:anyURI
+name: obsolete intrahepatic bile duct adenosquamous carcinoma
+property_value: IAO:0000231 MONDO:TermsMerged
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10619" xsd:anyURI
-property_value: IAO:0006012 "2026-12-01" xsd:string
+is_obsolete: true
+replaced_by: MONDO:0056815
 
 [Term]
 id: MONDO:0100133
