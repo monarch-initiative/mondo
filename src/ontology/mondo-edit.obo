@@ -332913,7 +332913,7 @@ property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/
 [Term]
 id: MONDO:0013433
 name: primary sclerosing cholangitis
-def: "Primary sclerosing cholangitis (PSC) is a rare, slowly progressive liver disease characterized by inflammation and destruction of the intra- and/or extra-hepatic bile ducts that lead to cholestasis, liver fibrosis, liver cirrhosis and ultimately liver failure." [Orphanet:171]
+def: "A sclerosing cholangitis that is a rare, slowly progressive liver disease characterized by inflammation and destruction of the intra- and/or extra-hepatic bile ducts that lead to cholestasis, liver fibrosis, liver cirrhosis and ultimately liver failure." [Orphanet:171]
 subset: doid {source="DOID:0060643"}
 subset: doid_rare {source="DOID:0060643"}
 subset: gard_rare {source="GARD:0001280", source="MONDO:GARD"}
@@ -332924,7 +332924,7 @@ subset: ordo_disorder {source="Orphanet:171"}
 subset: orphanet {source="Orphanet:171"}
 subset: orphanet_rare {source="Orphanet:171"}
 subset: rare
-synonym: "cholangitis, primary sclerosing" RELATED []
+synonym: "cholangitis, primary sclerosing" EXACT [OMIM:613806]
 synonym: "PSC" EXACT ABBREVIATION [OMIM:613806, Orphanet:171]
 xref: DOID:0060643 {source="MONDO:equivalentTo"}
 xref: GARD:0001280 {source="MONDO:GARD"}
@@ -332933,6 +332933,7 @@ xref: icd11.foundation:857962451 {source="MONDO:equivalentTo", source="Orphanet:
 xref: MedDRA:10036732 {source="Orphanet:171", source="Orphanet:171/e"}
 xref: MEDGEN:107565 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: MESH:C536419 {source="Orphanet:171", source="Orphanet:171/e"}
+xref: MESH:D015209 {source="MONDO:mondoIsNarrowerThanSource"}
 xref: NANDO:1200440 {source="MONDO:NANDO", source="https://orcid.org/0000-0003-0011-764X", source="https://orcid.org/0000-0002-0170-9172"}
 xref: NANDO:2100265 {source="MONDO:NANDO", source="https://orcid.org/0000-0003-0011-764X", source="https://orcid.org/0000-0002-0170-9172"}
 xref: NCIT:C4828 {source="MONDO:equivalentTo"}
@@ -332943,6 +332944,7 @@ xref: SCTID:197441003 {source="MONDO:equivalentTo"}
 xref: UMLS:C0566602 {source="MEDGEN:107565", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 is_a: MONDO:0018646 {source="DOID:0060643", source="Orphanet:171"} ! sclerosing cholangitis
 property_value: curated_content_resource "https://www.malacards.org/card/cholangitis_primary_sclerosing" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10868" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/9097" xsd:anyURI
 
 [Term]
@@ -455996,7 +455998,7 @@ xref: EFO:0004268 {source="MONDO:equivalentTo", source="MONDO:EFO"}
 xref: GARD:0021868 {source="MONDO:GARD"}
 xref: HP:0030991 {source="MONDO:otherHierarchy"}
 xref: MEDGEN:3036 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
-xref: MESH:D015209 {source="EFO:0004268", source="DOID:14268"}
+xref: MESH:D015209 {source="EFO:0004268", source="MONDO:equivalentTo", source="DOID:14268"}
 xref: NANDO:1200440 {source="MONDO:NANDO", source="https://orcid.org/0000-0003-0011-764X", source="https://orcid.org/0000-0002-0170-9172"}
 xref: NANDO:2100265 {source="MONDO:NANDO", source="https://orcid.org/0000-0003-0011-764X", source="https://orcid.org/0000-0002-0170-9172"}
 xref: Orphanet:447771 {source="MONDO:equivalentTo"}
@@ -456008,6 +456010,7 @@ is_a: MONDO:0004789 {source="DOID:14268", source="NCIT:C4828"} ! cholangitis
 is_a: MONDO:0004868 {source="Orphanet:447771"} ! biliary tract disorder
 relationship: disease_has_location UBERON:0002294 {source="EFO:0000784"} ! biliary system
 property_value: curated_content_resource "https://www.malacards.org/card/sclerosing_cholangitis" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10868" xsd:anyURI
 property_value: IAO:0000589 "sclerosing cholangitis (disease)" xsd:string
 
 [Term]
@@ -544106,6 +544109,7 @@ property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/
 [Term]
 id: MONDO:0030938
 name: spermatogenic failure 52
+def: "Any spermatogenic failure in which the cause of the disease is a variation in the C14orf39 gene. It is characterized by azoospermic infertility resulting from meiotic arrest at the spermatocyte stage." [OMIM:619202, PMID:33508233]
 subset: doid {source="DOID:0112270"}
 subset: gard_rare {source="GARD:0016436", source="MONDO:GARD"}
 subset: omim {source="OMIM:619202"}
@@ -544119,13 +544123,16 @@ xref: MEDGEN:1785685 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: OMIM:619202 {source="MONDO:equivalentTo"}
 xref: UMLS:C5543094 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:1785685"}
 is_a: MONDO:0004983 {source="DOID:0112270", source="OMIM:619202"} ! spermatogenic failure
+is_a: MONDO:1060347 {source="PMID:33508233", source="https://clinicalgenome.org/affiliation/40073/"} ! C14orf39-related gametogenic failure
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/19849 {source="OMIM:619202"} ! C14orf39
 property_value: curated_content_resource "https://www.malacards.org/card/spermatogenic_failure_52" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10901" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/7693" xsd:anyURI
 
 [Term]
 id: MONDO:0030939
 name: premature ovarian failure 18
+def: "Any inherited primary ovarian failure in which the cause of the disease is a variation in the C14orf39 gene. It is characterized by irregular menstrual cycles and cessation of menstruation in the third decade of life. The uterus is small, and the ovaries may be small or rudimentary and do not show follicular activity." [OMIM:619203, PMID:33508233]
 subset: doid {source="DOID:0112269"}
 subset: gard_rare {source="GARD:0025666", source="MONDO:GARD"}
 subset: nord_rare {source="MONDO:NORD"}
@@ -544139,8 +544146,10 @@ xref: MEDGEN:1785989 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: OMIM:619203 {source="MONDO:equivalentTo"}
 xref: UMLS:C5543095 {source="MEDGEN:1785989", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 is_a: MONDO:0019852 {source="OMIM:619203"} ! inherited primary ovarian failure
+is_a: MONDO:1060347 {source="PMID:33508233", source="https://clinicalgenome.org/affiliation/40073/"} ! C14orf39-related gametogenic failure
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/19849 {source="OMIM:619203"} ! C14orf39
 property_value: curated_content_resource "https://www.malacards.org/card/premature_ovarian_failure_18" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10901" xsd:anyURI
 
 [Term]
 id: MONDO:0030941
@@ -576897,22 +576906,28 @@ intersection_of: disease_has_feature NCIT:C147564 {source="NCIT:C114933"} ! Horm
 id: MONDO:0056815
 name: liver adenosquamous carcinoma
 def: "A rare carcinoma that arises from the intrahepatic bile ducts and is composed of malignant glandular cells and malignant squamous cells." [NCIT:C118630]
-subset: gard_rare {source="GARD:0025991", source="MONDO:GARD"}
+subset: gard_rare {source="GARD:0026058", source="GARD:0025991", source="MONDO:GARD"}
 subset: ncit {source="NCIT:C118630"}
 subset: otar {source="MONDO:OTAR"}
 subset: rare
+synonym: "adenosquamous intrahepatic cholangiocarcinoma" EXACT [NCIT:C118630]
+synonym: "intrahepatic bile duct adenosquamous carcinoma" EXACT [MONDO:patterns/location]
 synonym: "liver adenosquamous cancer" EXACT [NCIT:C118630]
 synonym: "liver adenosquamous carcinoma" EXACT [NCIT:C118630]
 xref: GARD:0025991 {source="MONDO:GARD"}
+xref: GARD:0026058 {source="MONDO:GARD"}
 xref: MEDGEN:858180 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: NCIT:C118630 {source="MONDO:equivalentTo"}
 xref: UMLS:C3898586 {source="MEDGEN:858180", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
+is_a: MONDO:0003549 {source="NCIT:C118630"} ! adenosquamous bile duct carcinoma
 is_a: MONDO:0006074 {source="NCIT:C118630"} ! adenosquamous carcinoma
 is_a: MONDO:0018531 {source="NCIT:C118630"} ! carcinoma of liver and intrahepatic biliary tract
 intersection_of: MONDO:0006074 ! adenosquamous carcinoma
-intersection_of: disease_has_location UBERON:0002107 ! liver
+intersection_of: disease_has_location UBERON:0003704 ! intrahepatic bile duct
 relationship: excluded_from_qc_check http://purl.obolibrary.org/obo/mondo/sparql/qc/general/qc-single-child.sparql
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10143" xsd:anyURI
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10619" xsd:anyURI
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/1275" xsd:anyURI
 
 [Term]
 id: MONDO:0056816
@@ -581055,21 +581070,11 @@ property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0001-520
 
 [Term]
 id: MONDO:0100132
-name: intrahepatic bile duct adenosquamous carcinoma
-def: "An adenosquamous carcinoma that arises from the intrahepatic bile ducts." [doi:10.1007/BF01222246, https://ci.nii.ac.jp/naid/10015744710/, MONDO:patterns/location]
-comment: This term is scheduled to be merged with MONDO:0056815 liver adenosquamous carcinoma, based on the fact that the concept of these 2 terms are the same. This ID will therefore be obsoleted and replaced with MONDO:0056815
-subset: gard_rare {source="GARD:0026058", source="MONDO:GARD"}
-subset: obsoletion_candidate
-subset: rare
-xref: GARD:0026058 {source="MONDO:GARD"}
-is_a: MONDO:0003549 {source="https://github.com/monarch-initiative/mondo/issues/1275"} ! adenosquamous bile duct carcinoma
-intersection_of: MONDO:0006074 ! adenosquamous carcinoma
-intersection_of: disease_has_location UBERON:0003704 ! intrahepatic bile duct
-relationship: excluded_from_qc_check http://purl.obolibrary.org/obo/mondo/sparql/qc/general/qc-single-child.sparql
-property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0001-5208-3432
-property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10143" xsd:anyURI
+name: obsolete intrahepatic bile duct adenosquamous carcinoma
+property_value: IAO:0000231 MONDO:TermsMerged
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10619" xsd:anyURI
-property_value: IAO:0006012 "2026-12-01" xsd:string
+is_obsolete: true
+replaced_by: MONDO:0056815
 
 [Term]
 id: MONDO:0100133
@@ -618011,15 +618016,25 @@ relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/
 [Term]
 id: MONDO:0979876
 name: Wilms tumor 7
+def: "Hereditary tumor predisposition due to variation in the TRIM28 gene, classified as a hereditary Wilms tumor. Germline loss-of-function variants predispose to Wilms tumor, often accompanied by loss of heterozygosity with retention of the TRIM28 variant allele in the tumor. Inherited variants are transmitted from the mother. The diagnosis usually occurs in the first four years of life. The Wilms tumor is mainly epithelial or epithelial-predominant, may be unilateral or bilateral, and has an excellent prognosis." [OMIM:621332, PMID:29912901, PMID:30694527, PMID:30885698]
 subset: gard_rare {source="GARD:0028125", source="MONDO:GARD"}
 subset: omim {source="OMIM:621332"}
 subset: rare
+synonym: "TRIM28-related Wilms tumor" EXACT [PMID:30694527]
+synonym: "Wilms tumor 7" EXACT [OMIM:621332]
+synonym: "WT7" EXACT ABBREVIATION [OMIM:621332]
 xref: GARD:0028125 {source="MONDO:GARD"}
 xref: MEDGEN:1896135 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: OMIM:621332 {source="MONDO:equivalentTo"}
 xref: UMLS:C6065906 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:1896135"}
 is_a: MONDO:0003321 {source="OMIM:621332", source="https://orcid.org/0000-0002-4142-7153"} ! hereditary Wilms tumor
-relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/16384 {source="OMIM:621332"} ! TRIM28
+is_a: MONDO:0006058 {source="PMID:30694527"} ! Wilms tumor
+is_a: MONDO:0015356 {source="OMIM:621332", source="PMID:30694527"} ! hereditary neoplastic syndrome
+intersection_of: MONDO:0003321 ! hereditary Wilms tumor
+intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/16384 ! TRIM28
+relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/16384 {source="OMIM:621332", source="PMID:30694527"} ! TRIM28
+relationship: predisposes_towards MONDO:0006058 {source="OMIM:621332", source="PMID:29912901"} ! Wilms tumor
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10889" xsd:anyURI
 
 [Term]
 id: MONDO:0979877
@@ -703109,6 +703124,18 @@ intersection_of: MONDO:0029000 ! poisoning
 intersection_of: realized_in_response_to_stimulus CHEBI:27563
 property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-7638-4659
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10860" xsd:anyURI
+
+[Term]
+id: MONDO:1060347
+name: C14orf39-related gametogenic failure
+def: "An infertility disorder caused by variation in the C14orf39 gene. Affected males may present with abnormal spermatogenesis due to meiotic arrest at the spermatocyte stage, while affected females may present with primary ovarian insufficiency." [https://clinicalgenome.org/affiliation/40073/, PMID:33508233, PMID:34718620]
+synonym: "C14orf39-related gametogenic failure" EXACT [https://clinicalgenome.org/affiliation/40073/] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
+is_a: MONDO:0005047 {source="https://clinicalgenome.org/affiliation/40073/"} ! infertility disorder
+intersection_of: MONDO:0005047 ! infertility disorder
+intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/19849 ! C14orf39
+relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/19849 {source="PMID:33508233", source="PMID:34718620", source="https://clinicalgenome.org/affiliation/40073/"} ! C14orf39
+property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-7638-4659
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10901" xsd:anyURI
 
 [Term]
 id: MONDO:1061000
