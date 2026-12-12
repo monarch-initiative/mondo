@@ -618016,15 +618016,25 @@ relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/
 [Term]
 id: MONDO:0979876
 name: Wilms tumor 7
+def: "Hereditary tumor predisposition due to variation in the TRIM28 gene, classified as a hereditary Wilms tumor. Germline loss-of-function variants predispose to Wilms tumor, often accompanied by loss of heterozygosity with retention of the TRIM28 variant allele in the tumor. Inherited variants are transmitted from the mother. The diagnosis usually occurs in the first four years of life. The Wilms tumor is mainly epithelial or epithelial-predominant, may be unilateral or bilateral, and has an excellent prognosis." [OMIM:621332, PMID:29912901, PMID:30694527, PMID:30885698]
 subset: gard_rare {source="GARD:0028125", source="MONDO:GARD"}
 subset: omim {source="OMIM:621332"}
 subset: rare
+synonym: "TRIM28-related Wilms tumor" EXACT [PMID:30694527]
+synonym: "Wilms tumor 7" EXACT [OMIM:621332]
+synonym: "WT7" EXACT ABBREVIATION [OMIM:621332]
 xref: GARD:0028125 {source="MONDO:GARD"}
 xref: MEDGEN:1896135 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: OMIM:621332 {source="MONDO:equivalentTo"}
 xref: UMLS:C6065906 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:1896135"}
 is_a: MONDO:0003321 {source="OMIM:621332", source="https://orcid.org/0000-0002-4142-7153"} ! hereditary Wilms tumor
-relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/16384 {source="OMIM:621332"} ! TRIM28
+is_a: MONDO:0006058 {source="PMID:30694527"} ! Wilms tumor
+is_a: MONDO:0015356 {source="OMIM:621332", source="PMID:30694527"} ! hereditary neoplastic syndrome
+intersection_of: MONDO:0003321 ! hereditary Wilms tumor
+intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/16384 ! TRIM28
+relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/16384 {source="OMIM:621332", source="PMID:30694527"} ! TRIM28
+relationship: predisposes_towards MONDO:0006058 {source="OMIM:621332", source="PMID:29912901"} ! Wilms tumor
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10889" xsd:anyURI
 
 [Term]
 id: MONDO:0979877
