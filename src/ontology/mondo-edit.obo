@@ -287736,7 +287736,6 @@ subset: orphanet {source="Orphanet:93476"}
 subset: otar {source="MONDO:OTAR"}
 subset: rare
 synonym: "Hurler-Scheie syndrome" EXACT [ICD10CM:E76.02, NCIT:C122782, OMIM:607015, Orphanet:93476] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
-synonym: "Hurler–Scheie syndrome" RELATED [GARD:0012560]
 synonym: "MPS I H-S" EXACT [NCIT:C122782]
 synonym: "MPS1-HS" RELATED [GARD:0012560]
 synonym: "MPS1H/S" EXACT ABBREVIATION [DOID:0111389, Orphanet:93476]
@@ -287744,7 +287743,6 @@ synonym: "MPSIH/S" EXACT ABBREVIATION [DOID:0111389, Orphanet:93476]
 synonym: "mucopolysaccharidosis IH/S" RELATED [GARD:0012560]
 synonym: "mucopolysaccharidosis type 1H/S" EXACT [DOID:0111389, Orphanet:93476]
 synonym: "mucopolysaccharidosis type IH/S" EXACT [OMIM:607015, Orphanet:93476]
-synonym: "mucopolysaccharidosis, mps-I-s" EXACT []
 xref: DOID:0111389 {source="MONDO:equivalentTo"}
 xref: GARD:0012560 {source="MONDO:GARD"}
 xref: ICD10CM:E76.0 {source="Orphanet:93476"}
@@ -287762,10 +287760,12 @@ is_a: MONDO:0001586 {source="DOID:0111389", source="NCIT:C122782", source="Orpha
 is_a: MONDO:0002254 {source="NCIT:C122782"} ! syndromic disease
 is_a: MONDO:0019249 {source="OMIM:607015"} ! mucopolysaccharidosis
 is_a: MONDO:0800088 {source="PMID:31633310"} ! lysosomal storage disease with skeletal involvement
+is_a: MONDO:1060348 {source="PMID:31194252", source="https://orcid.org/0000-0001-5705-7831"} ! mucopolysaccharidosis type 1, attenuated form
 disjoint_from: MONDO:0011760 ! Scheie syndrome
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/5391 {source="OMIM:607015"} ! IDUA
 property_value: curated_content_resource "https://www.malacards.org/card/hurler_scheie_syndrome" xsd:anyURI {source="MONDO:MalaCards"}
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10711" xsd:anyURI
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10863" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/4948" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/9097" xsd:anyURI
 
@@ -287809,9 +287809,11 @@ is_a: MONDO:0001586 {source="DOID:0060222", source="NCIT:C61265", source="Orphan
 is_a: MONDO:0002254 {source="NCIT:C61265"} ! syndromic disease
 is_a: MONDO:0019249 {source="OMIM:607016"} ! mucopolysaccharidosis
 is_a: MONDO:0800088 {source="PMID:31633310"} ! lysosomal storage disease with skeletal involvement
+is_a: MONDO:1060348 {source="PMID:31194252", source="https://orcid.org/0000-0001-5705-7831"} ! mucopolysaccharidosis type 1, attenuated form
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/5391 {source="OMIM:607016"} ! IDUA
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10692" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10711" xsd:anyURI
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10863" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/4948" xsd:anyURI
 property_value: seeAlso "https://rarediseases.info.nih.gov/diseases/12561/scheie-syndrome" xsd:anyURI {source="GARD:0012561"}
 
@@ -703138,6 +703140,17 @@ intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.o
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/19849 {source="PMID:33508233", source="PMID:34718620", source="https://clinicalgenome.org/affiliation/40073/"} ! C14orf39
 property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-7638-4659
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10901" xsd:anyURI
+
+[Term]
+id: MONDO:1060348
+name: mucopolysaccharidosis type 1, attenuated form
+def: "The less severe forms of mucopolysaccharidosis type 1, comprising Hurler-Scheie syndrome and Scheie syndrome. Clinical onset is usually between ages three and ten years. It is distinguished from the severe form (Hurler syndrome) by a later onset, longer survival and absent or milder neurologic involvement: development may be normal, although learning disabilities and psychiatric manifestations can appear later in life." [https://orcid.org/0000-0001-5705-7831, PMID:20301341, PMID:31194252]
+synonym: "attenuated MPS I" EXACT [https://orcid.org/0000-0001-5705-7831]
+synonym: "attenuated mucopolysaccharidosis type I" EXACT [https://orcid.org/0000-0001-5705-7831]
+is_a: MONDO:0001586 {source="PMID:20301341", source="https://orcid.org/0000-0001-5705-7831"} ! mucopolysaccharidosis type 1
+relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/5391 {source="PMID:20301341", source="https://orcid.org/0000-0001-5705-7831"} ! IDUA
+property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-7638-4659
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10863" xsd:anyURI
 
 [Term]
 id: MONDO:1061000
