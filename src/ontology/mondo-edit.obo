@@ -279876,7 +279876,7 @@ property_value: seeAlso "https://rarediseases.info.nih.gov/diseases/9662/leber-c
 [Term]
 id: MONDO:0011459
 name: arrhythmogenic right ventricular dysplasia 5
-def: "Any arrhythmogenic right ventricular cardiomyopathy in which the cause of the disease is a mutation in the TMEM43 gene." [MONDO:patterns/disease_series_by_gene]
+def: "Any familial isolated arrhythmogenic right ventricular dysplasia in which the cause of the disease is a variation in the TMEM43 gene. Inheritance is autosomal dominant. The disease entity is characterized by cardiomyopathy with or without fibrofatty replacement and ventricular arrhythmia. The age of onset is highly variable and sex-specific with males developing disease in adolescence or early adulthood and females several decades later on average." [https://clinicalgenome.org/affiliation/40104/, MONDO:patterns/disease_series_by_gene]
 subset: clingen {source="MONDO:CLINGEN"}
 subset: doid {source="DOID:0110074"}
 subset: gard_rare {source="GARD:0024800", source="MONDO:GARD"}
@@ -279886,13 +279886,12 @@ subset: otar {source="MONDO:OTAR"}
 subset: rare
 synonym: "arrhythmogenic right ventricular cardiomyopathy 5" EXACT [DOID:0110074, OMIM:604400]
 synonym: "arrhythmogenic right ventricular cardiomyopathy caused by mutation in TMEM43" EXACT [MONDO:design_pattern]
-synonym: "arrhythmogenic right ventricular dysplasia 5" EXACT [DOID:0110074] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
-synonym: "arrhythmogenic right ventricular dysplasia type 5" EXACT []
-synonym: "arrhythmogenic right ventricular dysplasia, familial, 5" RELATED []
-synonym: "arrhythmogenic right ventricular dysplasia, familial, type 5" EXACT []
+synonym: "arrhythmogenic right ventricular dysplasia 5" EXACT [DOID:0110074]
+synonym: "arrhythmogenic right ventricular dysplasia, familial, 5" EXACT [OMIM:604400]
 synonym: "ARVC5" EXACT ABBREVIATION [DOID:0110074, OMIM:604400]
 synonym: "ARVD5" EXACT ABBREVIATION [DOID:0110074, OMIM:604400]
 synonym: "TMEM43 arrhythmogenic right ventricular cardiomyopathy" EXACT [MONDO:design_pattern, MONDO:patterns/disease_series_by_gene]
+synonym: "TMEM43-related arrhythmogenic cardiomyopathy" EXACT [https://clinicalgenome.org/affiliation/40104/] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
 xref: DOID:0110074 {source="MONDO:equivalentTo"}
 xref: GARD:0024800 {source="MONDO:GARD"}
 xref: ICD10CM:I42.8 {source="DOID:0110074"}
@@ -279904,8 +279903,10 @@ is_a: MONDO:0016342 {source="DOID:0110074", source="MESH:C565776", source="MONDO
 intersection_of: MONDO:0016342 ! familial isolated arrhythmogenic right ventricular dysplasia
 intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/28472 ! TMEM43
 relationship: curated_content_resource https://search.clinicalgenome.org/kb/conditions/MONDO:0011459 {source="MONDO:CLINGEN"}
+relationship: has_characteristic HP:0000006 {source="https://clinicalgenome.org/affiliation/40104/"} ! Autosomal dominant inheritance
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/28472 {source="OMIM:604400"} ! TMEM43
 property_value: curated_content_resource "https://www.malacards.org/card/arrhythmogenic_right_ventricular_dysplasia_familial_5" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10904" xsd:anyURI
 
 [Term]
 id: MONDO:0011460
@@ -297327,20 +297328,18 @@ property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/
 [Term]
 id: MONDO:0012111
 name: hypertrophic cardiomyopathy 8
-def: "Any hypertrophic cardiomyopathy in which the cause of the disease is a mutation in the MYL3 gene." [MONDO:patterns/disease_series_by_gene]
+def: "Any hypertrophic cardiomyopathy in which the cause of the disease is a variation in the MYL3 gene, whose protein product forms part of the cardiac sarcomere. It is a primary cardiomyopathy. Inheritance is autosomal dominant. Phenotypes of this disease present as arrhythmia or conduction defects. There is a highly variable spectrum of severity and age-of-onset with early childhood to adult onset reported in the literature." [https://clinicalgenome.org/affiliation/40104/, MONDO:patterns/disease_series_by_gene]
 subset: doid {source="DOID:0110314"}
 subset: gard_rare {source="GARD:0024842", source="MONDO:GARD"}
 subset: nord_rare {source="MONDO:NORD"}
 subset: omim {source="OMIM:608751"}
 subset: rare
 synonym: "cardiomyopathy, familial hypertrophic, 8" EXACT [DOID:0110314, OMIM:608751]
-synonym: "cardiomyopathy, familial hypertrophic, type 8" EXACT []
-synonym: "cardiomyopathy, hypertrophic, 8" EXACT []
-synonym: "CMH8" RELATED ABBREVIATION []
-synonym: "hypertrophic cardiomyopathy 8" EXACT [DOID:0110314] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
+synonym: "CMH8" EXACT ABBREVIATION [OMIM:608751]
+synonym: "hypertrophic cardiomyopathy 8" EXACT [DOID:0110314]
 synonym: "hypertrophic cardiomyopathy caused by mutation in MYL3" EXACT [MONDO:design_pattern]
-synonym: "hypertrophic cardiomyopathy type 8" EXACT []
 synonym: "MYL3 hypertrophic cardiomyopathy" EXACT [MONDO:design_pattern, MONDO:patterns/disease_series_by_gene]
+synonym: "MYL3-related hypertrophic cardiomyopathy" EXACT [https://clinicalgenome.org/affiliation/40104/] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
 xref: DOID:0110314 {source="MONDO:equivalentTo"}
 xref: GARD:0024842 {source="MONDO:GARD"}
 xref: MEDGEN:324806 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
@@ -297351,14 +297350,16 @@ is_a: MONDO:0005045 {source="DC-OMIM:608751", source="DOID:0110314", source="MES
 is_a: MONDO:0024573 {source="DOID:0110314", source="MESH:C563866", source="MONDO:OMIM", source="OMIM:608751"} ! familial hypertrophic cardiomyopathy
 intersection_of: MONDO:0005045 ! hypertrophic cardiomyopathy
 intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/7584 ! MYL3
+relationship: has_characteristic HP:0000006 {source="https://clinicalgenome.org/affiliation/40104/"} ! Autosomal dominant inheritance
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/7584 {source="OMIM:608751"} ! MYL3
 property_value: curated_content_resource "https://www.malacards.org/card/cardiomyopathy_familial_hypertrophic_8" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10904" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/4521" xsd:anyURI
 
 [Term]
 id: MONDO:0012112
 name: hypertrophic cardiomyopathy 10
-def: "Any hypertrophic cardiomyopathy in which the cause of the disease is a mutation in the MYL2 gene." [MONDO:patterns/disease_series_by_gene]
+def: "Any hypertrophic cardiomyopathy in which the cause of the disease is a variation in the MYL2 gene, whose protein product forms part of the cardiac sarcomere. It is a primary cardiomyopathy. Inheritance is autosomal dominant. Phenotypes of this disease present as arrhythmia or conduction defects. There is a highly variable spectrum of severity and age-of-onset with early childhood to adult onset reported in the literature." [https://clinicalgenome.org/affiliation/40104/, MONDO:patterns/disease_series_by_gene]
 subset: clingen {source="MONDO:CLINGEN"}
 subset: doid {source="DOID:0110316"}
 subset: gard_rare {source="GARD:0024843", source="MONDO:GARD"}
@@ -297367,13 +297368,11 @@ subset: omim {source="OMIM:608758"}
 subset: otar {source="MONDO:OTAR"}
 subset: rare
 synonym: "cardiomyopathy, familial hypertrophic, 10" EXACT [DOID:0110316, OMIM:608758]
-synonym: "cardiomyopathy, familial hypertrophic, type 10" EXACT []
-synonym: "cardiomyopathy, hypertrophic, 10" EXACT []
 synonym: "CMH10" EXACT ABBREVIATION [DOID:0110316, OMIM:608758]
-synonym: "hypertrophic cardiomyopathy 10" EXACT [DOID:0110316] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
+synonym: "hypertrophic cardiomyopathy 10" EXACT [DOID:0110316]
 synonym: "hypertrophic cardiomyopathy caused by mutation in MYL2" EXACT [MONDO:design_pattern]
-synonym: "hypertrophic cardiomyopathy type 10" EXACT []
 synonym: "MYL2 hypertrophic cardiomyopathy" EXACT [MONDO:design_pattern, MONDO:patterns/disease_series_by_gene]
+synonym: "MYL2-related hypertrophic cardiomyopathy" EXACT [https://clinicalgenome.org/affiliation/40104/] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
 xref: DOID:0110316 {source="MONDO:equivalentTo"}
 xref: GARD:0024843 {source="MONDO:GARD"}
 xref: MEDGEN:331754 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
@@ -297385,8 +297384,10 @@ is_a: MONDO:0024573 {source="DOID:0110316", source="MESH:C563865", source="MONDO
 intersection_of: MONDO:0005045 ! hypertrophic cardiomyopathy
 intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/7583 ! MYL2
 relationship: curated_content_resource https://search.clinicalgenome.org/kb/conditions/MONDO:0012112 {source="MONDO:CLINGEN"}
+relationship: has_characteristic HP:0000006 {source="https://clinicalgenome.org/affiliation/40104/"} ! Autosomal dominant inheritance
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/7583 {source="OMIM:608758"} ! MYL2
 property_value: curated_content_resource "https://www.malacards.org/card/cardiomyopathy_familial_hypertrophic_10" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10904" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/4521" xsd:anyURI
 
 [Term]
@@ -299121,21 +299122,20 @@ property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/
 [Term]
 id: MONDO:0012180
 name: arrhythmogenic right ventricular dysplasia 9
-def: "Any familial isolated arrhythmogenic right ventricular dysplasia in which the cause of the disease is a mutation in the PKP2 gene." [MONDO:patterns/disease_series_by_gene]
+def: "Any familial isolated arrhythmogenic right ventricular dysplasia in which the cause of the disease is a variation in the PKP2 gene. Inheritance is autosomal dominant. The disease entity is characterized by cardiomyopathy predominantly affecting the right ventricle with or without fibrofatty replacement and fibrosis and ventricular arrhythmia. Patients typically fulfill 2010 Task Force Criteria for ARVC. The age of onset is variable though a majority of cases are reported to first develop features of disease between adolescence and early-middle adulthood." [https://clinicalgenome.org/affiliation/40104/, MONDO:patterns/disease_series_by_gene]
 subset: doid {source="DOID:0110077"}
 subset: gard_rare {source="GARD:0024852", source="MONDO:GARD"}
 subset: nord_rare {source="MONDO:NORD"}
 subset: omim {source="OMIM:609040"}
 subset: rare
 synonym: "arrhythmogenic right ventricular cardiomyopathy 9" EXACT [DOID:0110077, OMIM:609040]
-synonym: "arrhythmogenic right ventricular dysplasia 9" EXACT [DOID:0110077] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
-synonym: "arrhythmogenic right ventricular dysplasia type 9" EXACT []
-synonym: "arrhythmogenic right ventricular dysplasia, familial, 9" RELATED []
-synonym: "arrhythmogenic right ventricular dysplasia, familial, type 9" EXACT []
+synonym: "arrhythmogenic right ventricular dysplasia 9" EXACT [DOID:0110077]
+synonym: "arrhythmogenic right ventricular dysplasia, familial, 9" EXACT [OMIM:609040]
 synonym: "ARVC9" EXACT ABBREVIATION [DOID:0110077, OMIM:609040]
 synonym: "ARVD9" EXACT ABBREVIATION [DOID:0110077, OMIM:609040]
 synonym: "familial isolated arrhythmogenic right ventricular dysplasia caused by mutation in PKP2" EXACT [MONDO:design_pattern]
 synonym: "PKP2 familial isolated arrhythmogenic right ventricular dysplasia" EXACT [MONDO:design_pattern, MONDO:patterns/disease_series_by_gene]
+synonym: "PKP2-related arrhythmogenic cardiomyopathy" EXACT [https://clinicalgenome.org/affiliation/40104/] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
 xref: DOID:0110077 {source="MONDO:equivalentTo"}
 xref: GARD:0024852 {source="MONDO:GARD"}
 xref: ICD10CM:I42.8 {source="DOID:0110077"}
@@ -299146,8 +299146,10 @@ xref: UMLS:C1836906 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source=
 is_a: MONDO:0016342 {source="DOID:0110077", source="MESH:C563808", source="MONDO:Redundant", source="OMIM:609040", source="Orphanet:217656/btnt"} ! familial isolated arrhythmogenic right ventricular dysplasia
 intersection_of: MONDO:0016342 ! familial isolated arrhythmogenic right ventricular dysplasia
 intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/9024 ! PKP2
+relationship: has_characteristic HP:0000006 {source="https://clinicalgenome.org/affiliation/40104/"} ! Autosomal dominant inheritance
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/9024 {source="OMIM:609040"} ! PKP2
 property_value: curated_content_resource "https://www.malacards.org/card/arrhythmogenic_right_ventricular_dysplasia_familial_9" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10904" xsd:anyURI
 
 [Term]
 id: MONDO:0012181
@@ -305654,7 +305656,7 @@ property_value: curated_content_resource "https://www.malacards.org/card/senior_
 [Term]
 id: MONDO:0012434
 name: arrhythmogenic right ventricular dysplasia 10
-def: "Any arrhythmogenic right ventricular cardiomyopathy in which the cause of the disease is a mutation in the DSG2 gene." [MONDO:patterns/disease_series_by_gene]
+def: "Any familial isolated arrhythmogenic right ventricular dysplasia in which the cause of the disease is a variation in the DSG2 gene. The disease entity is characterized by cardiomyopathy often disproportionally affecting the right ventricle with or without fibrofatty replacement and fibrosis and ventricular arrhythmias. Inheritance includes both autosomal dominant and autosomal recessive forms with similar phenotypes. The age of onset is highly variable with onset in both childhood and adulthood noted in reported cases." [https://clinicalgenome.org/affiliation/40104/, MONDO:patterns/disease_series_by_gene]
 subset: doid {source="DOID:0110081"}
 subset: gard_rare {source="GARD:0024865", source="MONDO:GARD"}
 subset: nord_rare {source="MONDO:NORD"}
@@ -305662,13 +305664,12 @@ subset: omim {source="OMIM:610193"}
 subset: rare
 synonym: "arrhythmogenic right ventricular cardiomyopathy 10" EXACT [DOID:0110081, OMIM:610193]
 synonym: "arrhythmogenic right ventricular cardiomyopathy caused by mutation in DSG2" EXACT [MONDO:design_pattern]
-synonym: "arrhythmogenic right ventricular dysplasia 10" EXACT [DOID:0110081] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
-synonym: "arrhythmogenic right ventricular dysplasia type 10" EXACT []
-synonym: "arrhythmogenic right ventricular dysplasia, familial, 10" RELATED []
-synonym: "arrhythmogenic right ventricular dysplasia, familial, type 10" EXACT []
+synonym: "arrhythmogenic right ventricular dysplasia 10" EXACT [DOID:0110081]
+synonym: "arrhythmogenic right ventricular dysplasia, familial, 10" EXACT [OMIM:610193]
 synonym: "ARVC10" EXACT ABBREVIATION [DOID:0110081, OMIM:610193]
 synonym: "ARVD10" EXACT ABBREVIATION [DOID:0110081, OMIM:610193]
 synonym: "DSG2 arrhythmogenic right ventricular cardiomyopathy" EXACT [MONDO:design_pattern, MONDO:patterns/disease_series_by_gene]
+synonym: "DSG2-related arrhythmogenic cardiomyopathy" EXACT [https://clinicalgenome.org/affiliation/40104/] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
 xref: DOID:0110081 {source="MONDO:equivalentTo"}
 xref: GARD:0024865 {source="MONDO:GARD"}
 xref: ICD10CM:I42.8 {source="DOID:0110081"}
@@ -305684,6 +305685,7 @@ relationship: excluded_subClassOf MONDO:0017402 {source="https://orcid.org/0000-
 relationship: excluded_subClassOf MONDO:0017403 {source="https://orcid.org/0000-0001-5208-3432"} ! familial isolated arrhythmogenic ventricular dysplasia, right dominant form
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/3049 {source="OMIM:610193"} ! DSG2
 property_value: curated_content_resource "https://www.malacards.org/card/arrhythmogenic_right_ventricular_dysplasia_familial_10" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10904" xsd:anyURI
 
 [Term]
 id: MONDO:0012435
