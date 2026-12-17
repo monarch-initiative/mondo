@@ -300564,7 +300564,7 @@ intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.o
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/16877 {source="OMIM:609260"} ! MFN2
 property_value: curated_content_resource "https://www.malacards.org/card/charcot_marie_tooth_disease_axonal_autosomal_dominant_type_2a2a" xsd:anyURI {source="MONDO:MalaCards"}
 property_value: curated_content_resource "https://www.malacards.org/card/charcot_marie_tooth_disease_type_2a2a" xsd:anyURI {source="MONDO:MalaCards"}
-property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10320" xsd:string
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10320" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/4521" xsd:anyURI
 
 [Term]
@@ -371943,7 +371943,7 @@ subset: rare
 synonym: "Charcot-Marie-Tooth disease axonal type 2CC" EXACT [DOID:0110180] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
 synonym: "Charcot-Marie-Tooth disease caused by mutation in NEFH" EXACT [MONDO:design_pattern]
 synonym: "Charcot-Marie-Tooth disease, axonal, type 2cc" EXACT [OMIM:616924]
-synonym: "CMT type 2CC" EXACT ABBREVIATION [https://orcid.org/0000-0001-5208-3432]
+synonym: "CMT type 2CC" EXACT [https://orcid.org/0000-0001-5208-3432]
 synonym: "CMT2CC" EXACT ABBREVIATION [DOID:0110180, OMIM:616924]
 synonym: "NEFH Charcot-Marie-Tooth disease" EXACT [MONDO:design_pattern, MONDO:patterns/disease_series_by_gene]
 xref: DOID:0110180 {source="MONDO:equivalentTo"}
@@ -538219,6 +538219,7 @@ subset: orphanet {source="Orphanet:700508"}
 subset: orphanet_rare {source="Orphanet:700508"}
 subset: otar {source="MONDO:OTAR"}
 subset: rare
+synonym: "CMT-SORD" EXACT ABBREVIATION [https://expertsincmt.org/subtype/cmt-sord/]
 synonym: "sorbitol dehydrogenase deficiency" EXACT [OMIM:618912, Orphanet:700508]
 synonym: "sorbitol dehydrogenase deficiency with peripheral neuropathy" EXACT [DOID:0081427, OMIM:618912]
 synonym: "SORDD" EXACT ABBREVIATION [DOID:0081427, OMIM:618912]
@@ -538232,6 +538233,7 @@ is_a: MONDO:0003847 {source="https://orcid.org/0000-0001-5208-3432"} ! hereditar
 is_a: MONDO:0015363 {source="DOID:0081427", source="OMIM:618912"} ! neuronopathy, distal hereditary motor, autosomal recessive
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/11184 {source="OMIM:618912"} ! SORD
 property_value: curated_content_resource "https://www.malacards.org/card/neuronopathy_distal_hereditary_motor_autosomal_recessive_8" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10320" xsd:anyURI
 
 [Term]
 id: MONDO:0030056
@@ -539835,6 +539837,7 @@ subset: nord_rare {source="MONDO:NORD"}
 subset: omim {source="OMIM:619519"}
 subset: rare
 synonym: "Charcot-Marie-Tooth neuropathy" EXACT []
+synonym: "CMT type 2FF" EXACT [https://orcid.org/0000-0001-5208-3432]
 synonym: "CMT2FF" EXACT ABBREVIATION [OMIM:619519]
 xref: GARD:0025558 {source="MONDO:GARD"}
 xref: MEDGEN:1794191 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
@@ -539843,6 +539846,7 @@ xref: UMLS:C5561981 {source="MEDGEN:1794191", source="MONDO:equivalentTo", sourc
 is_a: MONDO:0015626 {source="OMIM:619519"} ! Charcot-Marie-Tooth disease
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/17601 {source="OMIM:619519"} ! CADM3
 property_value: curated_content_resource "https://www.malacards.org/card/charcot_marie_tooth_disease_axonal_type_2ff" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10320" xsd:anyURI
 
 [Term]
 id: MONDO:0030434
@@ -540074,6 +540078,7 @@ subset: nord_rare {source="MONDO:NORD"}
 subset: omim {source="OMIM:619574"}
 subset: otar {source="MONDO:OTAR"}
 subset: rare
+synonym: "CMT type 2HH" EXACT [https://orcid.org/0000-0001-5208-3432]
 synonym: "CMT2HH" EXACT ABBREVIATION [OMIM:619574]
 xref: GARD:0025568 {source="MONDO:GARD"}
 xref: MEDGEN:1794213 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
@@ -540082,6 +540087,7 @@ xref: UMLS:C5562003 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source=
 is_a: MONDO:0015626 {source="OMIM:619574"} ! Charcot-Marie-Tooth disease
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/6188 {source="OMIM:619574"} ! JAG1
 property_value: curated_content_resource "https://www.malacards.org/card/charcot_marie_tooth_disease_axonal_type_2hh" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10320" xsd:anyURI
 
 [Term]
 id: MONDO:0030462
@@ -545541,8 +545547,9 @@ subset: gard_rare {source="GARD:0025691", source="MONDO:GARD"}
 subset: nord_rare {source="MONDO:NORD"}
 subset: omim {source="OMIM:620068"}
 subset: rare
-synonym: "charcot-marie-tooth disease, axonal, IIa 2II" EXACT []
-synonym: "charcot-marie-tooth neuropathy, IIa 2II" EXACT []
+synonym: "Charcot-Marie-Tooth disease, axonal, IIa 2II" EXACT [MEDGEN:1824000]
+synonym: "Charcot-Marie-Tooth neuropathy, I2II" EXACT [OMIM:620068]
+synonym: "CMT type 2II" EXACT [https://orcid.org/0000-0001-5208-3432]
 synonym: "CMT2II" EXACT ABBREVIATION [OMIM:620068]
 xref: GARD:0025691 {source="MONDO:GARD"}
 xref: MEDGEN:1824000 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
@@ -545551,6 +545558,7 @@ xref: UMLS:C5774227 {source="MEDGEN:1824000", source="MONDO:equivalentTo", sourc
 is_a: MONDO:0015626 {source="OMIM:620068"} ! Charcot-Marie-Tooth disease
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/10914 {source="OMIM:620068"} ! SLC12A6
 property_value: curated_content_resource "https://www.malacards.org/card/charcot_marie_tooth_disease_axonal_type_2ii" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10320" xsd:anyURI
 
 [Term]
 id: MONDO:0031071
@@ -549016,7 +549024,8 @@ subset: nord_rare {source="MONDO:NORD"}
 subset: omim {source="OMIM:618400"}
 subset: otar {source="MONDO:OTAR"}
 subset: rare
-synonym: "CMT2EE" RELATED ABBREVIATION []
+synonym: "CMT type 2EE" EXACT ABBREVIATION [https://orcid.org/0000-0001-5208-3432]
+synonym: "CMT2EE" EXACT ABBREVIATION [OMIM:618400]
 xref: DOID:0111559 {source="MONDO:equivalentTo"}
 xref: GARD:0025730 {source="MONDO:GARD"}
 xref: MEDGEN:1677426 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
@@ -549027,6 +549036,7 @@ is_a: MONDO:0015626 {source="OMIM:618400"} ! Charcot-Marie-Tooth disease
 is_a: MONDO:0018993 {source="DOID:0111559", source="OMIM:618400", source="https://orcid.org/0000-0002-6601-2165"} ! Charcot-Marie-Tooth disease type 2
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/7224 {source="OMIM:618400"} ! MPV17
 property_value: curated_content_resource "https://www.malacards.org/card/charcot_marie_tooth_disease_axonal_type_2ee" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10320" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10711" xsd:anyURI
 
 [Term]
@@ -616397,6 +616407,7 @@ subset: doid {source="DOID:0051043"}
 subset: gard_rare {source="GARD:0027433", source="MONDO:GARD"}
 subset: omim {source="OMIM:621095"}
 subset: rare
+synonym: "CMT type 2JJ" EXACT [https://orcid.org/0000-0001-5208-3432]
 xref: DOID:0051043 {source="MONDO:equivalentTo"}
 xref: GARD:0027433 {source="MONDO:GARD"}
 xref: MEDGEN:1875159 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
@@ -616404,6 +616415,7 @@ xref: OMIM:621095 {source="MONDO:equivalentTo"}
 xref: UMLS:C5975629 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:1875159"}
 is_a: MONDO:0015626 {source="OMIM:621095", source="https://orcid.org/0000-0001-5208-3432"} ! Charcot-Marie-Tooth disease
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/939 {source="OMIM:621095"} ! BAG3
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10320" xsd:anyURI
 
 [Term]
 id: MONDO:0976228
