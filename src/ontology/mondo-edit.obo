@@ -215885,9 +215885,6 @@ xref: UMLS:C0005129 {source="MONDO:equivalentTo", source="MEDGEN:2212", source="
 is_a: MONDO:0000009 {source="DC-OMIM:231200", source="MONDO:Redundant", source="OMIM:231200"} ! inherited bleeding disorder, platelet-type
 is_a: MONDO:0002254 {source="NCIT:C84595"} ! syndromic disease
 relationship: curated_content_resource https://search.clinicalgenome.org/kb/conditions/MONDO:0009276 {source="MONDO:CLINGEN"}
-relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/4439 {source="OMIM:231200"} ! GP1BA
-relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/4440 {source="OMIM:231200"} ! GP1BB
-relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/4444 {source="OMIM:231200"} ! GP9
 property_value: curated_content_resource "https://www.malacards.org/card/bernard_soulier_syndrome" xsd:anyURI {source="MONDO:MalaCards"}
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/4521" xsd:anyURI
 
@@ -274424,7 +274421,6 @@ xref: OMIM:602540 {source="MONDO:equivalentObsolete"}
 xref: UMLS:C1865234 {source="MEDGEN:355410", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 is_a: MONDO:0018781 {source="Orphanet:477/btnt"} ! KID syndrome
 is_a: MONDO:1060236 {source="OMIM:602540", source="https://orcid.org/0000-0001-9310-0163"} ! GJB2-related disorder
-relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/4284 ! GJB2
 property_value: curated_content_resource "https://www.malacards.org/card/ichthyosis_hystrix_like_with_deafness" xsd:anyURI {source="MONDO:MalaCards"}
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10033" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10905" xsd:anyURI
@@ -293806,7 +293802,6 @@ is_a: MONDO:0018998 {source="OMIM:608133"} ! Leber congenital amaurosis
 is_a: MONDO:0019200 {source="DC-OMIM:608133", source="DOID:0110383", source="MONDO:Redundant", source="OMIM:608133"} ! retinitis pigmentosa
 is_a: MONDO:1040055 {source="https://clinicalgenome.org/working-groups/clinical-domain/ocular-cdwg/", source="https://orcid.org/0000-0001-5935-2391"} ! PRPH2-related retinopathy
 relationship: excluded_from_qc_check http://purl.obolibrary.org/obo/mondo/sparql/qc/mondo/qc-multiple-gene-associations.sparql
-relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/10254 {source="OMIM:608133"} ! ROM1
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/9942 {source="OMIM:608133"} ! PRPH2
 property_value: curated_content_resource "https://www.malacards.org/card/retinitis_pigmentosa_7" xsd:anyURI {source="MONDO:MalaCards"}
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10711" xsd:anyURI
@@ -411589,7 +411584,7 @@ xref: OMIM:241500 {source="MONDO:includedEntryInOMIM"}
 xref: Orphanet:247623 {source="MONDO:equivalentTo"}
 xref: UMLS:C2673477 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:392928"}
 is_a: MONDO:0018570 {source="Orphanet:247623", source="https://orcid.org/0000-0001-5208-3432"} ! hypophosphatasia
-relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/438 ! ALPL
+relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/438 {source="OMIM:241500"} ! ALPL
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10750" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/5507" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/5811" xsd:anyURI
@@ -700838,7 +700833,7 @@ xref: UMLS:C2675552 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source=
 is_a: MONDO:0019200 {source="OMIM:608133"} ! retinitis pigmentosa
 is_a: MONDO:1040055 {source="OMIM:608133"} ! PRPH2-related retinopathy
 relationship: excluded_from_qc_check http://purl.obolibrary.org/obo/mondo/sparql/qc/mondo/qc-multiple-gene-associations.sparql
-relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/10254 ! ROM1
+relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/10254 {source="OMIM:608133"} ! ROM1
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/9942 {source="OMIM:608133"} ! PRPH2
 property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-7638-4659
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/8424" xsd:anyURI
@@ -700857,7 +700852,6 @@ xref: UMLS:C4013102 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source=
 is_a: MONDO:0018998 {source="OMIM:608133"} ! Leber congenital amaurosis
 is_a: MONDO:1040055 {source="OMIM:608133"} ! PRPH2-related retinopathy
 relationship: excluded_from_qc_check http://purl.obolibrary.org/obo/mondo/sparql/qc/mondo/qc-multiple-gene-associations.sparql
-relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/10254 {source="OMIM:608133"} ! ROM1
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/9942 {source="OMIM:608133"} ! PRPH2
 property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-7638-4659
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/8424" xsd:anyURI
