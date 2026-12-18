@@ -173467,6 +173467,7 @@ xref: SCTID:28488007 {source="MONDO:equivalentTo"}
 xref: UMLS:C0263420 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:120477"}
 is_a: MONDO:0005093 {source="MONDO:0019275-obsoleted"} ! skin disorder
 is_a: MONDO:0019268 {source="MONDO:0019274-obsoleted"} ! epidermal disease
+relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/11277 {source="OMIM:144150"} ! SPTLC1
 property_value: curated_content_resource "https://www.malacards.org/card/hyperkeratosis_lenticularis_perstans" xsd:anyURI {source="MONDO:MalaCards"}
 property_value: IAO:0000589 "hyperkeratosis lenticularis perstans (disease)" xsd:string
 
@@ -215884,6 +215885,9 @@ xref: UMLS:C0005129 {source="MONDO:equivalentTo", source="MEDGEN:2212", source="
 is_a: MONDO:0000009 {source="DC-OMIM:231200", source="MONDO:Redundant", source="OMIM:231200"} ! inherited bleeding disorder, platelet-type
 is_a: MONDO:0002254 {source="NCIT:C84595"} ! syndromic disease
 relationship: curated_content_resource https://search.clinicalgenome.org/kb/conditions/MONDO:0009276 {source="MONDO:CLINGEN"}
+relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/4439 {source="OMIM:231200"} ! GP1BA
+relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/4440 {source="OMIM:231200"} ! GP1BB
+relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/4444 {source="OMIM:231200"} ! GP9
 property_value: curated_content_resource "https://www.malacards.org/card/bernard_soulier_syndrome" xsd:anyURI {source="MONDO:MalaCards"}
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/4521" xsd:anyURI
 
@@ -274420,7 +274424,7 @@ xref: OMIM:602540 {source="MONDO:equivalentObsolete"}
 xref: UMLS:C1865234 {source="MEDGEN:355410", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 is_a: MONDO:0018781 {source="Orphanet:477/btnt"} ! KID syndrome
 is_a: MONDO:1060236 {source="OMIM:602540", source="https://orcid.org/0000-0001-9310-0163"} ! GJB2-related disorder
-relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/4284 {source="OMIM:602540"} ! GJB2
+relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/4284 ! GJB2
 property_value: curated_content_resource "https://www.malacards.org/card/ichthyosis_hystrix_like_with_deafness" xsd:anyURI {source="MONDO:MalaCards"}
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10033" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10905" xsd:anyURI
@@ -293802,6 +293806,7 @@ is_a: MONDO:0018998 {source="OMIM:608133"} ! Leber congenital amaurosis
 is_a: MONDO:0019200 {source="DC-OMIM:608133", source="DOID:0110383", source="MONDO:Redundant", source="OMIM:608133"} ! retinitis pigmentosa
 is_a: MONDO:1040055 {source="https://clinicalgenome.org/working-groups/clinical-domain/ocular-cdwg/", source="https://orcid.org/0000-0001-5935-2391"} ! PRPH2-related retinopathy
 relationship: excluded_from_qc_check http://purl.obolibrary.org/obo/mondo/sparql/qc/mondo/qc-multiple-gene-associations.sparql
+relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/10254 {source="OMIM:608133"} ! ROM1
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/9942 {source="OMIM:608133"} ! PRPH2
 property_value: curated_content_resource "https://www.malacards.org/card/retinitis_pigmentosa_7" xsd:anyURI {source="MONDO:MalaCards"}
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10711" xsd:anyURI
@@ -411584,7 +411589,7 @@ xref: OMIM:241500 {source="MONDO:includedEntryInOMIM"}
 xref: Orphanet:247623 {source="MONDO:equivalentTo"}
 xref: UMLS:C2673477 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:392928"}
 is_a: MONDO:0018570 {source="Orphanet:247623", source="https://orcid.org/0000-0001-5208-3432"} ! hypophosphatasia
-relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/438 {source="OMIM:241500"} ! ALPL
+relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/438 ! ALPL
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10750" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/5507" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/5811" xsd:anyURI
@@ -499106,7 +499111,7 @@ is_a: MONDO:0007525 {source="OMIM:130060", source="Orphanet:99875"} ! Ehlers-Dan
 is_a: MONDO:0020066 {source="OMIM:130060"} ! Ehlers-Danlos syndrome
 intersection_of: MONDO:0007525 ! Ehlers-Danlos syndrome, arthrochalasia type
 intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/2197 ! COL1A1
-relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/2197 {source="OMIM:130060"} ! COL1A1
+relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/2197 ! COL1A1
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10711" xsd:anyURI
 
 [Term]
@@ -552372,7 +552377,7 @@ is_a: MONDO:0019171 {source="OMIM:618782"} ! familial long QT syndrome
 is_a: MONDO:1060291 {source="OMIM:618782"} ! isolated congenital long QT syndrome
 intersection_of: MONDO:1060291 ! isolated congenital long QT syndrome
 intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/1449 ! CALM3
-relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/1449 {source="OMIM:618782"} ! CALM3
+relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/1449 ! CALM3
 property_value: curated_content_resource "https://www.malacards.org/card/long_qt_syndrome_16" xsd:anyURI {source="MONDO:MalaCards"}
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10434" xsd:anyURI
 
@@ -621139,7 +621144,7 @@ xref: SCTID:20756002 {source="MONDO:equivalentTo"}
 xref: UMLS:C0268413 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:120636"}
 is_a: MONDO:0018570 {source="PMID:32973344", source="https://www.clinicalgenome.org/affiliation/40065/"} ! hypophosphatasia
 relationship: excluded_from_qc_check http://purl.obolibrary.org/obo/mondo/sparql/qc/general/qc-single-child.sparql
-relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/438 {source="OMIM:146300"} ! ALPL
+relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/438 ! ALPL
 property_value: curated_content_resource "https://www.malacards.org/card/hypophosphatasia_adult" xsd:anyURI {source="MONDO:MalaCards"}
 property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-5002-8648
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10750" xsd:anyURI
@@ -700833,7 +700838,7 @@ xref: UMLS:C2675552 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source=
 is_a: MONDO:0019200 {source="OMIM:608133"} ! retinitis pigmentosa
 is_a: MONDO:1040055 {source="OMIM:608133"} ! PRPH2-related retinopathy
 relationship: excluded_from_qc_check http://purl.obolibrary.org/obo/mondo/sparql/qc/mondo/qc-multiple-gene-associations.sparql
-relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/10254 {source="OMIM:608133"} ! ROM1
+relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/10254 ! ROM1
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/9942 {source="OMIM:608133"} ! PRPH2
 property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-7638-4659
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/8424" xsd:anyURI
@@ -700852,6 +700857,7 @@ xref: UMLS:C4013102 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source=
 is_a: MONDO:0018998 {source="OMIM:608133"} ! Leber congenital amaurosis
 is_a: MONDO:1040055 {source="OMIM:608133"} ! PRPH2-related retinopathy
 relationship: excluded_from_qc_check http://purl.obolibrary.org/obo/mondo/sparql/qc/mondo/qc-multiple-gene-associations.sparql
+relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/10254 {source="OMIM:608133"} ! ROM1
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/9942 {source="OMIM:608133"} ! PRPH2
 property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-7638-4659
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/8424" xsd:anyURI
@@ -703145,7 +703151,7 @@ intersection_of: MONDO:0017979 ! hereditary autoimmune lymphoproliferative syndr
 intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/2505 ! CTLA4
 relationship: excluded_from_qc_check http://purl.obolibrary.org/obo/mondo/sparql/qc/general/qc-single-child.sparql
 relationship: excluded_from_qc_check http://purl.obolibrary.org/obo/mondo/sparql/qc/mondo/qc-omim-subsumption.sparql
-relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/2505 {source="PMID:25213377", source="PMID:25329329"} ! CTLA4
+relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/2505 {source="OMIM:616100", source="PMID:25213377", source="PMID:25329329"} ! CTLA4
 property_value: curated_content_resource "https://www.malacards.org/card/immune_dysregulation_with_autoimmunity_immunodeficiency_and_lymphoproliferation" xsd:anyURI {source="MONDO:MalaCards"}
 property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-7638-4659
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/9630" xsd:anyURI
