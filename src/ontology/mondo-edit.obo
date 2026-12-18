@@ -245781,12 +245781,13 @@ is_a: MONDO:0000004 {source="DC-OMIM:300200", source="DOID:0080156", source="MON
 is_a: MONDO:0005495 {source="MONDO:Redundant", source="Orphanet:95702", source="Orphanet:95702/inferred"} ! adrenal gland disorder
 is_a: MONDO:0015129 {source="Orphanet:95702", source="Orphanet:95702/inferred"} ! chronic primary adrenal insufficiency
 is_a: MONDO:0015770 {source="MONDO:0015891-obsoleted", source="https://github.com/monarch-initiative/mondo/pull/2571/"} ! congenital hypogonadotropic hypogonadism
-is_a: MONDO:0016241 {source="NCIT:C123725"} ! alternating hemiplegia of childhood
 relationship: excluded_from_qc_check http://purl.obolibrary.org/obo/mondo/sparql/qc/mondo/qc-omim-subsumption.sparql
+relationship: excluded_subClassOf MONDO:0016241 {source="NCIT:C123725", source="https://orcid.org/0000-0001-5208-3432"} ! alternating hemiplegia of childhood
 relationship: has_characteristic HP:0001417 ! X-linked inheritance
 relationship: has_characteristic MONDO:0021140 ! congenital
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/7960 {source="OMIM:300200"} ! NR0B1
 property_value: curated_content_resource "https://www.malacards.org/card/adrenal_hypoplasia_congenital" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10956" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/4521" xsd:anyURI
 
 [Term]
@@ -403367,7 +403368,6 @@ def: "A rare neurodevelopmental disorder characterized by recurrent episodes of 
 subset: doid {source="DOID:0050635"}
 subset: doid_rare {source="DOID:0050635"}
 subset: gard_rare {source="GARD:0000011", source="MONDO:GARD"}
-subset: ncit {source="NCIT:C35261"}
 subset: nord_rare {source="NORD:758", source="MONDO:NORD"}
 subset: omim {source="OMIMPS:104290"}
 subset: ordo_disorder {source="Orphanet:2131"}
@@ -403404,6 +403404,7 @@ is_a: MONDO:0700092 {source="https://orcid.org/0000-0002-4142-7153"} ! neurodeve
 intersection_of: MONDO:0016210 ! alternating hemiplegia
 intersection_of: has_characteristic HP:0011463 ! Childhood onset
 relationship: has_characteristic MONDO:0021152 {source="OMIMPS:104290"} ! inherited
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10956" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/3680" xsd:anyURI
 
 [Term]
