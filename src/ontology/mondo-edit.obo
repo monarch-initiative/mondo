@@ -165024,9 +165024,11 @@ property_value: curated_content_resource "https://www.malacards.org/card/deafnes
 id: MONDO:0007424
 name: autosomal dominant nonsyndromic hearing loss 1
 def: "Any autosomal dominant nonsyndromic deafness in which the cause of the disease is a mutation in the DIAPH1 gene." [MONDO:patterns/disease_series_by_gene]
+comment: This term is scheduled to be merged with MONDO:0044635 DIAPH1-related sensorineural hearing loss-thrombocytopenia syndrome, based on the fact that the concept of these 2 terms are the same. This ID will therefore be obsoleted and replaced with MONDO:0044635
 subset: doid {source="DOID:0110541"}
 subset: gard_rare {source="GARD:0024557", source="MONDO:GARD"}
 subset: nord_rare {source="MONDO:NORD"}
+subset: obsoletion_candidate
 subset: omim {source="OMIM:124900"}
 subset: otar {source="MONDO:OTAR"}
 subset: rare
@@ -165051,8 +165053,10 @@ intersection_of: MONDO:0019587 ! autosomal dominant nonsyndromic hearing loss
 intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/2876 ! DIAPH1
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/2876 {source="OMIM:124900"} ! DIAPH1
 property_value: curated_content_resource "https://www.malacards.org/card/deafness_autosomal_dominant_1_with_or_without_thrombocytopenia" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10961" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/4521" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/551" xsd:anyURI
+property_value: IAO:0006012 "2027-03-01" xsd:string
 
 [Term]
 id: MONDO:0007425
@@ -455792,8 +455796,10 @@ property_value: curated_content_resource "https://www.malacards.org/card/idiopat
 [Term]
 id: MONDO:0018636
 name: autoimmune hemolytic anemia-autoimmune thrombocytopenia-primary immunodeficiency syndrome
+comment: This term is scheduled to be merged with MONDO:0030971 immunodeficiency 78 with autoimmunity and developmental delay, based on the fact that the concept of these 2 terms are the same. This ID will therefore be obsoleted and replaced with MONDO:0030971
 subset: gard_rare {source="GARD:0017766", source="MONDO:GARD"}
 subset: nord_rare {source="MONDO:NORD"}
+subset: obsoletion_candidate
 subset: ordo_disorder {source="Orphanet:444463"}
 subset: orphanet {source="Orphanet:444463"}
 subset: orphanet_rare {source="Orphanet:444463"}
@@ -455807,6 +455813,8 @@ xref: GARD:0017766 {source="MONDO:GARD"}
 xref: Orphanet:444463 {source="MONDO:equivalentTo"}
 is_a: MONDO:0021094 {source="https://orcid.org/0000-0001-5208-3432"} ! immunodeficiency disease
 property_value: curated_content_resource "https://www.malacards.org/card/immunodeficiency_78_with_autoimmunity_and_developmental_delay" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10978" xsd:anyURI
+property_value: IAO:0006012 "2027-03-01" xsd:string
 
 [Term]
 id: MONDO:0018637
@@ -490796,8 +490804,10 @@ property_value: curated_content_resource "https://www.malacards.org/card/myelopr
 id: MONDO:0020077
 name: myelodysplastic/myeloproliferative disease
 def: "Clonal myeloid disorders that possess both dysplastic and proliferative features but are not properly classified as either MYELODYSPLASTIC SYNDROMES or MYELOPROLIFERATIVE disorderS." [MESH:D054437]
+comment: This term is scheduled to be merged with MONDO:0006311 myelodysplastic/myeloproliferative neoplasm, based on the fact that the concept of these 2 terms are the same. This ID will therefore be obsoleted and replaced with MONDO:0006311
 subset: disease_grouping
 subset: gard_rare {source="GARD:0009351", source="MONDO:GARD"}
+subset: obsoletion_candidate
 subset: ordo_group_of_disorders {source="Orphanet:98275"}
 subset: orphanet {source="Orphanet:98275"}
 subset: otar {source="MONDO:OTAR"}
@@ -490806,6 +490816,8 @@ xref: GARD:0009351 {source="MONDO:GARD"}
 xref: MESH:D054437 {source="Orphanet:98275/e", source="MONDO:equivalentTo", source="Orphanet:98275"}
 xref: Orphanet:98275 {source="MONDO:equivalentTo"}
 is_a: MONDO:0015756 {source="Orphanet:98275"} ! myeloid hemopathy
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10972" xsd:anyURI
+property_value: IAO:0006012 "2027-03-01" xsd:string
 
 [Term]
 id: MONDO:0020078
@@ -523522,7 +523534,11 @@ consider: MONDO:0003847
 [Term]
 id: MONDO:0023005
 name: double uterus-hemivagina-renal agenesis
+comment: This term is scheduled to be merged with MONDO:0008636 double uterus-hemivagina-renal agenesis syndrome, based on the fact that the concept of these 2 terms are the same. This ID will therefore be obsoleted and replaced with MONDO:0008636
+subset: obsoletion_candidate
 is_a: MONDO:0002254 {source="https://orcid.org/0000-0002-6601-2165"} ! syndromic disease
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10977" xsd:anyURI
+property_value: IAO:0006012 "2027-03-01" xsd:string
 property_value: seeAlso "https://rarediseases.info.nih.gov/diseases/1910/double-uterus-hemivagina-renal-agenesis" xsd:anyURI {source="GARD:0001910"}
 
 [Term]
@@ -524064,10 +524080,14 @@ is_obsolete: true
 [Term]
 id: MONDO:0023098
 name: extrasystoles short stature hyperpigmentation microcephaly
+comment: This term is scheduled to be merged with MONDO:0007588 extrasystoles-short stature-hyperpigmentation-microcephaly syndrome, based on the fact that the concept of these 2 terms are the same. This ID will therefore be obsoleted and replaced with MONDO:0007588
+subset: obsoletion_candidate
 synonym: "Char douglas Dungan syndrome" RELATED [GARD:0002213]
 xref: MEDGEN:1660843 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: UMLS:C4749763 {source="MEDGEN:1660843", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 is_a: MONDO:0002254 {source="https://orcid.org/0000-0002-6601-2165"} ! syndromic disease
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10999" xsd:anyURI
+property_value: IAO:0006012 "2027-03-01" xsd:string
 property_value: seeAlso "https://rarediseases.info.nih.gov/diseases/2213/extrasystoles-short-stature-hyperpigmentation-microcephaly" xsd:anyURI {source="GARD:0002213"}
 
 [Term]
@@ -525669,12 +525689,16 @@ property_value: seeAlso "https://rarediseases.info.nih.gov/diseases/353/kozlowsk
 [Term]
 id: MONDO:0023575
 name: Krauss Herman Holmes syndrome
+comment: This term is scheduled to be merged with MONDO:0017997 telecanthus-hypertelorism-strabismus-pes cavus syndrome, based on the fact that the concept of these 2 terms are the same. This ID will therefore be obsoleted and replaced with MONDO:0017997
+subset: obsoletion_candidate
 synonym: "telecanthus, hypertelorism, strabismus, and pes cavus syndrome" RELATED [GARD:0003143, MESH:C537618]
 xref: MEDGEN:419832 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: MESH:C537618 {source="MONDO:equivalentTo"}
 xref: UMLS:C2931549 {source="MEDGEN:419832", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 is_a: MONDO:0001008 {source="MESH:C537618"} ! blepharophimosis
 is_a: MONDO:0002254 ! syndromic disease
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/11000" xsd:anyURI
+property_value: IAO:0006012 "2027-03-01" xsd:string
 property_value: seeAlso "https://rarediseases.info.nih.gov/diseases/3143/krauss-herman-holmes-syndrome" xsd:anyURI {source="GARD:0003143"}
 
 [Term]
@@ -556956,8 +556980,10 @@ property_value: curated_content_resource "https://www.malacards.org/card/pancrea
 [Term]
 id: MONDO:0034143
 name: early-onset calcifying leukoencephalopathy-skeletal dysplasia
+comment: This term is scheduled to be merged with MONDO:0032772 brain abnormalities, neurodegeneration, and dysosteosclerosis, based on the fact that the concept of these 2 terms are the same. This ID will therefore be obsoleted and replaced with MONDO:0032772
 subset: gard_rare {source="GARD:0022246", source="MONDO:GARD"}
 subset: nord_rare {source="MONDO:NORD"}
+subset: obsoletion_candidate
 subset: ordo_disorder {source="Orphanet:556985"}
 subset: orphanet {source="Orphanet:556985"}
 subset: orphanet_rare {source="Orphanet:556985"}
@@ -556968,6 +556994,8 @@ is_a: MONDO:0017198 {source="Orphanet:556985"} ! osteopetrosis
 is_a: MONDO:0019046 {source="Orphanet:556985"} ! leukodystrophy
 is_a: MONDO:0024237 {source="Orphanet:556985"} ! inherited neurodegenerative disorder
 property_value: curated_content_resource "https://www.malacards.org/card/early_onset_calcifying_leukoencephalopathy_skeletal_dysplasia" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10990" xsd:anyURI
+property_value: IAO:0006012 "2027-03-01" xsd:string
 
 [Term]
 id: MONDO:0034145
@@ -562985,13 +563013,17 @@ relationship: disease_triggers GO:0042088 ! T-helper 1 type immune response
 [Term]
 id: MONDO:0041755
 name: twin reversal arterial perfusion syndrome
+comment: This term is scheduled to be merged with MONDO:0850014 twin-reversed arterial perfusion sequence, based on the fact that the concept of these 2 terms are the same. This ID will therefore be obsoleted and replaced with MONDO:0850014
 subset: gard_rare {source="GARD:0025840", source="MONDO:GARD"}
 subset: nord_rare {source="MONDO:NORD"}
+subset: obsoletion_candidate
 subset: rare
 synonym: "twin reversal arterial perfusion syndrome" EXACT []
 xref: GARD:0025840 {source="MONDO:GARD"}
 xref: SCTID:417006004 {source="MONDO:equivalentTo"}
 is_a: MONDO:0019805 ! twin to twin transfusion syndrome
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10957" xsd:anyURI
+property_value: IAO:0006012 "2027-03-01" xsd:string
 
 [Term]
 id: MONDO:0041775
@@ -590076,23 +590108,31 @@ property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/
 id: MONDO:0600009
 name: severe hypophosphatasia
 def: "A rare, severe form of hypophosphatasia characterized by infantile rickets without elevated serum alkaline phosphatase (ALP) activity and a wide range of clinical manifestations due to hypomineralization. Individuals often present with these features in infancy or in the perinatal period." [https://www.clinicalgenome.org/affiliation/40065/, PMID:32973344]
+comment: This term is scheduled for obsoletion based on the fact that it is a not a diseaseMONDO:0600009 represents a severity band overlapping MONDO:0016605 (perinatal lethal) and MONDO:1010169 (infantile). It is not a disease descriptor that is typically used. It is also not one of the seven clinically-recognized forms (Dahir and Nunes, 2025, PMID: 20301329). . After obsoletion, this term will not have a replacement ID, but one could consider the following term: -
 subset: gard_rare {source="GARD:0026293", source="MONDO:GARD"}
+subset: obsoletion_candidate
 subset: rare
 xref: GARD:0026293 {source="MONDO:GARD"}
 is_a: MONDO:0018570 {source="PMID:32973344", source="https://www.clinicalgenome.org/affiliation/40065/"} ! hypophosphatasia
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/438 {source="PMID:32973344", source="https://clinicalgenome.org/affiliation/40065/"} ! ALPL
 property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-5460-8025
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10748" xsd:anyURI
+property_value: IAO:0006012 "2027-03-01" xsd:string
 
 [Term]
 id: MONDO:0600010
 name: moderate hypophosphatasia
 def: "A rare, moderate form of hypophosphatasia characterized by defective mineralization of bone and/or teeth, premature loss of teeth with intact roots, and reduced serum alkaline phosphatase (ALP) activity. Individuals can present with this form of hypophosphatasia in infancy, childhood, or adulthood. It can be inherited via either autosomal dominant or autosomal recessive inheritance." [https://www.clinicalgenome.org/affiliation/40065/, PMID:32973344]
+comment: This term is scheduled for obsoletion based on the fact that it is a not a diseaseMONDO:0600010 is a severity band that spans three clinical forms (infancy, childhood or adult). It is not a disease descriptor that is typically used. It is also not one of the seven clinically-recognized forms (Dahir and Nunes, 2025, PMID: 20301329). . After obsoletion, this term will not have a replacement ID, but one could consider the following term: -
 subset: gard_rare {source="GARD:0026294", source="MONDO:GARD"}
+subset: obsoletion_candidate
 subset: rare
 xref: GARD:0026294 {source="MONDO:GARD"}
 is_a: MONDO:0018570 {source="PMID:32973344", source="https://www.clinicalgenome.org/affiliation/40065/"} ! hypophosphatasia
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/438 {source="PMID:32973344", source="https://clinicalgenome.org/affiliation/40065/"} ! ALPL
 property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-5460-8025
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10749" xsd:anyURI
+property_value: IAO:0006012 "2027-03-01" xsd:string
 
 [Term]
 id: MONDO:0600011
