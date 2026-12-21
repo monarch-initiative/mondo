@@ -575425,21 +575425,24 @@ property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/
 [Term]
 id: MONDO:0054726
 name: spermatogenic failure 22
+def: "Any spermatogenic failure in which the cause of the disease is a variation in the MEIOB gene. It is characterized by non-obstructive azoospermia with testicular meiotic arrest." [OMIM:617706, PMID:30838384]
 subset: doid {source="DOID:0070177"}
 subset: gard_rare {source="GARD:0016245", source="MONDO:GARD"}
 subset: omim {source="OMIM:617706"}
 subset: otar {source="MONDO:OTAR"}
 subset: rare
 synonym: "spermatogenic failure 22" EXACT [DOID:0070177, OMIM:617706]
-synonym: "SPGF22" RELATED ABBREVIATION []
+synonym: "SPGF22" EXACT ABBREVIATION [OMIM:617706]
 xref: DOID:0070177 {source="MONDO:equivalentTo"}
 xref: GARD:0016245 {source="MONDO:GARD"}
 xref: MEDGEN:1618089 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: OMIM:617706 {source="MONDO:equivalentTo"}
 xref: UMLS:C4540179 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:1618089"}
 is_a: MONDO:0004983 {source="DOID:0070177", source="OMIM:617706"} ! spermatogenic failure
+is_a: MONDO:1060350 {source="PMID:30838384", source="https://clinicalgenome.org/affiliation/40073/"} ! MEIOB-related gametogenic failure
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/28569 {source="OMIM:617706"} ! MEIOB
 property_value: curated_content_resource "https://www.malacards.org/card/spermatogenic_failure_22" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10856" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/7693" xsd:anyURI
 
 [Term]
@@ -610894,16 +610897,21 @@ property_value: curated_content_resource "https://www.malacards.org/card/lipodys
 [Term]
 id: MONDO:0958035
 name: premature ovarian failure 23
+def: "Any inherited primary ovarian failure in which the cause of the disease is a variation in the MEIOB gene." [OMIM:620686, PMID:31000419]
 subset: gard_rare {source="GARD:0026916", source="MONDO:GARD"}
 subset: omim {source="OMIM:620686"}
 subset: rare
+synonym: "POF23" EXACT ABBREVIATION [OMIM:620686]
+synonym: "premature ovarian failure 23" EXACT [OMIM:620686]
 xref: GARD:0026916 {source="MONDO:GARD"}
 xref: MEDGEN:1845723 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: OMIM:620686 {source="MONDO:equivalentTo"}
 xref: UMLS:C5882747 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:1845723"}
 is_a: MONDO:0019852 {source="OMIM:620686"} ! inherited primary ovarian failure
+is_a: MONDO:1060350 {source="PMID:31000419", source="https://clinicalgenome.org/affiliation/40073/"} ! MEIOB-related gametogenic failure
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/28569 {source="OMIM:620686"} ! MEIOB
 property_value: curated_content_resource "https://www.malacards.org/card/premature_ovarian_failure_23" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10856" xsd:anyURI
 
 [Term]
 id: MONDO:0958037
@@ -703332,6 +703340,18 @@ is_a: MONDO:0001586 {source="PMID:20301341", source="https://orcid.org/0000-0001
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/5391 {source="PMID:20301341", source="https://orcid.org/0000-0001-5705-7831"} ! IDUA
 property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-7638-4659
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10863" xsd:anyURI
+
+[Term]
+id: MONDO:1060350
+name: MEIOB-related gametogenic failure
+def: "An infertility disorder caused by a variation in the MEIOB gene. 46,XX individuals with biallelic variants in MEIOB can present with premature ovarian insufficiency (POI). 46,XY individuals with biallelic variants in MEIOB can present with non-obstructive azoospermia (NOA)." [https://clinicalgenome.org/affiliation/40073/, PMID:34392356, PMID:35991565]
+synonym: "MEIOB-related gametogenic failure" EXACT [https://clinicalgenome.org/affiliation/40073/] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
+is_a: MONDO:0005047 {source="PMID:35991565", source="https://clinicalgenome.org/affiliation/40073/"} ! infertility disorder
+intersection_of: MONDO:0005047 ! infertility disorder
+intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/28569 ! MEIOB
+relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/28569 {source="PMID:34392356", source="PMID:35991565", source="https://clinicalgenome.org/affiliation/40073/"} ! MEIOB
+property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-7638-4659
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10856" xsd:anyURI
 
 [Term]
 id: MONDO:1061000
