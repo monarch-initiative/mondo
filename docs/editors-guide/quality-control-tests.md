@@ -23,8 +23,9 @@ SELECT DISTINCT ?entity ?property ?value WHERE
     <http://purl.obolibrary.org/obo/mondo#nord_rare>
     <http://purl.obolibrary.org/obo/mondo#orphanet_rare>
     <http://purl.obolibrary.org/obo/mondo#gard_rare>
+    <http://purl.obolibrary.org/obo/mondo#doid_rare>
     <http://purl.obolibrary.org/obo/mondo#inferred_rare>
-    <http://purl.obolibrary.org/obo/mondo#mondo_rare>
+    <http://purl.obolibrary.org/obo/mondo#mondo_curated_rare>
   }
   VALUES ?property { 
     <http://www.geneontology.org/formats/oboInOwl#inSubset>
@@ -84,17 +85,20 @@ WHERE {
  {
   ?ax owl:annotatedSource ?entity ;
          owl:annotatedProperty ?property ;
-         oboInOwl:hasSynonymType <http://purl.obolibrary.org/obo/mondo#CLINGEN_LABEL> .
+         OMO:0002001 "https://w3id.org/information-resource-registry/clingen" .
+
   ?ax2 owl:annotatedSource ?entity ;
          owl:annotatedProperty ?property ;
          owl:annotatedTarget ?value ;
-         oboInOwl:hasSynonymType <http://purl.obolibrary.org/obo/mondo#CLINGEN_LABEL> .
+         OMO:0002001 "https://w3id.org/information-resource-registry/clingen" .
+
   FILTER(?ax!=?ax2)
   FILTER (isIRI(?entity) && STRSTARTS(str(?entity), "http://purl.obolibrary.org/obo/MONDO_"))	
   } UNION {
     ?ax owl:annotatedSource ?entity ;
          owl:annotatedProperty ?property ;
-         oboInOwl:hasSynonymType <http://purl.obolibrary.org/obo/mondo#CLINGEN_LABEL> .
+         OMO:0002001 "https://w3id.org/information-resource-registry/clingen" .
+
     FILTER(?property!=oboInOwl:hasExactSynonym)
     FILTER (isIRI(?entity) && STRSTARTS(str(?entity), "http://purl.obolibrary.org/obo/MONDO_"))	
   }
@@ -233,31 +237,54 @@ WHERE {
 }
 ```
 
+###  qc-excluded-subclass-is-asserted.sparql
+
+```
+prefix owl: <http://www.w3.org/2002/07/owl#>
+prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
+prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+prefix mondoSparqlQcMondo: <http://purl.obolibrary.org/obo/mondo/sparql/qc/mondo/>
+prefix mondo: <http://purl.obolibrary.org/obo/mondo#>
+
+# Tests if an excluded-subclass-of axiom is asserted
+
+SELECT DISTINCT ?entity ?property ?value  
+WHERE 
+{ 
+  VALUES ?property { <http://purl.obolibrary.org/obo/mondo#excluded_subClassOf> }
+  ?entity ?property ?value .
+
+  ?entity rdfs:subClassOf ?value .
+
+  FILTER NOT EXISTS {
+    ?entity mondo:excluded_from_qc_check mondoSparqlQcMondo:qc-excluded-subclass-is-asserted.sparql .
+  }
+}
+ORDER BY ?entity
+```
+
 ###  qc-excluded-subsumption-is-inferred.sparql
 
 ```
 prefix owl: <http://www.w3.org/2002/07/owl#>
 prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
 prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-prefix mondo: <http://purl.obolibrary.org/obo/mondo#>
-prefix mondoSparqlQcGeneral: <http://purl.obolibrary.org/obo/mondo/sparql/qc/general/>
 prefix mondoSparqlQcMondo: <http://purl.obolibrary.org/obo/mondo/sparql/qc/mondo/>
+prefix mondo: <http://purl.obolibrary.org/obo/mondo#>
+
+# Tests if an excluded-subclass-of axiom is inferred
 
 SELECT DISTINCT ?entity ?property ?value  
 WHERE 
 { 
-  ?entity mondo:excluded_subClassOf ?parent ;
-      rdfs:subClassOf* ?parent .
-  
-    FILTER NOT EXISTS {
-       ?entity mondo:excluded_from_qc_check mondoSparqlQcMondo:qc-excluded-subsumption-is-inferred.sparql .
-    }
-  
-  FILTER (isIRI(?parent) && STRSTARTS(str(?parent), "http://purl.obolibrary.org/obo/MONDO_"))
-  FILTER (isIRI(?entity) && STRSTARTS(str(?entity), "http://purl.obolibrary.org/obo/MONDO_"))
-  FILTER( ?entity=?parent)
-  BIND(mondo:excluded_subClassOf as ?property)
-  BIND(str(?parent) as ?value)
+  VALUES ?property { <http://purl.obolibrary.org/obo/mondo#excluded_subClassOf> }
+  ?entity ?property ?value .
+
+  ?entity rdfs:subClassOf+ ?value .
+
+  FILTER NOT EXISTS {
+    ?entity mondo:excluded_from_qc_check mondoSparqlQcMondo:qc-excluded-subclass-is-inferred.sparql .
+  }
 }
 ORDER BY ?entity
 ```
@@ -421,7 +448,6 @@ WHERE
       "MFOMD",
       "MONDO",
       "NORD",
-      "MONDORULE",
       "MP",
       "MPATH",
       "MTH",
@@ -443,6 +469,7 @@ WHERE
       "SCDO",
       "SCTID",
       "UMLS",
+      "VeNom",
       "Wikidata",
       "Wikipedia"
       )
@@ -510,7 +537,6 @@ WHERE
       "NCIT",
       "NDFRT",
       "NIFSTD",
-      "nlxdys",
       "NORD",
       "OBI",
       "OGMS",
@@ -523,6 +549,7 @@ WHERE
       "SCDO",
       "SCTID",
       "UMLS",
+      "VeNom",
       "Wikipedia"
     ))
   FILTER( !isBlank(?cls) && STRSTARTS(str(?cls), "http://purl.obolibrary.org/obo/MONDO_"))
@@ -1121,6 +1148,19 @@ WHERE
         )
     )
 
+    # Ignore "preferred by community" annotations on synonyms
+    FILTER(
+        !(?provenance = <http://purl.obolibrary.org/obo/OMO_0002001> && 
+            (
+                ?property IN (
+                    oio:hasExactSynonym, 
+                    oio:hasRelatedSynonym, 
+                    oio:hasBroadSynonym, 
+                    oio:hasNarrowSynonym)
+            )
+        )
+    )
+
     # Xrefs are allowed on definitions and synonyms
     FILTER (
         !( 
@@ -1236,6 +1276,8 @@ ORDER BY ?entity
 prefix owl: <http://www.w3.org/2002/07/owl#>
 prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 prefix IAO: <http://purl.obolibrary.org/obo/IAO_>
+prefix mondoSparqlQcGeneral: <http://purl.obolibrary.org/obo/mondo/sparql/qc/general/>
+prefix mondo: <http://purl.obolibrary.org/obo/mondo#>
 
 SELECT DISTINCT ?entity ?property ?value WHERE 
 {
@@ -1245,6 +1287,9 @@ SELECT DISTINCT ?entity ?property ?value WHERE
   ?entity ?property ?value .
   FILTER( regex(STR(?value), "_"))
   FILTER (!isBlank(?entity))
+  FILTER NOT EXISTS {
+       ?entity mondo:excluded_from_qc_check mondoSparqlQcGeneral:qc-definition-containing-underscore.sparql .
+    }
 }
 ORDER BY ?entity
 
@@ -1373,7 +1418,17 @@ SELECT DISTINCT ?entity ?property ?value WHERE {
   }
   ?entity1 ?property1 ?value.
   ?entity2 ?property2 ?value .
-  
+
+  # Scope uniqueness to within the human (MONDO:0700096) or non-human animal
+  # (MONDO:0005583) disease branch. Cross-branch duplicates are allowed
+  # (e.g. human "diabetes mellitus" vs feline "diabetes mellitus").
+  VALUES ?branch {
+    obo:MONDO_0700096
+    obo:MONDO_0005583
+  }
+  ?entity1 rdfs:subClassOf* ?branch .
+  ?entity2 rdfs:subClassOf* ?branch .
+
   FILTER NOT EXISTS {
     ?axiom owl:annotatedSource ?entity1 ;
          owl:annotatedProperty ?property1 ;
@@ -1423,31 +1478,6 @@ ORDER BY ?entity
 
 ```
 
-###  qc-excluded-subclass.sparql
-
-```
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-prefix IAO: <http://purl.obolibrary.org/obo/IAO_>
-prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-prefix oio: <http://www.geneontology.org/formats/oboInOwl#>
-prefix def: <http://purl.obolibrary.org/obo/IAO_0000115>
-prefix owl: <http://www.w3.org/2002/07/owl#>
-PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
-prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
-
-
-# Tests if an animal disease made it into the rare disease subset
-
-SELECT DISTINCT ?entity ?property ?value WHERE
-{
-  VALUES ?property { <http://purl.obolibrary.org/obo/mondo#excluded_subClassOf> }
-  ?entity ?property ?value .
-  FILTER(!isIRI(?value) || !STRSTARTS(STR(?value),"http://purl.obolibrary.org/obo/MONDO_"))
-  FILTER( !isBlank(?entity) && STRSTARTS(str(?entity), "http://purl.obolibrary.org/obo/MONDO_"))
-}
-
-```
-
 ###  qc-illegal-axiom-annotation.sparql
 
 ```
@@ -1470,7 +1500,11 @@ WHERE
       ] .
     FILTER(?property!=rdfs:subClassOf && ?value!=rdfs:comment)
   	FILTER(?y!=?x && ?y!=?property && ?y!=?entity && ?y!=owl:Axiom)
-  	FILTER ((?value != oboInOwl:source) && (?value != oboInOwl:hasDbXref) && (?value != oboInOwl:hasSynonymType)) .
+  	FILTER (
+        (?value != oboInOwl:source) 
+        && (?value != oboInOwl:hasDbXref) 
+        && (?value != oboInOwl:hasSynonymType) 
+        && (?value != <http://purl.obolibrary.org/obo/OMO_0002001>)) .
     FILTER (isIRI(?entity) && regex(str(?entity), "^http://purl.obolibrary.org/obo/MONDO_"))
 
 }
@@ -1583,8 +1617,8 @@ SELECT DISTINCT ?entity ?property ?value WHERE {
   			oboInOwl:source ?source2 .
 
   	FILTER (?source1!=?source2)
-  	FILTER ((str(?source1)="MONDO:obsoleteEquivalent") || (str(?source1)="MONDO:equivalentObsolete") || (str(?source1)="MONDO:obsoleteEquivalentObsolete") || (str(?source1)="MONDO:equivalentTo") || (str(?source1)="MONDO:relatedTo") || (str(?source1)="MONDO:mondoIsNarrowerThanSource") || (str(?source1)="MONDO:mondoIsBroaderThanSource") || (str(?source1)="MONDO:includedEntryInOMIM"))
-  FILTER ((str(?source2)="MONDO:obsoleteEquivalent") || (str(?source2)="MONDO:equivalentObsolete") || (str(?source2)="MONDO:obsoleteEquivalentObsolete") || (str(?source2)="MONDO:equivalentTo") || (str(?source2)="MONDO:relatedTo") || (str(?source2)="MONDO:mondoIsNarrowerThanSource") || (str(?source2)="MONDO:mondoIsBroaderThanSource") || (str(?source2)="MONDO:includedEntryInOMIM"))
+  	FILTER ((str(?source1)="MONDO:obsoleteEquivalent") || (str(?source1)="MONDO:equivalentObsolete") || (str(?source1)="MONDO:obsoleteEquivalentObsolete") || (str(?source1)="MONDO:equivalentTo") || (str(?source1)="MONDO:relatedTo") || (str(?source1)="MONDO:mondoIsNarrowerThanSource") || (str(?source1)="MONDO:mondoIsBroaderThanSource") || (str(?source1)="MONDO:includedEntryInOMIM") || (str(?source1)="MONDO:directSiblingOf"))
+  FILTER ((str(?source2)="MONDO:obsoleteEquivalent") || (str(?source2)="MONDO:equivalentObsolete") || (str(?source2)="MONDO:obsoleteEquivalentObsolete") || (str(?source2)="MONDO:equivalentTo") || (str(?source2)="MONDO:relatedTo") || (str(?source2)="MONDO:mondoIsNarrowerThanSource") || (str(?source2)="MONDO:mondoIsBroaderThanSource") || (str(?source2)="MONDO:includedEntryInOMIM") || (str(?source2)="MONDO:directSiblingOf"))
     FILTER (isIRI(?entity) && STRSTARTS(str(?entity), "http://purl.obolibrary.org/obo/MONDO_"))
     BIND(?xref as ?value)
   BIND(CONCAT(CONCAT(STR(?source1),"-"),STR(?source2)) as ?property)
@@ -1780,7 +1814,8 @@ PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
 
 
-# Tests if an animal disease made it into the rare disease subset
+# Tests if an excluded subclass of axiom exists which does not have
+# at least 1 ORCID as provenance
 
 SELECT DISTINCT ?entity ?property ?value WHERE
 {
@@ -1957,6 +1992,42 @@ SELECT DISTINCT ?entity ?property ?value WHERE {
 ORDER BY ?entity
 ```
 
+###  qc-subclass-relation-no-source.sparql
+
+```
+PREFIX owl:        <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs:       <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX oboInOwl:   <http://www.geneontology.org/formats/oboInOwl#>
+PREFIX eco:        <http://purl.obolibrary.org/obo/eco#>
+PREFIX RO:         <http://purl.obolibrary.org/obo/RO_>
+
+SELECT ?entity ?property ?value
+WHERE {
+
+  VALUES ?property { 
+    RO:0004003 
+  }
+  ?entity rdfs:subClassOf ?restr .
+
+  ?restr a owl:Restriction ;
+         owl:onProperty   ?property ;
+         owl:someValuesFrom ?value .
+
+  FILTER isIRI(?entity)
+  FILTER STRSTARTS(STR(?entity), "http://purl.obolibrary.org/obo/MONDO_")
+
+  FILTER NOT EXISTS {
+    ?ax a owl:Axiom ;
+        owl:annotatedSource   ?entity ;
+        owl:annotatedProperty rdfs:subClassOf ;
+        owl:annotatedTarget   ?restr ;
+        # any recognised evidence predicate
+        oboInOwl:source ?evidence .
+  }
+}
+
+```
+
 ###  qc-syn-equal-label.sparql
 
 ```
@@ -2092,6 +2163,33 @@ SELECT DISTINCT ?entity ?property ?value WHERE {
 }
 ORDER BY ?entity
 
+```
+
+###  qc-xref-without-precision.sparql
+
+```
+prefix owl: <http://www.w3.org/2002/07/owl#>
+prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
+prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# description: This QC check ensures that, for our core namespaces, we always have a source
+
+SELECT DISTINCT ?entity ?xref WHERE {
+    ?entity oboInOwl:hasDbXref ?xref .
+    FILTER NOT EXISTS {
+    [] a owl:Axiom ;
+        owl:annotatedSource ?entity ;
+        owl:annotatedProperty oboInOwl:hasDbXref ;
+        owl:annotatedTarget ?xref ;
+        oboInOwl:source ?source .
+   	    FILTER ((str(?source)="MONDO:obsoleteEquivalent") || (str(?source)="MONDO:equivalentObsolete") || (str(?source)="MONDO:obsoleteEquivalentObsolete") || (str(?source)="MONDO:equivalentTo") || (str(?source)="MONDO:relatedTo") || (str(?source)="MONDO:mondoIsNarrowerThanSource") || (str(?source)="MONDO:mondoIsBroaderThanSource") || (str(?source)="MONDO:includedEntryInOMIM") || (str(?source)="MONDO:directSiblingOf"))
+    }
+    # 20.06.2024: had to remove Orphanet and NCIT as they actually had too many errors
+    # strstarts(str(?xref), "Orphanet:") || strstarts(str(?xref), "ORDO:") || strstarts(str(?xref), "NCIT:")
+    FILTER (strstarts(str(?xref), "OMIM:") || strstarts(str(?xref), "OMIMPS:") || strstarts(str(?xref), "DOID:") || strstarts(str(?xref), "Orphanet:") || strstarts(str(?xref), "OMIA:"))
+    FILTER (isIRI(?entity) && STRSTARTS(str(?entity), "http://purl.obolibrary.org/obo/MONDO_"))	
+}
+ORDER BY ?entity
 ```
 
 ###  qc-xref-without-source.sparql

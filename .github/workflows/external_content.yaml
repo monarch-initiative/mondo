@@ -8,11 +8,11 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    container: obolibrary/odkfull:v1.5.4
+    container: obolibrary/odkfull:v1.6
 
     steps:
       - name: Checkout main branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: master
       
@@ -29,7 +29,7 @@ jobs:
 
       - name: Create Pull Request
         id: create-pr
-        uses: peter-evans/create-pull-request@v5
+        uses: peter-evans/create-pull-request@v8
         with:
           branch-suffix: short-commit-hash
           labels: Automated
@@ -38,4 +38,3 @@ jobs:
           base: ${{ github.head_ref }}
           branch: "externally_managed_content"
           token: ${{ secrets.GH_TOKEN }}
-          reviewers: "twhetzel"

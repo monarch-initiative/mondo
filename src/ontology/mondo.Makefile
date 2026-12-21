@@ -32,11 +32,15 @@ owlaxioms_check:
 obo_validator:
 	fastobo-validator mondo-edit.obo
 
+oak_pronto_parser: mondo.obo
+	runoak -i pronto:mondo.obo ontology-metadata > tmp/mondo-metadata.txt
+
 test: pattern_schema_checks
 test: owlaxioms_check
 test: test_reason_equivalence
 test: test_reason_equivalence_hermit
 test: obo_validator
+test: oak_pronto_parser
 
 test_reason_equivalence_hermit: $(ONT)-base.obo
 	$(ROBOT) reason -i $< --equivalent-classes-allowed none -r hermit
@@ -182,6 +186,9 @@ reports/mondo_analysis.md: $(QC_REPORTS)
 	# This is a hack to get rid of <style> tags that are rendered very ugly by github.
 	perl -0777 -i.original -pe 's#<style[^<]*<\/style>##igs' $@
 
+reports/all_synonym_data.tsv: mondo.owl
+	$(ROBOT) query -i mondo.owl --query ../sparql/reports/all_synonym_data.sparql $@
+
 reports/mondo_analysis.pdf: $(QC_REPORTS)
 	jupyter nbconvert --execute --to pdf --TemplateExporter.exclude_input=True reports/mondo_analysis.ipynb
 
@@ -211,6 +218,9 @@ clean:
 		debug.owl roundtrip.obo test_nomerge sparql_test_* disjoint_sibs.obo \
 		reasoned-plus-equivalents.owl reasoned.owl tmp/*
 
+##########################################
+##### RARE REPORT ########################
+##########################################
 
 reports/new-rare-diseases.txt: $(ONT)-base.owl
 	$(ROBOT) query -i $(ONT)-base.owl --query ../sparql/signature/rare-subset.sparql $@
@@ -270,6 +280,75 @@ GENERAL_STATISTICS_QUERIES = \
 	$(SPARQLDIR)/reports/COUNT-broad-synonyms.sparql \
 	$(SPARQLDIR)/reports/COUNT-related-synonyms.sparql
 
+# Statistics for the Mondo Community Web site (these are a subset of the General Statistics)
+ONTOLOGY_METRICS_TABLE = reports/mondo_stats/mondo-general-stats/ontology-metrics-table.md
+DISEASE_TYPES_METRICS_TABLE = reports/mondo_stats/mondo-general-stats/disease-types-metrics-table.md
+
+ontology-metrics-table: create-directories $(MONDO_OWL_PATH)
+	# Creating data for the Ontology metrics table
+	@echo "| Metric | Count |" > $(ONTOLOGY_METRICS_TABLE)
+	@echo "| :--- | ---: |" >> $(ONTOLOGY_METRICS_TABLE)
+	# Creating stats for Total diseases
+	@robot query -i $(MONDO_OWL_PATH) --use-graphs true --format tsv --query $(SPARQLDIR)/reports/COUNT-all_diseases.sparql tmp/results.tsv
+	@echo "| **Total number of diseases** | $$(tail -n +2 tmp/results.tsv | tr -d '\r') |" >> $(ONTOLOGY_METRICS_TABLE)
+	# Creating stats for Xrefs
+	@robot query -i $(MONDO_OWL_PATH) --use-graphs true --format tsv --query $(SPARQLDIR)/reports/COUNT-xrefs.sparql tmp/results.tsv
+	@echo "| &nbsp;&nbsp;&nbsp;&nbsp;Database cross references | $$(tail -n +2 tmp/results.tsv | tr -d '\r') |" >> $(ONTOLOGY_METRICS_TABLE)
+	# Creating stats for Definitions
+	@robot query -i $(MONDO_OWL_PATH) --use-graphs true --format tsv --query $(SPARQLDIR)/reports/COUNT-classes-with-definitions.sparql tmp/results.tsv
+	@echo "| &nbsp;&nbsp;&nbsp;&nbsp;Term definitions | $$(tail -n +2 tmp/results.tsv | tr -d '\r') |" >> $(ONTOLOGY_METRICS_TABLE)
+	# Creating stats for Exact synonyms
+	@robot query -i $(MONDO_OWL_PATH) --use-graphs true --format tsv --query $(SPARQLDIR)/reports/COUNT-exact-synonyms.sparql  tmp/results.tsv
+	@echo "| &nbsp;&nbsp;&nbsp;&nbsp;Exact synonyms<sup>1</sup> | $$(tail -n +2 tmp/results.tsv | tr -d '\r') |" >> $(ONTOLOGY_METRICS_TABLE)
+	# Creating stats for Narrow synonyms 
+	@robot query -i $(MONDO_OWL_PATH) --use-graphs true --format tsv --query $(SPARQLDIR)/reports/COUNT-narrow-synonyms.sparql tmp/results.tsv
+	@echo "| &nbsp;&nbsp;&nbsp;&nbsp;Narrow synonyms<sup>2</sup> | $$(tail -n +2 tmp/results.tsv | tr -d '\r') |" >> $(ONTOLOGY_METRICS_TABLE)
+	# Creating stats for Broad synonyms
+	@robot query -i $(MONDO_OWL_PATH) --use-graphs true --format tsv --query $(SPARQLDIR)/reports/COUNT-broad-synonyms.sparql tmp/results.tsv
+	@echo "| &nbsp;&nbsp;&nbsp;&nbsp;Broad synonyms<sup>3</sup> | $$(tail -n +2 tmp/results.tsv | tr -d '\r') |" >> $(ONTOLOGY_METRICS_TABLE)
+	# Creating stats for Related synonyms
+	@robot query -i $(MONDO_OWL_PATH) --use-graphs true --format tsv --query $(SPARQLDIR)/reports/COUNT-related-synonyms.sparql tmp/results.tsv
+	@echo "| &nbsp;&nbsp;&nbsp;&nbsp;Related synonyms<sup>4</sup> | $$(tail -n +2 tmp/results.tsv | tr -d '\r') |" >> $(ONTOLOGY_METRICS_TABLE)
+	@echo "\n** Report saved to: $(ONTOLOGY_METRICS_TABLE)\n"
+
+disease-types-metrics-table: create-directories $(MONDO_OWL_PATH)
+	# Creating data for the Representation of disease types table
+	@echo "| Category | Count (classes) |" > $(DISEASE_TYPES_METRICS_TABLE)
+	@echo "| :--- | ---: |" >> $(DISEASE_TYPES_METRICS_TABLE)
+	# Creating stats for Total diseases
+	@robot query -i $(MONDO_OWL_PATH) --use-graphs true --format tsv --query $(SPARQLDIR)/reports/COUNT-all_diseases.sparql tmp/results.tsv
+	@echo "| **Total number of diseases** | $$(tail -n +2 tmp/results.tsv | tr -d '\r') |" >> $(DISEASE_TYPES_METRICS_TABLE)
+	# Creating stats for Human diseases
+	@robot query -i $(MONDO_OWL_PATH) --use-graphs true --format tsv --query $(SPARQLDIR)/reports/COUNT-all_human_diseases.sparql tmp/results.tsv
+	@echo "|&nbsp;&nbsp;&nbsp;&nbsp; **Human diseases** | $$(tail -n +2 tmp/results.tsv | tr -d '\r') |" >> $(DISEASE_TYPES_METRICS_TABLE)
+	# Creating stats for Human Cancer diseases
+	@robot query -i $(MONDO_OWL_PATH) --use-graphs true --format tsv --query $(SPARQLDIR)/reports/COUNT-human-cancer-diseases.sparql tmp/results.tsv
+	@echo "|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Cancer | $$(tail -n +2 tmp/results.tsv | tr -d '\r') |" >> $(DISEASE_TYPES_METRICS_TABLE)
+	# Creating stats for Human Infectious diseases
+	@robot query -i $(MONDO_OWL_PATH) --use-graphs true --format tsv --query $(SPARQLDIR)/reports/COUNT-human_diseases_infectious.sparql tmp/results.tsv
+	@echo "|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Infectious | $$(tail -n +2 tmp/results.tsv | tr -d '\r') |" >> $(DISEASE_TYPES_METRICS_TABLE)
+	# Creating stats for Human Mendelian diseases
+	@robot query -i $(MONDO_OWL_PATH) --use-graphs true --format tsv --query $(SPARQLDIR)/reports/COUNT-human-genetic-diseases.sparql tmp/results.tsv
+	@echo "|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Mendelian | $$(tail -n +2 tmp/results.tsv | tr -d '\r') |" >> $(DISEASE_TYPES_METRICS_TABLE)
+	# Creating stats for Human Rare diseases
+	@robot query -i $(MONDO_OWL_PATH) --use-graphs true --format tsv --query $(SPARQLDIR)/reports/COUNT-human-rare-diseases.sparql tmp/results.tsv
+	@echo "|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Rare | $$(tail -n +2 tmp/results.tsv | tr -d '\r') |" >> $(DISEASE_TYPES_METRICS_TABLE)
+	# Creating stats for Non-Human Animal diseases
+	@robot query -i $(MONDO_OWL_PATH) --use-graphs true --format tsv --query $(SPARQLDIR)/reports/COUNT-all_non-human_diseases.sparql tmp/results.tsv
+	@echo "|&nbsp;&nbsp;&nbsp;&nbsp; **Non-human diseases** | $$(tail -n +2 tmp/results.tsv | tr -d '\r') |" >> $(DISEASE_TYPES_METRICS_TABLE)
+	# Creating stats for Non-Human Animal Cancer diseases
+	@robot query -i $(MONDO_OWL_PATH) --use-graphs true --format tsv --query $(SPARQLDIR)/reports/COUNT-non-human_diseases_cancer.sparql tmp/results.tsv
+	@echo "|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Cancer | $$(tail -n +2 tmp/results.tsv | tr -d '\r') |" >> $(DISEASE_TYPES_METRICS_TABLE)
+	# Creating stats for Non-Human Infectious diseases
+	@robot query -i $(MONDO_OWL_PATH) --use-graphs true --format tsv --query $(SPARQLDIR)/reports/COUNT-non-human_diseases_infectious.sparql tmp/results.tsv
+	@echo "|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Infectious | $$(tail -n +2 tmp/results.tsv | tr -d '\r') |" >> $(DISEASE_TYPES_METRICS_TABLE)
+	# Creating stats for Non-Human Animal Mendelian diseases
+	@robot query -i $(MONDO_OWL_PATH) --use-graphs true --format tsv --query $(SPARQLDIR)/reports/COUNT-non-human-genetic-diseases.sparql tmp/results.tsv
+	@echo "|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Mendelian | $$(tail -n +2 tmp/results.tsv | tr -d '\r') |" >> $(DISEASE_TYPES_METRICS_TABLE)
+	@echo "\n** Report saved to: $(DISEASE_TYPES_METRICS_TABLE)\n"
+
+all-metrics-tables: ontology-metrics-table disease-types-metrics-table
+	@echo "All metrics tables have been generated."
 
 RARE_STATISTICS_QUERIES = \
     $(SPARQLDIR)/reports/COUNT-rare_subsets.sparql
@@ -323,6 +402,7 @@ create-synonym-mondo-stats: $(SYNONYM_STATS_OUTPUTS)
 create-emc-mondo-stats: $(EMC_STATS_OUTPUTS)
 
 # Reusable rule to create necessary directories
+.PHONY: create-directories
 create-directories:
 	mkdir -p $(MONDO_STATS_REPORTS_DIR) $(GEN_STATS_REPORTS_DIR) $(RARE_STATS_REPORTS_DIR) $(SYNONYM_STATS_REPORTS_DIR) \
 		$(EMC_STATS_REPORTS_DIR) $(TMP_MONDO_STATS_REPORTS_DIR)
@@ -478,6 +558,13 @@ $(TEMPLATES_DIR)/ROBOT_addMedGen_fromConflictResolution.tsv: tmp/July2023_CUIRep
 $(TEMPLATES_DIR)/ROBOT_addMedGen_fromIngest.tsv:
 	wget "https://github.com/monarch-initiative/medgen/releases/latest/download/medgen-xrefs.robot.template.tsv" -O $@
 
+#############################################
+###### Mondo Ingest Source Versions #########
+#############################################
+all: reports/source-versions.tsv
+
+reports/source-versions.tsv:
+	wget "https://raw.githubusercontent.com/monarch-initiative/mondo-ingest/refs/heads/main/src/ontology/reports/source-versions.tsv" -O $@
 
 ######################################################
 ##### Mondo Ingest Update Pipelines ##################
@@ -502,6 +589,8 @@ update-rare-disease-subset:
 	$(MAKE) update-orphanet-rare -B
 	$(MAKE) update-gard -B
 	$(MAKE) update-nord -B
+	$(MAKE) update-doid-rare -B
+	$(MAKE) update-ncit-rare -B
 	$(MAKE) update-inferred-subset -B
 	$(MAKE) update-rare-subset -B
 	$(MAKE) subset-metrics -B && cp $(TMPDIR)/subset-metrics.tsv $(TMPDIR)/subset-metrics-after.tsv
@@ -516,6 +605,11 @@ update-external-content:
 	$(MAKE) update-efo-subset -B
 	$(MAKE) update-clingen -B
 	$(MAKE) update-ordo-subsets -B
+	$(MAKE) update-omim-subsets -B
+	$(MAKE) update-omim-subset -B
+	$(MAKE) update-doid-subset -B
+	$(MAKE) update-orphanet-subset -B
+	$(MAKE) update-ncit-subset -B
 	$(MAKE) update-nando -B
 	$(MAKE) update-medgen -B
 	$(MAKE) update-malacards -B
@@ -537,11 +631,18 @@ update-external-content-incl-rare:
 	$(MAKE) update-efo-subset -B
 	$(MAKE) update-clingen -B
 	$(MAKE) update-ordo-subsets -B
+	$(MAKE) update-omim-subsets -B
+	$(MAKE) update-omim-subset -B
+	$(MAKE) update-doid-subset -B
+	$(MAKE) update-orphanet-subset -B
+	$(MAKE) update-ncit-subset -B
 	$(MAKE) update-nando -B
 	$(MAKE) update-medgen -B
 	$(MAKE) update-orphanet-rare -B
 	$(MAKE) update-gard -B
 	$(MAKE) update-nord -B
+	$(MAKE) update-doid-rare -B
+	$(MAKE) update-ncit-rare -B
 	$(MAKE) update-inferred-subset -B
 	$(MAKE) update-rare-subset -B
 	$(MAKE) subset-metrics -B && cp $(TMPDIR)/subset-metrics.tsv $(TMPDIR)/subset-metrics-after.tsv
@@ -553,6 +654,26 @@ update-external-content-incl-rare:
 ######################################################
 ##### Mondo Rare Disease Pipeline ####################
 ######################################################
+
+##### NCIT Rare ################
+
+.PHONY: update-ncit-rare
+update-ncit-rare:
+	$(MAKE) $(TMPDIR)/external/processed-ncit-rare.robot.owl -B
+	grep -vE '^(subset: ncit_rare)' $(SRC) > $(TMPDIR)/mondo-edit.tmp || true
+	mv $(TMPDIR)/mondo-edit.tmp mondo-edit.obo
+	$(ROBOT) merge -i $(SRC) -i $(TMPDIR)/external/processed-ncit-rare.robot.owl --collapse-import-closure false convert -f obo --check false -o $(SRC).obo
+	mv $(SRC).obo $(SRC) && make NORM && mv NORM $(SRC)
+
+##### DOID Rare ################
+
+.PHONY: update-doid-rare
+update-doid-rare:
+	$(MAKE) $(TMPDIR)/external/processed-doid-rare.robot.owl -B
+	grep -vE '^(subset: doid_rare)' $(SRC) > $(TMPDIR)/mondo-edit.tmp || true
+	mv $(TMPDIR)/mondo-edit.tmp mondo-edit.obo
+	$(ROBOT) merge -i $(SRC) -i $(TMPDIR)/external/processed-doid-rare.robot.owl --collapse-import-closure false convert -f obo --check false -o $(SRC).obo
+	mv $(SRC).obo $(SRC) && make NORM && mv NORM $(SRC)
 
 ##### Orphanet Rare ################
 
@@ -585,22 +706,19 @@ update-gard:
 
 ##### NORD #########################
 
+# NOTE: the logic for removing the previous NORD contribution before re-merging
+# now lives in two places: the grep -v below (xrefs and subsets) and
+# cleanup-nord-synonym-attribution.ru (synonyms, their evidence, and community
+# label markers). If you change what NORD is allowed to contribute, both need
+# updating.
 .PHONY: update-nord
 update-nord:
 	make $(TMPDIR)/external/processed-nord.robot.owl -B
-	# Update NORD_LABEL modeling to use source annotation of MONDO:NORD_LABEL on synonym
-	$(ROBOT) query -i $(TMPDIR)/external/processed-nord.robot.owl \
-		--update ../sparql/update/insert_nord_label.sparql \
-		-o $(TMPDIR)/external/processed-nord.robot.tmp.owl
-	mv $(TMPDIR)/external/processed-nord.robot.tmp.owl $(TMPDIR)/external/processed-nord.robot.owl
-	# Remove NORD_LABEL modeled as synonym type, only one synonymtypedef allowed per OBO spec
-	$(ROBOT) query -i $(TMPDIR)/external/processed-nord.robot.owl \
-		--update ../sparql/update/delete_nord_label_synonym_type.sparql \
-		-o $(TMPDIR)/external/processed-nord.robot.tmp.owl
-	mv $(TMPDIR)/external/processed-nord.robot.tmp.owl $(TMPDIR)/external/processed-nord.robot.owl
 	grep -vE '^(xref: NORD:|subset: nord_rare)' $(SRC) > $(TMPDIR)/mondo-edit.tmp || true
 	mv $(TMPDIR)/mondo-edit.tmp mondo-edit.obo
-	$(ROBOT) merge -i $(SRC) -i $(TMPDIR)/external/processed-nord.robot.owl --collapse-import-closure false \
+	$(ROBOT) merge -i $(SRC) --collapse-import-closure false \
+		query --update ../sparql/update/cleanup-nord-synonym-attribution.ru \
+		merge -i $(TMPDIR)/external/processed-nord.robot.owl --collapse-import-closure false \
 		convert -f obo --check false -o $(SRC).obo
 	mv $(SRC).obo $(SRC) && make NORM && mv NORM $(SRC)
 
@@ -643,6 +761,18 @@ update-rare-subset:
 ##### OMIM #####################
 ####################################
 
+$(TMPDIR)/keep-susceptibility-gene-assocation-axioms.owl: $(SRC)
+	$(MAKE) report-query-omim-susceptibilities
+	sed -i 's/"//g' reports/report-omim-susceptibilities.tsv
+	$(ROBOT) filter --input $(SRC) \
+		-T reports/report-omim-susceptibilities.tsv \
+		--trim false \
+		filter \
+		--term RO:0004003 \
+		--axioms SubClassOf \
+		--trim false \
+		-o $@
+
 $(TMPDIR)/mondo-genes-axioms.owl: $(SRC)
 	$(ROBOT) filter --input $(SRC) \
 		--term RO:0004003 \
@@ -652,22 +782,76 @@ $(TMPDIR)/mondo-genes-axioms.owl: $(SRC)
 		--drop-axiom-annotations "oboInOwl:source=~'(OMIM):.*'" \
 		-o $@
 
-
 .PHONY: update-omim-genes
 update-omim-genes:
-	$(MAKE) $(TMPDIR)/external/processed-mondo-omim-genes.robot.owl $(TMPDIR)/mondo-genes-axioms.owl -B
+	$(MAKE) $(TMPDIR)/external/processed-mondo-omim-genes.robot.owl \
+	$(TMPDIR)/keep-susceptibility-gene-assocation-axioms.owl \
+	$(TMPDIR)/mondo-genes-axioms.owl -B
 	# We need to be less aggressive here, as some gene relations were not originally sourced
 	# from OMIM, and were added, for example, for ClinGen.
 	$(ROBOT) remove -i $(SRC) --term RO:0004003 --axioms SubClassOf --preserve-structure false --trim true \
-		merge -i $(TMPDIR)/external/processed-mondo-omim-genes.robot.owl -i $(TMPDIR)/mondo-genes-axioms.owl --collapse-import-closure false \
-		query --update ../sparql/update/omim-gene-equivalence.ru \
-		query --update ../sparql/update/remove_gene_associations_from_obsolete.ru \
+		merge -i $(TMPDIR)/external/processed-mondo-omim-genes.robot.owl \
+		-i $(TMPDIR)/mondo-genes-axioms.owl \
+		-i $(TMPDIR)/keep-susceptibility-gene-assocation-axioms.owl \
+		--collapse-import-closure false \
+		query --temporary-file true \
+		--update ../sparql/update/omim-gene-equivalence.ru \
+		--update ../sparql/update/remove_gene_associations_from_obsolete.ru \
 		convert -f obo --check false -o $(SRC).obo
+	mv $(SRC).obo $(SRC) && make NORM && mv NORM $(SRC)
+
+.PHONY: update-omim-subsets
+update-omim-subsets:
+	$(MAKE) $(TMPDIR)/external/processed-mondo-omim-susceptibility-subset.robot.owl -B
+	grep -vE '^(subset: omim_susceptibility)' $(SRC) > $(TMPDIR)/mondo-edit.tmp || true
+	mv $(TMPDIR)/mondo-edit.tmp $(SRC)
+	$(ROBOT) merge -i $(SRC) -i $(TMPDIR)/external/processed-mondo-omim-susceptibility-subset.robot.owl --collapse-import-closure false convert -f obo --check false -o $(SRC).obo
+	mv $(SRC).obo $(SRC) && make NORM && mv NORM $(SRC)
+
+$(TMPDIR)/omim-subset.owl: $(SRC)
+	$(ROBOT) merge -i $(SRC) \
+		query --format ttl --query ../sparql/construct/construct-omim-subset.sparql $@
+
+.PHONY: update-omim-subset
+update-omim-subset:
+	$(MAKE) $(TMPDIR)/omim-subset.owl -B
+	grep -vE '^(subset: omim)$$' $(SRC) > $(TMPDIR)/mondo-edit.tmp || true
+	mv $(TMPDIR)/mondo-edit.tmp $(SRC)
+	$(ROBOT) merge -i $(SRC) -i $(TMPDIR)/omim-subset.owl --collapse-import-closure false convert -f obo --check false -o $(SRC).obo
+	mv $(SRC).obo $(SRC) && make NORM && mv NORM $(SRC)
+
+
+####################################
+##### DOID #########################
+####################################
+
+$(TMPDIR)/doid-subset.owl: $(SRC)
+	$(ROBOT) merge -i $(SRC) \
+		query --format ttl --query ../sparql/construct/construct-doid-subset.sparql $@
+
+.PHONY: update-doid-subset
+update-doid-subset:
+	$(MAKE) $(TMPDIR)/doid-subset.owl -B
+	grep -vE '^(subset: doid)$$' $(SRC) > $(TMPDIR)/mondo-edit.tmp || true
+	mv $(TMPDIR)/mondo-edit.tmp $(SRC)
+	$(ROBOT) merge -i $(SRC) -i $(TMPDIR)/doid-subset.owl --collapse-import-closure false convert -f obo --check false -o $(SRC).obo
 	mv $(SRC).obo $(SRC) && make NORM && mv NORM $(SRC)
 
 ####################################
 ##### Orphanet #####################
 ####################################
+
+$(TMPDIR)/orphanet-subset.owl: $(SRC)
+	$(ROBOT) merge -i $(SRC) \
+		query --format ttl --query ../sparql/construct/construct-orphanet-subset.sparql $@
+
+.PHONY: update-orphanet-subset
+update-orphanet-subset:
+	$(MAKE) $(TMPDIR)/orphanet-subset.owl -B
+	grep -vE '^(subset: orphanet)$$' $(SRC) > $(TMPDIR)/mondo-edit.tmp || true
+	mv $(TMPDIR)/mondo-edit.tmp $(SRC)
+	$(ROBOT) merge -i $(SRC) -i $(TMPDIR)/orphanet-subset.owl --collapse-import-closure false convert -f obo --check false -o $(SRC).obo
+	mv $(SRC).obo $(SRC) && make NORM && mv NORM $(SRC)
 
 .PHONY: update-ordo-subsets
 update-ordo-subsets:
@@ -677,6 +861,22 @@ update-ordo-subsets:
 	$(ROBOT) merge -i $(SRC) -i $(TMPDIR)/external/processed-ordo-subsets.robot.owl --collapse-import-closure false convert -f obo --check false -o $(SRC).obo
 	mv $(SRC).obo $(SRC) && make NORM && mv NORM $(SRC)
 	
+####################################
+##### NCIT #########################
+####################################
+
+$(TMPDIR)/ncit-subset.owl: $(SRC)
+	$(ROBOT) merge -i $(SRC) \
+		query --format ttl --query ../sparql/construct/construct-ncit-subset.sparql $@
+
+.PHONY: update-ncit-subset
+update-ncit-subset:
+	$(MAKE) $(TMPDIR)/ncit-subset.owl -B
+	grep -vE '^(subset: ncit)$$' $(SRC) > $(TMPDIR)/mondo-edit.tmp || true
+	mv $(TMPDIR)/mondo-edit.tmp $(SRC)
+	$(ROBOT) merge -i $(SRC) -i $(TMPDIR)/ncit-subset.owl --collapse-import-closure false convert -f obo --check false -o $(SRC).obo
+	mv $(SRC).obo $(SRC) && make NORM && mv NORM $(SRC)
+
 ####################################
 ##### MalaCards #####################
 ####################################
@@ -709,8 +909,10 @@ update-nando:
 update-clingen:
 	$(MAKE) $(TMPDIR)/external/processed-mondo-clingen.robot.owl
 	grep -vE '^(relationship: curated_content_resource https://search.clinicalgenome.org|subset: clingen)' $(SRC) > $(TMPDIR)/mondo-edit.tmp
-	#CAREFUL, this needs to be uncommented when we just to include CLINGEN LABELs
-	#sed -i 's/EXACT CLINGEN_LABEL/EXACT/g' $(TMPDIR)/mondo-edit.tmp || true
+	#CAREFUL, this needs to be uncommented when we import CLINGEN LABELs as EMC
+	#sed -i 's#OMO:0002001="https://w3id\.org/information-resource-registry/clingen"##g' "$TMPDIR/mondo-edit.tmp" || true
+	# The next line is needed because an empty metadata record is illegal OBO syntax
+	#sed -i 's#[{][}]##g' "$TMPDIR/mondo-edit.tmp" || true
 	mv $(TMPDIR)/mondo-edit.tmp $(SRC)
 	$(ROBOT) merge -i $(SRC) -i $(TMPDIR)/external/processed-mondo-clingen.robot.owl --collapse-import-closure false convert -f obo --check false -o $(SRC).obo
 	mv $(SRC).obo $(SRC) && make NORM && mv NORM $(SRC)
@@ -883,6 +1085,13 @@ rm_xref_without_source:
 rm_confidence_annotation:
 	$(ROBOT) query --use-graphs false -i $(SRC) --update $(SPARQLDIR)/update/rm-confidence_annotation.ru -o $(SRC)
 
+add_redundant_subclass_annotations:
+	$(ROBOT) query --use-graphs false -i $(SRC) --update $(SPARQLDIR)/update/add-flag-redundant-subclass-axioms.ru -o $(SRC)
+
+remove_redundant_subclass_annotations:
+	$(ROBOT) query --use-graphs false -i $(SRC) --update $(SPARQLDIR)/update/rm-redundant-subclass-axioms.ru -o $(SRC)
+
+
 report-query-%:
 	$(ROBOT) query --use-graphs true -i $(SRC) -f tsv --query $(SPARQLDIR)/reports/$*.sparql reports/report-$*.tsv
 
@@ -890,7 +1099,7 @@ report-base-query-%: mondo-base.owl
 	$(ROBOT) query --use-graphs true -i mondo-base.owl -f tsv --query $(SPARQLDIR)/reports/$*.sparql reports/report-base-$*.tsv
 
 report-reason-query-%:
-	$(ROBOT) reason -i $(SRC) query --use-graphs true  -f tsv --query $(SPARQLDIR)/reports/$*.sparql reports/report-reason-$*.tsv
+	$(ROBOT) reason -i $(SRC) relax reduce query --use-graphs true  -f tsv --query $(SPARQLDIR)/reports/$*.sparql reports/report-reason-$*.tsv
 
 report-reason-materialise-query-%:
 	$(ROBOT) reason -i $(SRC) materialize --term RO:0002573 \
@@ -1068,17 +1277,28 @@ sssom:
 oaklib:
 	python3 -m pip install --upgrade pip setuptools && python3 -m pip install --upgrade --force-reinstall oaklib
 
-tmp/%.sssom.tsv: tmp/mirror-%.json
-	sssom parse tmp/mirror-$*.json --no-strict-clean-prefixes -I obographs-json -m $(METADATADIR)/mondo.sssom.config.yml -C merged -o $@
+$(TMPDIR)/mondo-labels.tsv:
+	curl -L https://github.com/monarch-initiative/mondo-ingest/releases/latest/download/mondo-labels.tsv -o $@
 
+$(TMPDIR)/mondo-extracted.sssom.tsv: $(TMPDIR)/mirror-mondo.json
+	sssom parse $< --no-strict-clean-prefixes -I obographs-json -m $(METADATADIR)/mondo.sssom.config.yml -C merged -o $@
 
-$(MAPPINGSDIR)/mondo.sssom.tsv: tmp/mondo.sssom.tsv tmp/mondo-ingest.db
-	python ../scripts/add_object_label.py run $<
+$(TMPDIR)/mondo-with-object-labels.sssom.tsv: $(TMPDIR)/mondo-extracted.sssom.tsv $(TMPDIR)/mondo-labels.tsv
+	python ../scripts/add_object_label.py run $< -o $@
+
+$(TMPDIR)/split_finished: $(TMPDIR)/mondo-with-object-labels.sssom.tsv
 	python ../scripts/split_sssom_by_source.py -s $< -m $(METADATADIR)/mondo.sssom.config.yml -o $(MAPPINGSDIR)/
+	touch $@
+
+.PHONY: split_mondo_mappings
+split_mondo_mappings: $(TMPDIR)/split_finished
+
+$(MAPPINGSDIR)/mondo.sssom.tsv: $(TMPDIR)/mondo-with-object-labels.sssom.tsv
 	sssom dosql -Q "SELECT * FROM df WHERE predicate_id IN (\"skos:exactMatch\", \"skos:broadMatch\")" $< -o $@
 	sssom annotate $@ -o $@ --mapping_set_id "http://purl.obolibrary.org/obo/mondo/mappings/mondo.sssom.tsv"
 	sssom sort $@ -o $@
 	sssom validate $@
+
 
 #$(MAPPINGSDIR)/%.sssom.tsv: tmp/mirror-%.json
 #	sssom convert -i $< -o $@
@@ -1088,14 +1308,14 @@ $(MAPPINGSDIR)/mondo.sssom.tsv: tmp/mondo.sssom.tsv tmp/mondo-ingest.db
 .PHONY: mappings mappings_fast
 
 clean_mappings:
-	rm -rf $(MAPPINGSDIR)/*.sssom.tsv
+	rm -rf $(MAPPINGSDIR)/*.sssom.tsv $(TMPDIR)/*.sssom.tsv $(TMPDIR)/mondo-labels.tsv
 
-mappings: clean_mappings $(ALL_MAPPINGS)
+mappings: clean_mappings $(ALL_MAPPINGS) split_mondo_mappings
 
 mappings_fast:
 	$(MAKE) sssom -B
 	$(MAKE) clean_mappings -B
-	$(MAKE) mappings IMP=false MIR=false PAT=false -B
+	$(MAKE) mappings split_mondo_mappings IMP=false MIR=false PAT=false -B
 
 ###### OMIM Genes #########
 
@@ -1253,7 +1473,7 @@ tmp/merge_template.tsv:
 	wget "$(TEMPLATE_URL)" -O $@
 
 merge_template: $(MERGE_TEMPLATE)
-	$(ROBOT) template --prefix "CHR: http://purl.obolibrary.org/obo/CHR_" --prefix "sssom: https://w3id.org/sssom/" --merge-before --input $(SRC) \
+	$(ROBOT) template --prefix "CHR: http://purl.obolibrary.org/obo/CHR_" --prefix "HGNC: http://identifiers.org/hgnc/" --prefix "sssom: https://w3id.org/sssom/" --merge-before --input $(SRC) \
  --template $(MERGE_TEMPLATE) convert -f obo -o $(SRC)
 
 tmp/remove_classes.txt: $(MERGE_TEMPLATE)
@@ -1323,8 +1543,10 @@ mondo_obo:
 tmp/mondo-ingest.owl:
 	curl https://github.com/monarch-initiative/mondo-ingest/releases/latest/download/mondo-ingest.owl -L --output $@
 
+tmp/mondo_paper.owl: mondo.owl
+	cp $< $@
 
-tmp/mondo-ingest.db: tmp/mondo-ingest.owl
+tmp/mondo_paper.db: tmp/mondo_paper.owl
 	@rm -f .template.db
 	@rm -f .template.db.tmp
 	RUST_BACKTRACE=full semsql make $@ -P config/prefixes.csv
@@ -1352,6 +1574,12 @@ mondo-harrisons-view.owl: mondo.owl tmp/harrisons_seed.txt
 	$(ROBOT) remove -i $< -T tmp/harrisons_seed.txt --select complement --select classes --select "MONDO:*" \
 	annotate -V $(ONTBASE)/releases/`date +%Y-%m-%d`/$@ annotate --ontology-iri $(ONTBASE)/$@ -o $@
 
+test_base_diff:
+	$(MAKE) mondo-base.obo IMP=false MIR=false COMP=false
+	mv mondo-base.obo tmp/mondo-base-pre.obo
+	$(MAKE) update-subclass-sync
+	make mondo-base.obo IMP=false MIR=false COMP=false
+	runoak -i simpleobo:mondo-base.obo diff -X simpleobo:tmp/mondo-base-pre.obo -o tmp/base-diff.md --output-type md
 
 ######################################
 ### Mondo managing major use ids #####
@@ -1445,13 +1673,6 @@ americanize: $(SRC) tmp/british_english_dictionary.csv
 	python ../scripts/clean-british-english.py $^
 
 
-.PHONY: update-gard-mappings
-update-gard-mappings:
-	grep -v '^xref: GARD:' mondo-edit.obo > TT || true
-	mv TT mondo-edit.obo
-	# make NORM
-	# mv NORM $(SRC)
-
 
 #######################################
 ### New Pattern merge pipeline ########
@@ -1500,22 +1721,36 @@ config/exclusion_reasons.tsv:
 
 all: config/exclusion_reasons.tsv
 
+#################################
 # ----------------------------------------
 # Babelon Translation Files
 # ----------------------------------------
 
 BABELONPY=babelon -q
+TRANSLATIONS=mondo-jp
 TRANSLATIONS_OWL=$(TRANSLATIONSDIR)/mondo-jp.babelon.owl
 TRANSLATIONS_TSV=$(TRANSLATIONSDIR)/mondo-jp-preprocessed.babelon.tsv
 TRANSLATIONS_ADAPTER=simpleobo:mondo-simple.obo
 TRANSLATIONS_ONTOLOGY=mondo-simple.obo
 TRANSLATE_PREDICATES=rdfs:label 
 
-
-# SKIPPED until https://github.com/dbcls/mondo-japanese/issues/3 is resolved
-$(TRANSLATIONSDIR)/mondo-jp.babelon.tsv:
+.PHONY: update-mondo-japanese-translation
+update-mondo-japanese-translation:
 	@echo "DOWNLOADING JAPANESE TRANSLATION IS SKIPPED"
-	#wget "https://raw.githubusercontent.com/dbcls/mondo-japanese/refs/heads/main/babelon/mondo-jp.babelon.tsv" -O $@
+	#wget "https://raw.githubusercontent.com/dbcls/mondo-japanese/refs/heads/main/babelon/mondo-jp.babelon.tsv" -O ../translations/mondo-jp.babelon.tsv
+
+validate-%: $(TRANSLATIONSDIR)/%.babelon.tsv
+	@output=$$(tsvalid $(TRANSLATIONSDIR)/$*.babelon.tsv --skip "W1" --skip "E1"); \
+	if echo "$$output" | grep -Eq 'E[0-9]+:[ ]'; then \
+		echo "Error detected in hp-$*.babelon.tsv: $$output"; \
+		exit 1; \
+	fi
+	babelon convert $(TRANSLATIONSDIR)/$*.babelon.tsv --output-format owl -o tmp/$*-babelon.owl
+
+.PHONY: validate-translations
+validate-translations:
+	$(MAKE) $(foreach lang, $(TRANSLATIONS), validate-$(lang))
+
 
 $(TRANSLATIONSDIR)/mondo-jp-preprocessed.babelon.tsv: $(TRANSLATIONS_ONTOLOGY) $(TRANSLATIONSDIR)/mondo-jp.babelon.tsv
 	$(BABELONPY) prepare-translation $(TRANSLATIONSDIR)/mondo-jp.babelon.tsv \
@@ -1570,6 +1805,9 @@ $(ONT)-international.owl: $(ONT).owl $(TRANSLATIONS_OWL)
 $(TMPDIR)/subclass-confirmed.robot.tsv:
 	wget "https://raw.githubusercontent.com/monarch-initiative/mondo-ingest/main/src/ontology/reports/sync-subClassOf.confirmed.tsv" -O $@
 
+$(TMPDIR)/subclass-confirmed-indirect.robot.tsv:
+	wget "https://raw.githubusercontent.com/monarch-initiative/mondo-ingest/main/src/ontology/reports/sync-subClassOf.confirmed-direct-source-indirect-mondo.tsv" -O $@
+
 $(TMPDIR)/synonyms-confirmed.robot.tsv:
 	wget "https://raw.githubusercontent.com/monarch-initiative/mondo-ingest/refs/heads/main/src/ontology/reports/sync-synonym/sync-synonyms.confirmed.robot.tsv" -O $@
 
@@ -1608,17 +1846,17 @@ $(TMPDIR)/subclass-named-axioms.owl: $(SRC)
 		--preserve-structure false \
 		--trim false \
 		remove --select "object-properties" \
-		--drop-axiom-annotations "oboInOwl:source=~'($(SOURCES_REGEX)):.*'" \
+		--drop-axiom-annotations "oboInOwl:source=~'($(SUBCLASS_SOURCES_REGEX)):.*'" \
 		-o $@
 
 # This command updates mondo-edit with all the confirmed subclass evidence from the mondo-ingest repo
 .PHONY: update-subclass-sync
 update-subclass-sync: 
-	$(MAKE) $(TMPDIR)/subclass-confirmed.robot.owl $(TMPDIR)/subclass-named-axioms.owl $(TMPDIR)/subclass-anonymous-axioms.owl
+	$(MAKE) $(TMPDIR)/subclass-confirmed.robot.owl $(TMPDIR)/subclass-confirmed-indirect.robot.owl $(TMPDIR)/subclass-named-axioms.owl $(TMPDIR)/subclass-anonymous-axioms.owl
 	$(ROBOT) remove --input $(SRC) \
 		--axioms SubClassOf \
 		--preserve-structure false \
-		merge -i $(TMPDIR)/subclass-confirmed.robot.owl -i $(TMPDIR)/subclass-named-axioms.owl -i $(TMPDIR)/subclass-anonymous-axioms.owl --collapse-import-closure false \
+		merge -i $(TMPDIR)/subclass-confirmed.robot.owl -i $(TMPDIR)/subclass-confirmed-indirect.robot.owl -i $(TMPDIR)/subclass-named-axioms.owl -i $(TMPDIR)/subclass-anonymous-axioms.owl --collapse-import-closure false \
 		convert -f obo --check false -o tmp/$(SRC)
 		mv tmp/$(SRC) $(SRC)
 		make NORM
@@ -1627,9 +1865,11 @@ update-subclass-sync:
 
 # All the synchronized sources
 SYNCED_SOURCES := DOID ICD10CM ICD10WHO icd11.foundation NCIT OMIM OMIMPS Orphanet
+SUBCLASS_SYNCED_SOURCES := DOID ICD10CM ICD10WHO icd11.foundation NCIT OMIM Orphanet
 
 # Join the sources with '|' to form a regex for use in commands
 SOURCES_REGEX := $(shell IFS='|'; echo "$(SYNCED_SOURCES)" | sed 's/ /|/g')
+SUBCLASS_SOURCES_REGEX := $(shell IFS='|'; echo "$(SUBCLASS_SYNCED_SOURCES)" | sed 's/ /|/g')
 
 # This target extracts all synonyms from mondo edit and then drops all axiom
 # annotations related to the sources that are in the list of curated sources
@@ -1662,7 +1902,6 @@ update-synonyms-sync: $(TMPDIR)/synonyms-confirmed.robot.owl tmp/synonyms-axioms
 	make NORM
 	mv NORM $(SRC)
 
-
 .PHONY: help
 help:
 	@echo "$$data"
@@ -1670,3 +1909,11 @@ help:
 	echo "sh run.sh make americanize"
 	echo "Update british english synonyms"
 	echo "sh run.sh make add_british_language_synonyms"
+
+################################################
+
+openai-validate-%: tmp/issue_%_analysis.md
+	cat $< | uv run openai api chat.completions.create \
+		-m gpt-5 \
+		-g system "You are a strict medical terminology expert that formats responses in Markdown." \
+		-g user "Provide a succinct but strict review of the following analysis:\n\n$$(cat $<)" | tee tmp/issue_$*_analysis_review.md

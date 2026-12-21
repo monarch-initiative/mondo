@@ -1,6 +1,7 @@
 # curie_map:
 #   ICDO: http://purl.obolibrary.org/obo/mondo/mappings/unknown_prefix/ICDO/
 #   MONDO: http://purl.obolibrary.org/obo/MONDO_
+#   infores: https://w3id.org/information-resource-registry/
 #   oboInOwl: http://www.geneontology.org/formats/oboInOwl#
 #   owl: http://www.w3.org/2002/07/owl#
 #   rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
@@ -9,9 +10,8 @@
 #   skos: http://www.w3.org/2004/02/skos/core#
 #   sssom: https://w3id.org/sssom/
 # license: https://creativecommons.org/publicdomain/zero/1.0/
-# mapping_date: '2017-09-20'
 # mapping_set_id: http://purl.obolibrary.org/obo/mondo/mappings/mondo_hasdbxref_icdo.sssom.tsv
-# mapping_set_version: http://purl.obolibrary.org/obo/mondo/releases/2025-07-01/mappings/mondo_hasdbxref_icdo.sssom.tsv
+# mapping_set_version: http://purl.obolibrary.org/obo/mondo/releases/2026-12-01/mappings/mondo_hasdbxref_icdo.sssom.tsv
 # subject_source: infores:mondo
 subject_id	subject_label	predicate_id	object_id	mapping_justification
 MONDO:0000377	malignant Leydig cell tumor	oboInOwl:hasDbXref	ICDO:8650/3	semapv:ManualMappingCuration
@@ -187,7 +187,7 @@ MONDO:0003486	basaloid squamous cell carcinoma	oboInOwl:hasDbXref	ICDO:8083/3	se
 MONDO:0003487	pseudoglandular squamous cell carcinoma	oboInOwl:hasDbXref	ICDO:8075/3	semapv:ManualMappingCuration
 MONDO:0003517	mature teratoma	oboInOwl:hasDbXref	ICDO:9080/0	semapv:ManualMappingCuration
 MONDO:0003523	gastrin-producing neuroendocrine tumor	oboInOwl:hasDbXref	ICDO:8153/1	semapv:ManualMappingCuration
-MONDO:0003537	precursor T-lymphoblastic lymphoma/leukemia	oboInOwl:hasDbXref	ICDO:9837/3	semapv:ManualMappingCuration
+MONDO:0003537	T lymphoblastic leukemia/lymphoma	oboInOwl:hasDbXref	ICDO:9837/3	semapv:ManualMappingCuration
 MONDO:0003561	malignant giant cell tumor of soft parts	oboInOwl:hasDbXref	ICDO:9251/3	semapv:ManualMappingCuration
 MONDO:0003570	lipid-rich carcinoma	oboInOwl:hasDbXref	ICDO:8314/3	semapv:ManualMappingCuration
 MONDO:0003572	nasopharyngeal type undifferentiated carcinoma	oboInOwl:hasDbXref	ICDO:8082/3	semapv:ManualMappingCuration
@@ -323,8 +323,6 @@ MONDO:0005089	sarcoma	oboInOwl:hasDbXref	ICDO:8800/3	semapv:ManualMappingCuratio
 MONDO:0005092	signet ring cell carcinoma	oboInOwl:hasDbXref	ICDO:8490/3	semapv:ManualMappingCuration
 MONDO:0005094	hemangiopericytoma	oboInOwl:hasDbXref	ICDO:9150/1	semapv:ManualMappingCuration
 MONDO:0005096	squamous cell carcinoma	oboInOwl:hasDbXref	ICDO:8070/3	semapv:ManualMappingCuration
-MONDO:0005102	undifferentiated (embryonal) sarcoma	oboInOwl:hasDbXref	ICDO:8805/3	semapv:ManualMappingCuration
-MONDO:0005102	undifferentiated (embryonal) sarcoma	oboInOwl:hasDbXref	ICDO:8991/3	semapv:ManualMappingCuration
 MONDO:0005103	well-differentiated liposarcoma	oboInOwl:hasDbXref	ICDO:8851/3	semapv:ManualMappingCuration
 MONDO:0005105	melanoma	oboInOwl:hasDbXref	ICDO:8720/3	semapv:ManualMappingCuration
 MONDO:0005106	lipoma	oboInOwl:hasDbXref	ICDO:8850/0	semapv:ManualMappingCuration
@@ -520,8 +518,8 @@ MONDO:0011719	gastrointestinal stromal tumor	oboInOwl:hasDbXref	ICDO:8936/1	sema
 MONDO:0011908	juvenile myelomonocytic leukemia	oboInOwl:hasDbXref	ICDO:9946/3	semapv:ManualMappingCuration
 MONDO:0011927	tufted angioma	oboInOwl:hasDbXref	ICDO:9161/0	semapv:ManualMappingCuration
 MONDO:0011934	dermatofibrosarcoma protuberans	oboInOwl:hasDbXref	ICDO:8832/3	semapv:ManualMappingCuration
-MONDO:0011996	chronic myelogenous leukemia, BCR-ABL1 positive	oboInOwl:hasDbXref	ICDO:9863/3	semapv:ManualMappingCuration
-MONDO:0011996	chronic myelogenous leukemia, BCR-ABL1 positive	oboInOwl:hasDbXref	ICDO:9875/3	semapv:ManualMappingCuration
+MONDO:0011996	chronic myeloid leukemia	oboInOwl:hasDbXref	ICDO:9863/3	semapv:ManualMappingCuration
+MONDO:0011996	chronic myeloid leukemia	oboInOwl:hasDbXref	ICDO:9875/3	semapv:ManualMappingCuration
 MONDO:0012809	histiocytoma, Angiomatoid fibrous	oboInOwl:hasDbXref	ICDO:8836/1	semapv:ManualMappingCuration
 MONDO:0012817	Ewing sarcoma	oboInOwl:hasDbXref	ICDO:9260/3	semapv:ManualMappingCuration
 MONDO:0012883	acute promyelocytic leukemia	oboInOwl:hasDbXref	ICDO:9866/3	semapv:ManualMappingCuration
@@ -529,7 +527,6 @@ MONDO:0013280	myxoid liposarcoma	oboInOwl:hasDbXref	ICDO:8852/3	semapv:ManualMap
 MONDO:0013296	myeloid neoplasm associated with FGFR1 rearrangement	oboInOwl:hasDbXref	ICDO:9967/3	semapv:ManualMappingCuration
 MONDO:0015045	alpha-heavy chain disease	oboInOwl:hasDbXref	ICDO:9760/3	semapv:ManualMappingCuration
 MONDO:0015045	alpha-heavy chain disease	oboInOwl:hasDbXref	ICDO:9764/3	semapv:ManualMappingCuration
-MONDO:0015523	epithelioid hemangioendothelioma	oboInOwl:hasDbXref	ICDO:9130/3	semapv:ManualMappingCuration
 MONDO:0015523	epithelioid hemangioendothelioma	oboInOwl:hasDbXref	ICDO:9133/1	semapv:ManualMappingCuration
 MONDO:0015523	epithelioid hemangioendothelioma	oboInOwl:hasDbXref	ICDO:9133/3	semapv:ManualMappingCuration
 MONDO:0015687	chronic eosinophilic leukemia	oboInOwl:hasDbXref	ICDO:9964/3	semapv:ManualMappingCuration
@@ -537,6 +534,8 @@ MONDO:0015689	myeloid neoplasm associated with PDGFRA rearrangement	oboInOwl:has
 MONDO:0015690	myeloid neoplasm associated with PDGFRB rearrangement	oboInOwl:hasDbXref	ICDO:9966/3	semapv:ManualMappingCuration
 MONDO:0015691	hypereosinophilic syndrome	oboInOwl:hasDbXref	ICDO:9964/3	semapv:ManualMappingCuration
 MONDO:0015692	refractory anemia with excess blasts in transformation	oboInOwl:hasDbXref	ICDO:9984/3	semapv:ManualMappingCuration
+MONDO:0015795	undifferentiated embryonal sarcoma of the liver	oboInOwl:hasDbXref	ICDO:8805/3	semapv:ManualMappingCuration
+MONDO:0015795	undifferentiated embryonal sarcoma of the liver	oboInOwl:hasDbXref	ICDO:8991/3	semapv:ManualMappingCuration
 MONDO:0015798	inflammatory myofibroblastic tumor	oboInOwl:hasDbXref	ICDO:8825/1	semapv:ManualMappingCuration
 MONDO:0015814	primary cutaneous follicle center lymphoma	oboInOwl:hasDbXref	ICDO:9597/3	semapv:ManualMappingCuration
 MONDO:0015864	mixed germ cell tumor	oboInOwl:hasDbXref	ICDO:9085/3	semapv:ManualMappingCuration
@@ -588,6 +587,7 @@ MONDO:0016787	epithelioid trophoblastic tumor	oboInOwl:hasDbXref	ICDO:9105/3	sem
 MONDO:0016824	infantile myofibromatosis	oboInOwl:hasDbXref	ICDO:8824/1	semapv:ManualMappingCuration
 MONDO:0016975	thymoma type AB	oboInOwl:hasDbXref	ICDO:8582/1	semapv:ManualMappingCuration
 MONDO:0016982	angiosarcoma	oboInOwl:hasDbXref	ICDO:9120/3	semapv:ManualMappingCuration
+MONDO:0016982	angiosarcoma	oboInOwl:hasDbXref	ICDO:9130/3	semapv:ManualMappingCuration
 MONDO:0017043	congenital mesoblastic nephroma	oboInOwl:hasDbXref	ICDO:8960/1	semapv:ManualMappingCuration
 MONDO:0017048	pseudomyxoma peritonei	oboInOwl:hasDbXref	ICDO:8480/6	semapv:ManualMappingCuration
 MONDO:0017169	multiple endocrine neoplasia	oboInOwl:hasDbXref	ICDO:8360/1	semapv:ManualMappingCuration
