@@ -350032,7 +350032,8 @@ property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/
 
 [Term]
 id: MONDO:0014062
-name: mitochondrial DNA deletion syndrome with progressive myopathy
+name: progressive external ophthalmoplegia with mitochondrial DNA deletions, autosomal dominant 6
+def: "Any progressive external ophthalmoplegia with mitochondrial DNA deletions in which the cause of the disease is a variation in the DNA2 gene. It is characterized by muscle weakness, mainly affecting the lower limbs, external ophthalmoplegia, exercise intolerance, and multiple mtDNA deletions in muscle." [DOID:0111519, Orphanet:352470, PMID:23352259, PMID:31478350]
 subset: doid {source="DOID:0111519"}
 subset: doid_rare {source="DOID:0111519"}
 subset: gard_rare {source="GARD:0017518", source="MONDO:GARD"}
@@ -350043,12 +350044,13 @@ subset: orphanet {source="Orphanet:352470"}
 subset: orphanet_rare {source="Orphanet:352470"}
 subset: otar {source="MONDO:OTAR"}
 subset: rare
+synonym: "DNA2-related mitochondrial DNA deletion syndrome" EXACT [Orphanet:352470]
 synonym: "mitochondrial DNA deletion syndrome with limb-girdle weakness" EXACT [DOID:0111519, Orphanet:352470]
+synonym: "mitochondrial DNA deletion syndrome with progressive myopathy" EXACT [Orphanet:352470]
 synonym: "mtDNA deletion syndrome with limb-girdle weakness" EXACT [DOID:0111519, Orphanet:352470]
 synonym: "mtDNA deletion syndrome with progressive myopathy" EXACT [DOID:0111519, Orphanet:352470]
-synonym: "PEOA6" RELATED ABBREVIATION []
-synonym: "progressive external ophthalmoplegia with mitochondrial DNA deletions, autosomal dominant 6" RELATED []
-synonym: "progressive external ophthalmoplegia with mitochondrial DNA deletions, autosomal dominant type 6" EXACT []
+synonym: "PEOA6" EXACT ABBREVIATION [OMIM:615156]
+synonym: "progressive external ophthalmoplegia with mitochondrial DNA deletions, autosomal dominant type 6" EXACT [https://orcid.org/0000-0001-5208-3432]
 xref: DOID:0111519 {source="MONDO:equivalentTo"}
 xref: GARD:0017518 {source="MONDO:GARD"}
 xref: ICD10CM:G71.3 {source="Orphanet:352470"}
@@ -350060,6 +350062,7 @@ is_a: MONDO:0000090 {source="DC-OMIM:615156", source="OMIM:615156"} ! progressiv
 is_a: MONDO:0018158 {source="https://orcid.org/0000-0001-5208-3432"} ! mitochondrial DNA depletion syndrome
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/2939 {source="OMIM:615156"} ! DNA2
 property_value: curated_content_resource "https://www.malacards.org/card/progressive_external_ophthalmoplegia_with_mitochondrial_dna_deletions_autosomal_dominant_6_2" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10955" xsd:anyURI
 
 [Term]
 id: MONDO:0014063
