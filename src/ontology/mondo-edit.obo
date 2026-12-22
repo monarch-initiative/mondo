@@ -114304,7 +114304,7 @@ intersection_of: disease_has_location UBERON:0012652 {source="EFO:0004142"} ! co
 [Term]
 id: MONDO:0005336
 name: myopathy
-def: "A disease of the muscle in which the muscle fibers do not function properly. This results in muscular weakness." [Wikipedia:Myopathy]
+def: "A disease primarily affecting the skeletal muscle structure, metabolism or channel function." [PMID:25037080, PMID:32965961]
 comment: Editor note: TODO check this, relationship to myotonic disorder/syndrome, also check HP definition
 subset: doid {source="DOID:423"}
 subset: ncit {source="NCIT:C101216"}
@@ -114334,6 +114334,7 @@ intersection_of: MONDO:0003939 ! muscle tissue disorder
 intersection_of: disease_has_basis_in_dysfunction_of GO:0043292 ! contractile muscle fiber
 relationship: disease_has_feature HP:0003198 ! Myopathy
 property_value: curated_content_resource "https://www.malacards.org/card/myopathy" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/11006" xsd:anyURI
 
 [Term]
 id: MONDO:0005337
@@ -565760,7 +565761,7 @@ relationship: disease_has_location UBERON:0000014 ! zone of skin
 [Term]
 id: MONDO:0043317
 name: amyopathic dermatomyositis
-def: "A form of dermatomyositis characterized by the presence of typical skin finding swithout muscle weakness. Some of the skin changes that suggest dermatomyositis include a pink rash on the face, neck, forearms and upper chest; Gottron's papules and heliotrope eyelids. Pruritis and photosensitivity are common, as is scalp inflammation and thinning of the hair.While patients with amyopathic dermatomyositis should not have clinically evident muscle weakness, minor muscle abnormalities may be included.Fatigue is reported in at least 50% of patients. Some cases have beenassociated with internal malignancy and/or interstitial lung disease. Treatment may include sun avoidance, ample use of sunscreen, topical corticosteroids, antimalarial agents, methotrexate, mycophenolate mofetil, or intravenous (IV) immunoglobulin." [GARD:0009907]
+def: "A form of dermatomyositis characterized by the presence of typical skin findings without muscle weakness. Some of the skin changes that suggest dermatomyositis include a pink rash on the face, neck, forearms and upper chest; Gottron's papules and heliotrope eyelids. Pruritis and photosensitivity are common, as is scalp inflammation and thinning of the hair.While patients with amyopathic dermatomyositis should not have clinically evident muscle weakness, minor muscle abnormalities may be included.Fatigue is reported in at least 50% of patients. Some cases have beenassociated with internal malignancy and/or interstitial lung disease. Treatment may include sun avoidance, ample use of sunscreen, topical corticosteroids, antimalarial agents, methotrexate, mycophenolate mofetil, or intravenous (IV) immunoglobulin." [GARD:0009907]
 subset: gard_rare {source="GARD:0009907", source="MONDO:GARD"}
 subset: ordo_subtype_of_a_disorder {source="Orphanet:645617"}
 subset: orphanet {source="Orphanet:645617"}
