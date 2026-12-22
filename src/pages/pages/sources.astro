@@ -2,8 +2,11 @@
 import Page from "../../layouts/Page.astro";
 import { fmt, url } from "../../lib/data";
 import { loadSources, prefixes, FLAGS } from "../../lib/sources";
+import { releaseCounts } from "../../lib/mondo-release";
 
 const sources = await loadSources();
+const release = (await releaseCounts())?.release;
+const released = release && new Date(`${release}T12:00:00`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
 const roles = [
   { role: "Source", slug: "sources-merged-into-mondo", title: "Sources Merged into Mondo", text: "Content from these resources, such as disease terms and synonyms, becomes part of Mondo." },
   { role: "xref/Alignments", slug: "cross-references-and-alignments", title: "Cross-References and Alignments", text: "Mondo points to the matching or related entry in these resources, so you can follow a disease from one database to another." },
@@ -12,6 +15,9 @@ const roles = [
 const headings = roles.map((r) => ({ depth: 2, slug: r.slug, text: r.title }));
 ---
 <Page title="Sources" eyebrow="About" intro="Mondo connects disease information from many other databases and vocabularies. Some provide content that becomes part of Mondo. Others describe the same diseases, and Mondo links to them." wide toc headings={headings}>
+  {released && (
+    <p class="counted">The numbers on this page are counted from the latest Mondo release, <strong>version {release}</strong> ({released}). See the release on <a href={`https://github.com/monarch-initiative/mondo/releases/tag/v${release}`}>GitHub</a>.</p>
+  )}
   <dl class="key">
     {Object.values(FLAGS).map((f) => <div><dt><span class="pill flag">{f.label}</span></dt><dd>{f.meaning}</dd></div>)}
   </dl>
@@ -43,7 +49,9 @@ const headings = roles.map((r) => ({ depth: 2, slug: r.slug, text: r.title }));
 </Page>
 
 <style>
-  .key { margin: 44px 0 0; display: grid; gap: 10px; }
+  .counted { margin: 44px 0 0; }
+  .counted strong { color: var(--teal-deep); }
+  .key { margin: 24px 0 0; display: grid; gap: 10px; }
   .key div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
   .key dd { margin: 0; }
   .role { padding: 44px 0 0; }
