@@ -491690,7 +491690,7 @@ property_value: curated_content_resource "https://www.malacards.org/card/metabol
 [Term]
 id: MONDO:0020124
 name: neuromuscular junction disease
-def: "Conditions characterized by impaired transmission of impulses at the neuromuscular junction. This may result from disorders that affect receptor function, pre- or postsynaptic membrane function, or acetylcholinesterase activity. The majority of diseases in this category are associated with autoimmune, toxic, or inherited conditions." [MESH:D020511]
+def: "A disorder characterized by impaired transmission of impulses at the neuromuscular junction caused by a loss or defect in the neuromuscular junction structure or function, including receptor, pre or postsynaptic membrane, or acetylcholinesterase activity." [MESH:D020511]
 subset: disease_grouping
 subset: doid {source="DOID:439"}
 subset: gard_rare {source="GARD:0019473", source="MONDO:GARD"}
@@ -491714,6 +491714,7 @@ is_a: MONDO:0019056 {source="DOID:439", source="MESH:D020511", source="Orphanet:
 intersection_of: MONDO:0000001 ! disease
 intersection_of: disease_has_basis_in_dysfunction_of GO:0031594 ! neuromuscular junction
 property_value: curated_content_resource "https://www.malacards.org/card/neuromuscular_junction_disease" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10812" xsd:anyURI
 
 [Term]
 id: MONDO:0020125
