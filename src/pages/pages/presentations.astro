@@ -1,68 +1,87 @@
 ---
 import Page from "../../layouts/Page.astro";
-import { loadYaml } from "../../lib/data";
+import { loadYaml, url } from "../../lib/data";
 
-const talks = loadYaml<any[]>("presentations.yaml");
-const years = [...new Set(talks.map((t) => t.year))].sort((a, b) => b - a);
-const types = [...new Set(talks.map((t) => (/poster/i.test(t.type) ? "Poster" : /keynote/i.test(t.type) ? "Keynote" : "Talk")))];
+// Newest year first; within a year, the order in presentations.yaml.
+const talks = loadYaml<any[]>("presentations.yaml").sort((a, b) => b.year - a.year);
 const kind = (t: any) => (/poster/i.test(t.type) ? "Poster" : /keynote/i.test(t.type) ? "Keynote" : "Talk");
+const types = [...new Set(talks.map(kind))];
 ---
 <Page title="Presentations" eyebrow="Publications & Talks" intro="Talks, keynotes and posters about Mondo from the team and our collaborators." wide>
   <div class="filters" role="group" aria-label="Filter by type">
-    <button class="chip active" data-filter="all">All ({talks.length})</button>
-    {types.map((t) => <button class="chip" data-filter={t}>{t}s ({talks.filter((x) => kind(x) === t).length})</button>)}
+    <button type="button" class="chip" data-filter="all" aria-pressed="true">All ({talks.length})</button>
+    {types.map((t) => <button type="button" class="chip" data-filter={t} aria-pressed="false">{t}s ({talks.filter((x) => kind(x) === t).length})</button>)}
   </div>
 
-  {years.map((y) => (
-    <section class="year-block" data-year={y}>
-      <h2>{y}</h2>
-      <div class="grid talks">
-        {talks.filter((t) => t.year === y).map((t) => (
-          <article class="card talk" data-kind={kind(t)}>
-            <span class="pill alt">{t.type}</span>
-            <h3>{t.url ? <a href={t.url} target="_blank" rel="noopener">{t.title}<span class="sr"> (opens in a new tab)</span></a> : t.title}</h3>
-            <p class="who">{t.who}</p>
-            <p class="event">{t.event}{t.date ? ` · ${t.date}` : ""}</p>
+  {/* The roles keep this a table for screen readers when the rows stack on small screens. */}
+  <table class="talks" role="table">
+    <caption class="sr">Presentations about Mondo, newest first</caption>
+    <thead role="rowgroup">
+      <tr role="row">
+        {["Date", "Title", "Presenters", "Event", "Type"].map((h) => <th role="columnheader" scope="col">{h}</th>)}
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      {talks.map((t) => (
+        <tr role="row" class="talk" data-kind={kind(t)}>
+          <td role="cell" class="date">{t.date ?? t.year}</td>
+          <td role="cell" class="title">
+            {t.url ? <a href={t.url} target="_blank" rel="noopener">{t.title}<span class="sr"> (opens in a new tab)</span></a> : t.title}
             {t.extra && (
-              <p class="extra">{t.extra.map((e: any) => <a href={e.url} target="_blank" rel="noopener">{e.label}<span class="sr"> (opens in a new tab)</span></a>)}</p>
+              <span class="extra">{t.extra.map((e: any) => <a href={e.url} target="_blank" rel="noopener"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor" /></svg>{e.label}<span class="sr"> for {t.title} (opens in a new tab)</span></a>)}</span>
             )}
-          </article>
-        ))}
-      </div>
-    </section>
-  ))}
-  <p class="outro">Looking for community talks? See the <a href="/pages/community-calls/">Mondo Community Calls</a>.</p>
+          </td>
+          <td role="cell">{t.who}</td>
+          <td role="cell">{t.event}</td>
+          <td role="cell"><span class="pill alt">{t.type}</span></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="outro">Looking for community talks? See the <a href={url("/pages/community-calls/")}>Mondo Community Calls</a>.</p>
 </Page>
 
 <style>
-  .filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 36px 0 8px; }
-  .chip { font: inherit; font-size: 0.88rem; padding: 7px 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
-  .chip:hover { border-color: var(--teal); }
-  .chip.active { background: var(--teal-deep); border-color: var(--teal-deep); color: #fff; }
-  .year-block { padding: 28px 0 0; }
-  /* Fixed columns so cards keep the same width even when a year has fewer than three. */
-  .talks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  @media (max-width: 900px) { .talks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 560px) { .talks { grid-template-columns: 1fr; } }
-  .year-block h2 { font-size: 1.3rem; color: var(--teal-deep); margin: 0 0 14px; }
-  .talk h3 { font-size: 1.02rem; margin: 10px 0 6px; font-weight: 500; }
-  .talk h3 a { color: var(--teal-deep); text-decoration: underline; text-underline-offset: 2px; }
-  .talk h3 a:hover { color: var(--band-deep); text-decoration-thickness: 2px; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .who { font-size: 0.9rem; color: var(--ink); }
-  .event { font-size: 0.86rem; color: var(--ink-muted); margin-top: 4px !important; }
-  .extra { margin-top: 10px !important; display: flex; gap: 14px; font-size: 0.88rem; }
-  .extra a { display: inline-flex; align-items: center; gap: 4px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 36px 0 24px; }
+  .chip { font: inherit; font-size: 0.88rem; padding: 7px 16px; border-radius: 999px; border: 1px solid #767676; background: #fff; color: var(--ink); cursor: pointer; }
+  .chip:hover { border-color: var(--teal-deep); }
+  .chip:focus-visible { outline: 3px solid var(--teal-deep); outline-offset: 2px; }
+  .chip[aria-pressed="true"] { background: var(--teal-deep); border-color: var(--teal-deep); color: #fff; }
+
+  .talks { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 0.92rem; }
+  .talks th { text-align: left; padding: 10px 14px; background: var(--teal-wash); color: var(--ink); font-weight: 600; border-bottom: 2px solid var(--teal-deep); }
+  .talks td { padding: 14px; vertical-align: top; border-bottom: 1px solid var(--line); color: var(--ink-soft); overflow-wrap: break-word; }
+  .talks th:nth-child(1) { width: 14%; }
+  .talks th:nth-child(2) { width: 32%; }
+  .talks th:nth-child(3) { width: 22%; }
+  .talks th:nth-child(4) { width: 20%; }
+  .talks th:nth-child(5) { width: 12%; }
+  .talks .title { font-size: 1rem; font-weight: 500; color: var(--ink); }
+  .title a { color: var(--teal-deep); text-decoration: underline; text-underline-offset: 2px; }
+  .title a:hover { color: var(--band-deep); text-decoration-thickness: 2px; }
+  .extra { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .extra a { display: inline-flex; align-items: center; gap: 7px; padding: 4px 13px; border: 1px solid var(--teal-deep); border-radius: 999px; font-size: 0.85rem; font-weight: 500; text-decoration: none; }
+  .extra a:hover { background: var(--teal-deep); color: #fff; }
+  .extra a:focus-visible { outline: 3px solid var(--teal-deep); outline-offset: 2px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .outro { padding: 36px 0 72px; }
-  [hidden] { display: none !important; }
+
+  /* On small screens each row becomes a block, with the title first. */
+  @media (max-width: 760px) {
+    .talks, .talks tbody { display: block; }
+    .talks thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .talk { display: flex; flex-direction: column; gap: 4px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .talks td { padding: 0; border: 0; }
+    .talks .title { order: -1; }
+  }
+  .talk[hidden] { display: none; }
 </style>
 
 <script>
   const chips = document.querySelectorAll<HTMLButtonElement>(".chip");
   chips.forEach((c) => c.addEventListener("click", () => {
-    chips.forEach((x) => x.classList.toggle("active", x === c));
+    chips.forEach((x) => x.setAttribute("aria-pressed", String(x === c)));
     const f = c.dataset.filter;
     document.querySelectorAll<HTMLElement>(".talk").forEach((t) => (t.hidden = f !== "all" && t.dataset.kind !== f));
-    document.querySelectorAll<HTMLElement>(".year-block").forEach((b) => (b.hidden = !b.querySelector(".talk:not([hidden])")));
   }));
 </script>
