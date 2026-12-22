@@ -400859,20 +400859,17 @@ is_obsolete: true
 [Term]
 id: MONDO:0016110
 name: obsolete non-dystrophic myopathy
-def: "OBSOLETE. A group of rare skeletal muscle ion-channel disorders caused by genetic mutations in the sodium and chloride channel genes. It is characterized by altered membrane excitability resulting in skeletal muscle stiffness. This group of myotonias is distinct from myotonic dystrophy because of the absence of systemic features or progressive weakness." [NCIT:C122787]
-comment: Reason: grouping class. Term to consider: none
 subset: disease_grouping
 subset: ncit_rare {source="NCIT:C122787"}
 subset: ordo_group_of_disorders {source="Orphanet:206656"}
-synonym: "non dystrophic myotonia" EXACT []
-synonym: "non-dystrophic myotonia" EXACT []
-xref: NANDO:1200496 {source="MONDO:NANDO", source="https://orcid.org/0000-0003-0011-764X", source="https://orcid.org/0000-0002-0170-9172"}
 xref: Orphanet:206656 {source="MONDO:obsoleteEquivalent"}
-xref: SCTID:424795008 {source="MONDO:obsoleteEquivalent"}
 property_value: curated_content_resource "https://www.malacards.org/card/non_dystrophic_myopathy" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000231 MONDO:TermsMerged
 property_value: IAO:0000231 OMO:0001000 {source="MONDO:excludeGroupingPhenotype"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10947" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/5045" xsd:anyURI
 is_obsolete: true
+replaced_by: MONDO:0054869
 
 [Term]
 id: MONDO:0016111
@@ -576699,7 +576696,9 @@ synonym: "non-dystrophic myotonia" EXACT [NCIT:C122787]
 xref: GARD:0009852 {source="MONDO:GARD"}
 xref: MEDGEN:419721 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: MESH:C536245 {source="MONDO:equivalentTo"}
+xref: NANDO:1200496 {source="MONDO:NANDO", source="https://orcid.org/0000-0003-0011-764X", source="https://orcid.org/0000-0002-0170-9172"}
 xref: NCIT:C122787 {source="MONDO:equivalentTo"}
+xref: SCTID:424795008 {source="MONDO:equivalentTo"}
 xref: UMLS:C2931139 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:419721"}
 is_a: MONDO:0016120 {source="NCIT:C122787"} ! myotonic syndrome
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10947" xsd:anyURI
