@@ -576692,14 +576692,18 @@ is_a: MONDO:0004567 {source="NCIT:C98979"} ! ileus
 [Term]
 id: MONDO:0054869
 name: nondystrophic myotonia
+def: "A group of rare skeletal muscle ion-channel disorders caused by genetic mutations in the sodium and chloride channel genes. It is characterized by altered membrane excitability resulting in skeletal muscle stiffness. This group of myotonias is distinct from myotonic dystrophy because of the absence of systemic features or progressive weakness." [NCIT:C122787]
 subset: gard_rare {source="GARD:0009852", source="MONDO:GARD"}
 subset: rare
-synonym: "NDM" RELATED ABBREVIATION [GARD:0009852]
+synonym: "NDM" EXACT ABBREVIATION [GARD:0009852, MEDGEN:419721]
+synonym: "non-dystrophic myotonia" EXACT [NCIT:C122787]
 xref: GARD:0009852 {source="MONDO:GARD"}
 xref: MEDGEN:419721 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: MESH:C536245 {source="MONDO:equivalentTo"}
+xref: NCIT:C122787 {source="MONDO:equivalentTo"}
 xref: UMLS:C2931139 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:419721"}
-is_a: MONDO:0016120 ! myotonic syndrome
+is_a: MONDO:0016120 {source="NCIT:C122787"} ! myotonic syndrome
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10947" xsd:anyURI
 
 [Term]
 id: MONDO:0056795
