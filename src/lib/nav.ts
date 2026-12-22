@@ -15,10 +15,6 @@ export const nav: NavItem[] = [
       { label: "Sources", href: "/pages/sources/", blurb: "Resources Mondo integrates and aligns with" },
       { label: "Team", href: "/pages/team/", blurb: "The people who build and maintain Mondo" },
       { label: "Funding", href: "/pages/funding/", blurb: "Grants that support Mondo" },
-      // Hidden until the governance site is published (see src/lib/governance.ts).
-      ...(GOVERNANCE_LIVE
-        ? [{ label: "Governance and Operations", href: governance.home, blurb: "How Mondo is run, and how decisions are made (external site)" }]
-        : []),
     ],
   },
   { label: "Downloads", href: "/pages/download/" },
@@ -37,6 +33,10 @@ export const nav: NavItem[] = [
       { label: "Publications", href: "/pages/publications/", blurb: "Papers, blogs and how to cite Mondo" },
       { label: "Presentations", href: "/pages/presentations/", blurb: "Talks, keynotes and posters" },
       { label: "Training Materials", href: "/pages/training-materials/", blurb: "Materials for learning to use Mondo" },
+      // Hidden until the governance site is published (see src/lib/governance.ts).
+      ...(GOVERNANCE_LIVE
+        ? [{ label: "Governance and Operations", href: governance.home, blurb: "How Mondo is run, and how decisions are made (external site)" }]
+        : []),
     ],
   },
 ];

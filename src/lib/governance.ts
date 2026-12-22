@@ -1,6 +1,6 @@
 // Links to the Mondo Governance and Operations site (monarch-initiative/mondo-operations).
 // Set GOVERNANCE_LIVE to true once that site is published; every governance link on this site
-// (Contribute page sections, the About menu item and the Downloads documentation link) appears automatically.
+// (Contribute page sections, the Resources menu item and the Downloads documentation link) appears automatically.
 export const GOVERNANCE_LIVE = false;
 export const GOVERNANCE_URL = "https://monarch-initiative.github.io/mondo-operations/";
 
