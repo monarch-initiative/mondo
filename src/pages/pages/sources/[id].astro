@@ -1,0 +1,42 @@
+---
+// One page per resource in src/data/sources.yaml.
+import Page from "../../../layouts/Page.astro";
+import { fmt, url } from "../../../lib/data";
+import { loadSources, prefixes, FLAGS, type Source } from "../../../lib/sources";
+import { releaseCounts, sourceVersions } from "../../../lib/mondo-release";
+
+export async function getStaticPaths() {
+  return (await loadSources()).map((source) => ({ params: { id: source.id }, props: { source } }));
+}
+const { source: s } = Astro.props as { source: Source };
+const release = (await releaseCounts())?.release;
+const released = release && new Date(`${release}T12:00:00`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+const version = s.version && (await sourceVersions())?.[s.version];
+const role: Record<string, string> = { Source: "Merged into Mondo", "xref/Alignments": "Cross-references and alignments", linkouts: "Linkouts" };
+---
+<Page title={s.name} eyebrow="Sources" intro={s.description}>
+  <table>
+    <caption class="sr-only">Details about {s.name}</caption>
+    <tbody>
+      {s.url && <tr><th scope="row">Website</th><td><a href={s.url}>{s.url.replace(/^https?:\/\/(www\.)?/, "").split("/")[0]}</a></td></tr>}
+      <tr><th scope="row">How Mondo uses it</th><td>{role[s.role]}</td></tr>
+      {!s.link && <tr><th scope="row">Prefix in Mondo</th><td class="codes">{prefixes(s).map((p) => <code>{p}</code>)}</td></tr>}
+      {s.count > 0 && <tr><th scope="row">{s.link ? "Links in Mondo" : "References in Mondo"}</th><td>{fmt(s.count)}</td></tr>}
+      {s.exact > 0 && <tr><th scope="row">Exact mappings</th><td>{fmt(s.exact)} of those references are to the same disease</td></tr>}
+      {s.provides && <tr><th scope="row">What it provides</th><td><ul>{s.provides.map((p) => <li>{p}</li>)}</ul></td></tr>}
+      {version && <tr><th scope="row">Version used</th><td>{version}</td></tr>}
+      {s.flags?.map((f) => <tr><th scope="row">{FLAGS[f].label}</th><td>{FLAGS[f].meaning}</td></tr>)}
+      {s.docs && <tr><th scope="row">Technical notes</th><td><a href={s.docs}>How Mondo processes {prefixes(s)[0]} data</a></td></tr>}
+    </tbody>
+  </table>
+  {released && s.count > 0 && <p class="fine">Counts from the {released} release.</p>}
+  <p><a href={url("/pages/sources/")}>See all sources</a></p>
+</Page>
+
+<style>
+  th[scope="row"] { text-align: left; width: 32%; vertical-align: top; }
+  td ul { margin: 0; padding-left: 1.1em; }
+  .codes code { margin-right: 6px; }
+  .fine { font-size: 0.9rem; color: var(--ink-soft); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>

@@ -8,6 +8,8 @@ const { title, description = "The Mondo Disease Ontology harmonizes disease defi
 const fullTitle = title ? `${title} | Mondo Disease Ontology` : "Mondo Disease Ontology";
 const here = Astro.url.pathname.replace(/\/?$/, "/");
 const isCurrent = (href?: string) => !!href && url(href) === here;
+// Also true for pages underneath, such as /pages/sources/nord/ under /pages/sources/.
+const inSection = (href: string) => here.startsWith(url(href));
 const year = new Date().getFullYear();
 ---
 <!doctype html>
@@ -42,7 +44,7 @@ const year = new Date().getFullYear();
           <ul class="nav">
             {nav.map((item) =>
               item.children ? (
-                <li class={item.children.some((c) => isCurrent(c.href)) ? "has-current" : ""}>
+                <li class={item.children.some((c) => inSection(c.href)) ? "has-current" : ""}>
                   <button aria-expanded="false" aria-haspopup="true">
                     {item.label}
                     <svg class="caret" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 3l4 4 4-4z" /></svg>
