@@ -28,7 +28,7 @@ Most updates are a single entry in a YAML (a plain-text data format) file. No HT
 | Funding | `src/data/funding.yaml` |
 | What is Mondo? | `src/pages/pages/what-is-mondo.md` |
 | Training Materials | `src/pages/pages/training-materials.md` |
-| Rare Diseases | `src/pages/pages/rare-disease.md` |
+| Rare Diseases | `src/pages/pages/rare-disease.mdx` (Markdown, plus the `<RareOverlap />` chart) |
 | Top navigation and footer links | `src/lib/nav.ts` |
 | Governance site links | `src/lib/governance.ts` (set `GOVERNANCE_LIVE = true` when it launches) |
 

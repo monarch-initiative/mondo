@@ -1,0 +1,91 @@
+---
+// UpSet plot: how the GARD, NORD and Orphanet rare disease lists overlap. Each row is one combination of lists,
+// and each disease is counted in exactly one row. Built as a real table, so it reads well with a screen reader.
+// Counts come from the latest rare disease subset file. If it can't be fetched, nothing is shown.
+import { fmt } from "../lib/data";
+import { rareCounts, RARE_AUTHORITIES as sets } from "../lib/rare-subsets";
+
+const rare = await rareCounts();
+const rows = rare?.combinations ?? [];
+const max = Math.max(...rows.map((r) => r.count), 1);
+const covered = rows.reduce((n, r) => n + r.count, 0);
+const released = rare?.release
+  && new Date(`${rare.release}T12:00:00`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+const name = (subsets: string[]) => {
+  const names = sets.filter((s) => subsets.includes(s.subset)).map((s) => s.label);
+  return names.length === sets.length ? "All three" : names.length === 1 ? `${names[0]} only` : names.join(" and ");
+};
+// Draw a connecting line between the first and last filled dots in a row.
+const line = (subsets: string[], i: number) => {
+  const on = sets.map((s, j) => (subsets.includes(s.subset) ? j : -1)).filter((j) => j >= 0);
+  return { left: i > on[0] && i <= on[on.length - 1], right: i >= on[0] && i < on[on.length - 1] };
+};
+---
+{rows.length > 0 && (
+  <figure class="upset">
+    <div class="table-wrap">
+      <table>
+        <caption>How the GARD, NORD and Orphanet Lists Overlap</caption>
+        <thead>
+          <tr>
+            {sets.map((s) => <th scope="col" class="set">{s.label}<span>{fmt(rare!.bySubset[s.subset] ?? 0)}</span></th>)}
+            <th scope="col">Diseases on exactly these lists</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr>
+              {sets.map((s, i) => {
+                const on = r.subsets.includes(s.subset);
+                return (
+                  <td class:list={["cell", line(r.subsets, i)]}>
+                    <span class:list={["dot", { on }]} aria-hidden="true"></span>
+                    <span class="sr">{on ? "Yes" : "No"}</span>
+                  </td>
+                );
+              })}
+              <td class="size">
+                <span class="label"><span>{name(r.subsets)}</span> <strong>{fmt(r.count)}</strong></span>
+                <span class="bar" aria-hidden="true" style={`--w:${(r.count / max) * 100}%`}></span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <figcaption>
+      Filled dots show which authorities list the diseases as rare. Each disease is counted in one row only, so the rows add up to {fmt(covered)} diseases.
+      {released && <> Counts from the {released} release.</>}
+    </figcaption>
+  </figure>
+)}
+
+<style>
+  .upset { margin: 2em 0; }
+  .upset .table-wrap { margin: 0; }
+  .upset table { border-collapse: collapse; width: 100%; }
+  .upset caption { text-align: left; font-weight: 600; font-size: 1.05rem; color: var(--ink); padding: 14px 16px; }
+  .upset th { vertical-align: bottom; }
+  .upset .set { width: 88px; text-align: center; padding-left: 4px; padding-right: 4px; }
+  .upset .set span { display: block; font-weight: 400; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+  .upset td { vertical-align: middle; }
+  .upset tbody tr:hover { background: var(--teal-wash); }
+  .cell { position: relative; text-align: center; }
+  .cell.left::before, .cell.right::after { content: ""; position: absolute; top: calc(50% - 1.5px); width: 50%; height: 3px; background: var(--teal-deep); }
+  .cell.left::before { left: 0; }
+  .cell.right::after { right: 0; }
+  .dot { position: relative; z-index: 1; display: block; width: 16px; height: 16px; margin: 0 auto; border-radius: 50%; background: #fff; border: 2px solid #767676; }
+  .dot.on { background: var(--teal-deep); border-color: var(--teal-deep); }
+  .label { display: flex; justify-content: space-between; gap: 12px; }
+  .label strong { font-variant-numeric: tabular-nums; }
+  .bar { display: block; width: var(--w); min-width: 2px; height: 14px; margin-top: 4px; border-radius: 0 4px 4px 0; background: var(--teal-deep); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .upset figcaption { margin-top: 10px; font-size: 0.9rem; color: var(--ink-soft); }
+  @media (max-width: 560px) {
+    .upset .set { width: 48px; font-size: 0.7rem; }
+    .upset .set span { font-size: 0.7rem; }
+    .upset .cell { padding-left: 2px; padding-right: 2px; }
+    .upset .size { padding-left: 10px; padding-right: 10px; }
+    .label { font-size: 0.85rem; gap: 8px; line-height: 1.35; }
+  }
+</style>
