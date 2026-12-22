@@ -1,5 +1,6 @@
-// Counts read from the latest Mondo release when the site builds: how often Mondo refers to each outside
-// resource, and how many of those references are exact mappings (source="MONDO:equivalentTo").
+// Counts read from the latest Mondo release when the site builds: how many cross-references (xrefs) Mondo
+// has to each outside resource, how many of those are exact mappings (source="MONDO:equivalentTo"),
+// and how many links it has to each linkout website.
 // If a file can't be fetched, these return null and the pages leave the numbers out.
 
 const RELEASE = "https://github.com/monarch-initiative/mondo/releases/latest/download";
@@ -22,7 +23,7 @@ export function releaseCounts(): Promise<ReleaseCounts | null> {
   counts ??= read("mondo-base.obo")
     .then((obo) => {
       const xrefs: Record<string, Refs> = {};
-      const links: Record<string, number> = {};
+      const links: Record<string, number> = {}; // linkouts, by website
       for (const stanza of obo.split("\n[Term]").slice(1)) {
         const term = stanza.split("\n[")[0];
         if (!/^id: MONDO:/m.test(term) || /^is_obsolete: true/m.test(term)) continue;

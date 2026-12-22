@@ -14,7 +14,7 @@ export interface Source {
   provides?: string[];
   version?: string;
   docs?: string;
-  /** References to this resource in Mondo (links, for linkouts). 0 if there are none or the release can't be read. */
+  /** Cross-references (xrefs) to this resource in Mondo, or links to its website for linkouts. 0 if there are none or the release can't be read. */
   count: number;
   exact: number;
 }

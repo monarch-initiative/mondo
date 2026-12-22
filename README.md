@@ -21,7 +21,7 @@ Most updates are a single entry in a YAML (a plain-text data format) file. No HT
 | Community calls | `src/data/community-calls.yaml` (add new calls at the top) |
 | Publications and blogs | `src/data/publications.yaml` |
 | Presentations and posters | `src/data/presentations.yaml` |
-| Sources (list and details pages) | `src/data/sources.yaml` (reference counts come from the latest Mondo release) |
+| Sources (list and details pages) | `src/data/sources.yaml` (cross-reference and linkout counts come from the latest Mondo release) |
 | Homepage disease coverage | `src/data/stats.md` (see below) |
 | Workshops | `src/data/workshops.yaml` |
 | Team | `src/data/team.yaml` (photos go in `public/img/team/`) |

@@ -20,9 +20,9 @@ const role: Record<string, string> = { Source: "Merged into Mondo", "xref/Alignm
     <tbody>
       {s.url && <tr><th scope="row">Website</th><td><a href={s.url}>{s.url.replace(/^https?:\/\/(www\.)?/, "").split("/")[0]}</a></td></tr>}
       <tr><th scope="row">How Mondo uses it</th><td>{role[s.role]}</td></tr>
-      {!s.link && <tr><th scope="row">Prefix in Mondo</th><td class="codes">{prefixes(s).map((p) => <code>{p}</code>)}</td></tr>}
-      {s.count > 0 && <tr><th scope="row">{s.link ? "Links in Mondo" : "References in Mondo"}</th><td>{fmt(s.count)}</td></tr>}
-      {s.exact > 0 && <tr><th scope="row">Exact mappings</th><td>{fmt(s.exact)} of those references are to the same disease</td></tr>}
+      {s.role !== "linkouts" && <tr><th scope="row">Prefix in Mondo</th><td class="codes">{prefixes(s).map((p) => <code>{p}</code>)}</td></tr>}
+      {s.count > 0 && <tr><th scope="row">{s.link ? "Linkouts in Mondo" : "Cross-references in Mondo"}</th><td>{fmt(s.count)}</td></tr>}
+      {s.exact > 0 && <tr><th scope="row">Exact mappings</th><td>{fmt(s.exact)} of those cross-references are to the same disease</td></tr>}
       {s.provides && <tr><th scope="row">What it provides</th><td><ul>{s.provides.map((p) => <li>{p}</li>)}</ul></td></tr>}
       {version && <tr><th scope="row">Version used</th><td>{version}</td></tr>}
       {s.flags?.map((f) => <tr><th scope="row">{FLAGS[f].label}</th><td>{FLAGS[f].meaning}</td></tr>)}
