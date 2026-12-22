@@ -332337,13 +332337,14 @@ xref: MESH:C566044 {source="MONDO:equivalentTo"}
 xref: OMIM:613765 {source="DOID:0110315", source="MONDO:equivalentTo"}
 xref: UMLS:C1861065 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:348780"}
 is_a: MONDO:0005045 {source="DC-OMIM:613765", source="DOID:0110315", source="MESH:C566044/inferred", source="MONDO:Redundant", source="OMIM:613765"} ! hypertrophic cardiomyopathy
-is_a: MONDO:0016191 ! neuromuscular disease caused by qualitative or quantitative defects of titin
 is_a: MONDO:0024573 {source="DOID:0110315", source="MESH:C566044", source="MONDO:OMIM", source="OMIM:613765"} ! familial hypertrophic cardiomyopathy
 is_a: MONDO:0100494 {source="https://orcid.org/0000-0001-9310-0163"} ! autosomal dominant titinopathy
 intersection_of: MONDO:0005045 ! hypertrophic cardiomyopathy
 intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/12403 ! TTN
+relationship: excluded_subClassOf MONDO:0016191 {source="https://orcid.org/0000-0001-5208-3432"} ! neuromuscular disease caused by qualitative or quantitative defects of titin
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/12403 {source="OMIM:613765"} ! TTN
 property_value: curated_content_resource "https://www.malacards.org/card/cardiomyopathy_familial_hypertrophic_9" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/11006" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/7346" xsd:anyURI
 
 [Term]
