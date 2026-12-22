@@ -101375,10 +101375,11 @@ xref: SCTID:312785002 {source="DOID:971"}
 xref: SCTID:34840004 {source="MONDO:equivalentTo", source="DOID:971"}
 xref: UMLS:C0039503 {source="MEDGEN:21094", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 is_a: MONDO:0003900 {source="MONDO:Entailed"} ! connective tissue disorder
-is_a: MONDO:0021167 {source="DOID:971"} ! myositis disease
 intersection_of: MONDO:0000001 ! disease
 intersection_of: disease_has_inflammation_site UBERON:0000043 ! tendon
+relationship: excluded_subClassOf MONDO:0021167 {source="DOID:971", source="https://orcid.org/0000-0001-5208-3432"} ! myositis disease
 property_value: curated_content_resource "https://www.malacards.org/card/tendinitis" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/11006" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/5537" xsd:anyURI
 
 [Term]
@@ -278240,12 +278241,13 @@ xref: MEDGEN:347714 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: MESH:C565824 {source="MONDO:equivalentTo"}
 xref: OMIM:604145 {source="MONDO:equivalentTo", source="DOID:0110430"}
 xref: UMLS:C1858763 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:347714"}
-is_a: MONDO:0016191 ! neuromuscular disease caused by qualitative or quantitative defects of titin
 is_a: MONDO:0016333 {source="MONDO:Redundant", source="OMIM:604145"} ! familial dilated cardiomyopathy
-is_a: MONDO:0100494 {source="https://orcid.org/0000-0001-9310-0163"} ! autosomal dominant titinopathy
 is_a: MONDO:0700335 {source="OMIM:604145", source="Orphanet:154/btnt"} ! familial isolated dilated cardiomyopathy
+relationship: excluded_subClassOf MONDO:0016191 {source="https://orcid.org/0000-0001-5208-3432"} ! neuromuscular disease caused by qualitative or quantitative defects of titin
+relationship: excluded_subClassOf MONDO:0100494 {source="https://orcid.org/0000-0001-5208-3432", source="https://orcid.org/0000-0001-9310-0163"} ! autosomal dominant titinopathy
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/12403 {source="OMIM:604145"} ! TTN
 property_value: curated_content_resource "https://www.malacards.org/card/cardiomyopathy_dilated_1g" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/11006" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/7347" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/7693" xsd:anyURI
 
