@@ -7,17 +7,38 @@ import { latestReleaseDate } from "../../lib/github-release";
 
 const released = await latestReleaseDate();
 
-const editions = [
-  { name: "OBO-format edition", file: "mondo.obo", href: "https://purl.obolibrary.org/obo/mondo.obo", fmt: "OBO",
-    desc: "As OWL, but omits equivalence axioms. xrefs can be used as a proxy for equivalence. Uses Mondo IDs." },
-  { name: "JSON edition", file: "mondo.json", href: "https://purl.obolibrary.org/obo/mondo.json", fmt: "JSON",
-    desc: "Equivalent to the OWL edition." },
-  { id: "rare", name: "Rare disease subset", file: "mondo-rare.owl", href: "https://purl.obolibrary.org/obo/mondo/subsets/mondo-rare.owl", fmt: "OWL",
-    desc: "All human rare diseases, as designated by a rare disease authoritative resource such as GARD, NORD or Orphanet.",
-    note: `Each term records which authority calls it rare (<code>gard_rare</code>, <code>nord_rare</code>, <code>orphanet_rare</code>). <a href="${url("/pages/rare-disease/")}">More on rare diseases in Mondo</a>.` },
-  { id: "international", name: "International edition", file: "mondo-international.owl", href: "https://purl.obolibrary.org/obo/mondo/mondo-international.owl", fmt: "OWL",
-    desc: "Like the main OWL edition, plus language translations.",
-    note: 'Created in 2025 for the first community-curated translation, <a href="https://github.com/dbcls/mondo-japanese">Japanese</a>, led by Toyofumi Fujiwara and Terue Takatsuki for the <a href="https://dbcls.rois.ac.jp/index-en.html">Database Center for Life Science</a> (DBCLS).' },
+// The same edition in the two other formats.
+const formats = (path: string) => ["obo", "json"].map((ext) => [ext.toUpperCase(), `${path}.${ext}`]);
+
+const purl = "https://purl.obolibrary.org/obo/";
+const groups = [
+  { id: "editions", title: "Other formats", sub: "The same diseases as the main edition, in formats for different tools.", items: [
+    { name: "OBO edition", file: "mondo.obo", href: "mondo.obo", fmt: "OBO",
+      desc: "Mondo as plain text. You can open it in any text editor and read the disease names, definitions and synonyms. OBO is short for Open Biological and Biomedical Ontologies." },
+    { name: "JSON edition", file: "mondo.json", href: "mondo.json", fmt: "JSON",
+      desc: "Mondo for software developers. JSON is a common data format that most programming languages can read." },
+    { name: "Tables", file: "mondo_nodes.tsv", href: "mondo/mondo_nodes.tsv", fmt: "TSV",
+      desc: "Mondo as two tables of tab-separated values (TSV). One lists the terms, with their names, definitions and synonyms. The other lists how the terms are connected.",
+      also: [["mondo_edges.tsv", "mondo/mondo_edges.tsv"]], alsoLabel: "Connections table:" },
+  ] },
+  { id: "focused", title: "Focused editions", sub: "Versions of Mondo made for a particular need.", items: [
+    { id: "rare", name: "Rare disease edition", file: "mondo-rare.owl", href: "mondo/subsets/mondo-rare.owl", fmt: "OWL",
+      desc: "Only the rare human diseases, as designated by an authority such as GARD, NORD or Orphanet. Each disease shows which authority lists it as rare.",
+      note: `<a href="${url("/pages/rare-disease/")}">More on rare diseases in Mondo</a>`, also: formats("mondo/subsets/mondo-rare") },
+    { id: "clingen", name: "Human disease edition (ClinGen)", file: "mondo-clingen.owl", href: "mondo/subsets/mondo-clingen.owl", fmt: "OWL",
+      desc: "Only the human diseases, without the diseases of other animals. It is named for the Clinical Genome Resource (ClinGen).",
+      also: formats("mondo/subsets/mondo-clingen") },
+    { id: "international", name: "International edition", file: "mondo-international.owl", href: "mondo/mondo-international.owl", fmt: "OWL",
+      desc: "The complete Mondo, plus disease names in other languages. Japanese is the first language available.",
+      note: 'The <a href="https://github.com/dbcls/mondo-japanese">Japanese translation</a> was created in 2025 by the community, led by Toyofumi Fujiwara and Terue Takatsuki for the <a href="https://dbcls.rois.ac.jp/index-en.html">Database Center for Life Science</a> (DBCLS).',
+      also: formats("mondo/mondo-international") },
+    { id: "simple", name: "Simple edition", file: "mondo-simple.owl", href: "mondo/mondo-simple.owl", fmt: "OWL",
+      desc: "Just the diseases: their names, definitions, synonyms and how they are grouped. It leaves out terms from other resources, such as genes and anatomy.",
+      also: formats("mondo/mondo-simple") },
+    { id: "base", name: "Base edition", file: "mondo-base.owl", href: "mondo/mondo-base.owl", fmt: "OWL",
+      desc: "Everything the Mondo team maintains, including how diseases relate to genes and anatomy, but without the details of those outside terms. Made for people who combine Mondo with other ontologies.",
+      also: formats("mondo/mondo-base") },
+  ] },
 ];
 
 const viewers = [
@@ -32,7 +53,7 @@ const viewers = [
     <div>
       <p class="eyebrow">Start here</p>
       <h2 id="main-owl">Main OWL edition</h2>
-      <p>The complete ontology, plus inter-ontology equivalence axioms. Uses Mondo IDs.</p>
+      <p>The complete Mondo: disease names, definitions, synonyms and how diseases are grouped. It also includes the terms Mondo uses from other resources, such as genes and anatomy. If you aren't sure which file you need, choose this one. OWL is short for Web Ontology Language, the format most ontology tools use.</p>
     </div>
     <div class="hero-actions">
       <a class="btn btn-solid big" href="https://purl.obolibrary.org/obo/mondo.owl">
@@ -45,26 +66,35 @@ const viewers = [
     {released && <p class="released">Latest Mondo Release: <strong>{released}</strong></p>}
   </section>
 
-  <section class="block" aria-labelledby="editions">
-    <h2 id="editions">Other editions</h2>
-    <p class="sub">Each link is a permanent URL (PURL) that always points to the latest stable release.</p>
-    <ul class="editions">
-      {editions.map((e: any) => (
-        <li id={e.id}>
-          <div class="ed-text">
-            <h3>{e.name} <span class="fmt">{e.fmt}</span></h3>
-            <p>{e.desc}</p>
-            {e.note && <p class="note" set:html={e.note} />}
-          </div>
-          <a class="dl" href={e.href}>
-            <Icon name="download" />
-            <span class="file">{e.file}</span>
-            <span class="sr">, download {e.name}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </section>
+  <p class="purls">Every file link on this page is permanent and always gives you the latest stable release.</p>
+
+  {groups.map((g) => (
+    <section class="block" aria-labelledby={g.id}>
+      <h2 id={g.id}>{g.title}</h2>
+      <p class="sub">{g.sub}</p>
+      <ul class="editions">
+        {g.items.map((e: any) => (
+          <li id={e.id}>
+            <div class="ed-text">
+              <h3>{e.name} <span class="fmt">{e.fmt}</span></h3>
+              <p>{e.desc}</p>
+              {e.note && <p class="note" set:html={e.note} />}
+              {e.also && (
+                <p class="note">{e.alsoLabel ?? "Also available in:"} {e.also.map(([label, path]: string[], i: number) => (
+                  <Fragment>{i > 0 && ", "}<a href={purl + path}>{label}<span class="sr">{e.alsoLabel ? ", download" : `, download ${e.name}`}</span></a></Fragment>
+                ))}</p>
+              )}
+            </div>
+            <a class="dl" href={purl + e.href}>
+              <Icon name="download" />
+              <span class="file">{e.file}</span>
+              <span class="sr">, download {e.name}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
 
   <section class="block" aria-labelledby="browse">
     <h2 id="browse">Browse Mondo online</h2>
@@ -111,6 +141,7 @@ const viewers = [
   .btn:focus-visible, .dl:focus-visible { outline: 3px solid var(--teal-deep); outline-offset: 3px; }
   @media (max-width: 760px) { .hero-dl { grid-template-columns: 1fr; padding: 22px; } }
 
+  .purls { margin: 24px 0 0; color: var(--ink-soft); }
   .block { padding: 48px 0 0; }
   .block h2 { font-size: 1.35rem; margin: 0 0 4px; }
   .sub { margin: 0 0 16px; color: var(--ink-soft); font-size: 0.93rem; }
