@@ -185997,7 +185997,7 @@ property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/
 [Term]
 id: MONDO:0008222
 name: Andersen-Tawil syndrome
-def: "Andersen's syndrome (AS) is a rare disorder characterized by periodic muscle paralysis, prolongation of the QT interval with a variety of ventricular arrhythmias (leading to predisposition to sudden cardiac death) and characteristic physical features: short stature, scoliosis, low-set ears, hypertelorism, broad nasal root, micrognathia, clinodactyly, brachydactyly and syndactyly." [Orphanet:37553]
+def: "A rare disorder characterized by periodic muscle paralysis, prolongation of the QT interval with a variety of ventricular arrhythmias (leading to predisposition to sudden cardiac death) and characteristic physical features: short stature, scoliosis, low-set ears, hypertelorism, broad nasal root, micrognathia, clinodactyly, brachydactyly and syndactyly." [Orphanet:37553]
 subset: doid {source="DOID:0050434"}
 subset: doid_rare {source="DOID:0050434"}
 subset: gard_rare {source="GARD:0009453", source="MONDO:GARD"}
@@ -186030,16 +186030,17 @@ xref: OMIM:170390 {source="Orphanet:37553/e", source="DOID:0050434", source="MON
 xref: Orphanet:37553 {source="DOID:0050434", source="MONDO:equivalentTo", source="OMIM:170390"}
 xref: SCTID:422348008 {source="DOID:0050434", source="MONDO:equivalentTo"}
 xref: UMLS:C1563715 {source="MEDGEN:327586", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
-is_a: MONDO:0000995 {source="Orphanet:37553"} ! familial periodic paralysis
+is_a: MONDO:0000995 {source="Orphanet:37553", source="https://orcid.org/0000-0001-5208-3432"} ! familial periodic paralysis
 is_a: MONDO:0002254 {source="MONDO:0008222/inferred", source="MONDO:Redundant", source="NCIT:C84559"} ! syndromic disease
 is_a: MONDO:0002442 {source="DC-OMIM:170390", source="DOID:0050434", source="MESH:D050030", source="OMIM:170390"} ! long QT syndrome
-is_a: MONDO:0016122 {source="Orphanet:37553"} ! periodic paralysis
-is_a: MONDO:0019119 {source="Orphanet:37553"} ! muscular channelopathy
-is_a: MONDO:0019171 {source="OMIM:170390"} ! familial long QT syndrome
+is_a: MONDO:0016122 {source="Orphanet:37553", source="https://orcid.org/0000-0001-5208-3432"} ! periodic paralysis
+is_a: MONDO:0019119 {source="Orphanet:37553", source="PMID:32965961", source="https://orcid.org/0000-0001-5208-3432"} ! muscular channelopathy
+is_a: MONDO:0019171 {source="OMIM:170390", source="https://orcid.org/0000-0001-5208-3432"} ! familial long QT syndrome
 relationship: disease_has_feature HP:0000347 ! Micrognathia
 relationship: disease_has_feature HP:0004308 ! Ventricular arrhythmia
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/6263 {source="OMIM:170390"} ! KCNJ2
 property_value: curated_content_resource "https://www.malacards.org/card/andersen_cardiodysrhythmic_periodic_paralysis" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/11056" xsd:anyURI
 
 [Term]
 id: MONDO:0008223
