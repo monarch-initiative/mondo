@@ -229953,7 +229953,7 @@ property_value: curated_content_resource "https://www.malacards.org/card/nephrot
 [Term]
 id: MONDO:0009734
 name: hyperinsulinemic hypoglycemia, familial, 1
-def: "Any hyperinsulinemic hypoglycemia in which the cause of the disease is a mutation in the ABCC8 gene." [MONDO:patterns/disease_series_by_gene]
+def: "Any hyperinsulinemic hypoglycemia in which the cause of the disease is a variation in the ABCC8 gene." [MONDO:patterns/disease_series_by_gene]
 subset: doid {source="DOID:0070219"}
 subset: gard_rare {source="GARD:0024690", source="MONDO:GARD"}
 subset: nord_rare {source="MONDO:NORD"}
@@ -229961,11 +229961,10 @@ subset: omim {source="OMIM:256450"}
 subset: otar {source="MONDO:OTAR"}
 subset: rare
 synonym: "ABCC8 hyperinsulinemic hypoglycemia (disease)" EXACT [MONDO:patterns/disease_series_by_gene]
-synonym: "HHF1" RELATED ABBREVIATION []
+synonym: "HHF1" EXACT ABBREVIATION [OMIM:256450]
 synonym: "hyperinsulinemic hypoglycemia (disease) caused by mutation in ABCC8" EXACT []
 synonym: "hyperinsulinemic hypoglycemia due to SUR1 deficiency" EXACT [https://orcid.org/0000-0002-6601-2165]
 synonym: "hyperinsulinemic hypoglycemia, familial, 1" EXACT [OMIM:256450] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
-synonym: "hyperinsulinemic hypoglycemia, familial, type 1" EXACT []
 xref: DOID:0070219 {source="MONDO:equivalentTo"}
 xref: GARD:0024690 {source="MONDO:GARD"}
 xref: MEDGEN:419505 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
@@ -229973,10 +229972,12 @@ xref: OMIM:256450 {source="MONDO:equivalentTo"}
 xref: SCTID:360339005 {source="MONDO:equivalentTo"}
 xref: UMLS:C2931832 {source="MEDGEN:419505", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 is_a: MONDO:0005803 {source="DC-OMIM:256450", source="DOID:0070219", source="MONDO:Redundant", source="OMIM:256450"} ! hyperinsulinemic hypoglycemia
+is_a: MONDO:0019010 {source="OMIM:256450", source="https://orcid.org/0000-0001-6071-4660"} ! congenital isolated hyperinsulinism
 intersection_of: MONDO:0005803 ! hyperinsulinemic hypoglycemia
 intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/59 ! ABCC8
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/59 {source="OMIM:256450"} ! ABCC8
 property_value: curated_content_resource "https://www.malacards.org/card/hyperinsulinemic_hypoglycemia_familial_1" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10913" xsd:anyURI
 
 [Term]
 id: MONDO:0009735
@@ -261809,7 +261810,7 @@ property_value: seeAlso "https://rarediseases.info.nih.gov/diseases/6817/kearns-
 [Term]
 id: MONDO:0010788
 name: Leber hereditary optic neuropathy
-def: "Leber's hereditary optic neuropathy (LHON) is a mitochondrial neurodegenerative disease affecting the optic nerve and often characterized by sudden vision loss in young adult carriers." [Orphanet:104]
+def: "A rare hereditary optic neuropathy characterized by sudden onset, painless central vision loss, loss of retinal ganglion cells and optic atrophy." [Orphanet:104]
 subset: doid {source="DOID:705"}
 subset: doid_rare {source="DOID:705"}
 subset: gard_rare {source="GARD:0006870", source="MONDO:GARD"}
@@ -261851,6 +261852,7 @@ is_a: MONDO:0043878 {source="MESH:D029242", source="NCIT:C84808"} ! hereditary o
 relationship: excluded_subClassOf MONDO:0016333 {source="https://orcid.org/0000-0002-7638-4659"} ! familial dilated cardiomyopathy
 relationship: has_characteristic SO:1000008 ! point_mutation
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10445" xsd:anyURI
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10948" xsd:anyURI
 
 [Term]
 id: MONDO:0010789
@@ -409845,7 +409847,6 @@ subset: gard_rare {source="GARD:0009912", source="MONDO:GARD"}
 subset: ncit {source="NCIT:C84816"}
 subset: ncit_rare {source="NCIT:C84816"}
 subset: nord_rare {source="MONDO:NORD", source="NORD:1358"}
-subset: omim {source="OMIM:606369"}
 subset: ordo_disorder {source="Orphanet:2382"}
 subset: orphanet {source="Orphanet:2382"}
 subset: orphanet_rare {source="Orphanet:2382"}
@@ -409867,7 +409868,7 @@ xref: NANDO:1200591 {source="MONDO:NANDO", source="https://orcid.org/0000-0003-0
 xref: NANDO:2200879 {source="MONDO:NANDO", source="https://orcid.org/0000-0003-0011-764X", source="https://orcid.org/0000-0002-0170-9172"}
 xref: NCIT:C84816 {source="MONDO:equivalentTo"}
 xref: NORD:1358 {source="MONDO:NORD"}
-xref: OMIM:606369 {source="DOID:0050561", source="MONDO:equivalentTo"}
+xref: OMIM:606369 {source="DOID:0050561", source="MONDO:relatedTo"}
 xref: Orphanet:2382 {source="MONDO:equivalentTo"}
 xref: SCTID:230418006 {source="MONDO:equivalentTo"}
 xref: UMLS:C0238111 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:116044"}
@@ -409877,6 +409878,7 @@ is_a: MONDO:0100062 {source="MONDO:0100062", source="https://orcid.org/0000-0001
 is_a: MONDO:0800500 {source="https://www.epilepsydiagnosis.org/syndrome/epilepsy-syndrome-groupoverview.html"} ! childhood-onset epilepsy syndrome with developmental and/or epileptic encephalopathy
 property_value: curated_content_resource "https://www.malacards.org/card/lennox_gastaut_syndrome" xsd:anyURI {source="MONDO:MalaCards"}
 property_value: curated_content_resource "https://www.malacards.org/card/macrocephaly_and_epileptic_encephalopathy" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10911" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/5350" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/8490" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/9097" xsd:anyURI
@@ -463485,10 +463487,11 @@ xref: SCTID:55133004 {source="MONDO:equivalentTo"}
 xref: UMLS:C0270962 {source="MEDGEN:75731", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 is_a: MONDO:0002921 {source="Orphanet:598", source="PMID:17631035", source="PMID:34627702", source="https://orcid.org/0000-0002-7638-4659"} ! congenital structural myopathy
 is_a: MONDO:0003847 {source="https://orcid.org/0000-0002-5002-8648"} ! hereditary disease
-is_a: MONDO:0005071 {source="MONDO:0018753-obsoleted"} ! nervous system disorder
+relationship: excluded_subClassOf MONDO:0005071 {source="MONDO:0018753-obsoleted", source="https://orcid.org/0000-0001-5208-3432"} ! nervous system disorder
 relationship: excluded_subClassOf MONDO:0016197 {source="Orphanet:598", source="PMID:17631035", source="PMID:34627702", source="https://orcid.org/0000-0002-7638-4659"} ! neuromuscular disease caused by qualitative or quantitative defects of selenoprotein N1
 property_value: curated_content_resource "https://www.malacards.org/card/congenital_myopathy_1b" xsd:anyURI {source="MONDO:MalaCards"}
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10598" xsd:anyURI
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10950" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/6877" xsd:anyURI
 
 [Term]
@@ -473426,7 +473429,7 @@ xref: ICD10CM:E16.1 {source="Orphanet:79643"}
 xref: MEDGEN:1683144 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: Orphanet:79643 {source="MONDO:equivalentTo"}
 xref: UMLS:C5191077 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:1683144"}
-is_a: MONDO:0009734 ! hyperinsulinemic hypoglycemia, familial, 1
+is_a: MONDO:0009734 {source="Orphanet:79643"} ! hyperinsulinemic hypoglycemia, familial, 1
 is_a: MONDO:0015625 {source="Orphanet:79643"} ! diazoxide-resistant diffuse hyperinsulinism
 property_value: curated_content_resource "https://www.malacards.org/card/autosomal_recessive_hyperinsulinism_due_to_sur1_deficiency" xsd:anyURI {source="MONDO:MalaCards"}
 
@@ -491681,7 +491684,7 @@ property_value: curated_content_resource "https://www.malacards.org/card/metabol
 [Term]
 id: MONDO:0020124
 name: neuromuscular junction disease
-def: "Conditions characterized by impaired transmission of impulses at the neuromuscular junction. This may result from disorders that affect receptor function, pre- or postsynaptic membrane function, or acetylcholinesterase activity. The majority of diseases in this category are associated with autoimmune, toxic, or inherited conditions." [MESH:D020511]
+def: "A disorder characterized by impaired transmission of impulses at the neuromuscular junction caused by a loss or defect in the neuromuscular junction structure or function, including receptor, pre or postsynaptic membrane, or acetylcholinesterase activity." [MESH:D020511]
 subset: disease_grouping
 subset: doid {source="DOID:439"}
 subset: gard_rare {source="GARD:0019473", source="MONDO:GARD"}
@@ -491705,6 +491708,7 @@ is_a: MONDO:0019056 {source="DOID:439", source="MESH:D020511", source="Orphanet:
 intersection_of: MONDO:0000001 ! disease
 intersection_of: disease_has_basis_in_dysfunction_of GO:0031594 ! neuromuscular junction
 property_value: curated_content_resource "https://www.malacards.org/card/neuromuscular_junction_disease" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10812" xsd:anyURI
 
 [Term]
 id: MONDO:0020125
@@ -587676,18 +587680,28 @@ property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/
 [Term]
 id: MONDO:0100487
 name: TPM4-related platelet disorder
-def: "A platelet disorder in which the cause of the disease is a variant in the TPM4 gene which encodes tropomyosin‑4, a key actin‑binding protein required for cytoskeletal stability during megakaryocyte maturation and platelet formation. Affected individuals show macrothrombocytopenia or normal platelet counts with enlarged platelets, often accompanied by variable platelet functional defects including impaired spreading on fibrinogen, reduced formation of filopodia and lamellipodia, decreased granule content, and vacuolated platelets. Clinical manifestations include easy bruising, epistaxis, gum bleeding, menorrhagia, and bleeding after surgery or tooth extraction; however, some mutation carriers are minimally symptomatic or asymptomatic." [https://clinicalgenome.org/affiliation/40028/, https://orcid.org/0000-0001-6964-7302, https://orcid.org/0000-0002-7437-8060, PMID:28134622, PMID:34758189, PMID:35170221]
+def: "A platelet disorder in which the cause of the disease is a variant in the TPM4 gene which encodes tropomyosin‑4, a key actin‑binding protein required for cytoskeletal stability during megakaryocyte maturation and platelet formation. Affected individuals show macrothrombocytopenia or normal platelet counts with enlarged platelets, often accompanied by variable platelet functional defects including impaired spreading on fibrinogen, reduced formation of filopodia and lamellipodia, decreased granule content, and vacuolated platelets. Clinical manifestations include easy bruising, epistaxis, gum bleeding, menorrhagia, and bleeding after surgery or tooth extraction; however, some variant carriers are minimally symptomatic or asymptomatic." [https://clinicalgenome.org/affiliation/40028/, https://orcid.org/0000-0001-6964-7302, https://orcid.org/0000-0002-7437-8060, PMID:28134622, PMID:34758189, PMID:35170221]
 subset: clingen {source="MONDO:CLINGEN"}
 subset: gard_rare {source="GARD:0026243", source="MONDO:GARD"}
 subset: nord_rare {source="MONDO:NORD"}
+subset: omim {source="OMIM:620486"}
 subset: rare
+synonym: "BDPLT25" EXACT ABBREVIATION [OMIM:620486]
+synonym: "bleeding disorder, platelet-type, 25" EXACT [OMIM:620486]
 synonym: "TPM4-related platelet disorder" EXACT [https://clinicalgenome.org/affiliation/40028/] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
 xref: GARD:0026243 {source="MONDO:GARD"}
+xref: MEDGEN:1846290 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
+xref: OMIM:620486 {source="MONDO:equivalentTo"}
+xref: UMLS:C5882683 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:1846290"}
+is_a: MONDO:0000009 {source="OMIM:620486"} ! inherited bleeding disorder, platelet-type
 is_a: MONDO:0002245 {source="https://clinicalgenome.org/affiliation/40028/"} ! blood platelet disease
+is_a: MONDO:0003847 {source="OMIM:620486"} ! hereditary disease
 is_a: MONDO:0100241 {source="PMID:35170221", source="https://clinicalgenome.org/affiliation/40028/"} ! inherited thrombocytopenia
 relationship: curated_content_resource https://search.clinicalgenome.org/kb/conditions/MONDO:0100487 {source="MONDO:CLINGEN"}
-relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/12013 {source="https://clinicalgenome.org/affiliation/40028/"} ! TPM4
+relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/12013 {source="OMIM:620486", source="https://clinicalgenome.org/affiliation/40028/"} ! TPM4
+property_value: curated_content_resource "https://www.malacards.org/card/bleeding_disorder_platelet_type_25" xsd:anyURI {source="MONDO:MalaCards"}
 property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0001-5208-3432
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10625" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/4541" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/9994" xsd:anyURI
 
@@ -606121,18 +606135,25 @@ property_value: curated_content_resource "https://www.malacards.org/card/neurode
 [Term]
 id: MONDO:0859362
 name: hyperinsulinemic hypoglycemia, familial, 8
+def: "Any hyperinsulinemic hypoglycemia in which the cause of the disease is a variation in the SLC25A36 gene. It is characterized by hyperinsulinism with hyperammonemia (hyperinsulinism/hyperammonemia syndrome), inherited in an autosomal recessive manner." [PMID:34971397, PMID:36695547]
 subset: doid {source="DOID:0081328"}
 subset: gard_rare {source="GARD:0026716", source="MONDO:GARD"}
 subset: omim {source="OMIM:620211"}
 subset: rare
+synonym: "HHF8" EXACT ABBREVIATION [OMIM:620211]
+synonym: "hyperinsulinemic hypoglycemia, familial, 8" EXACT [OMIM:620211]
 xref: DOID:0081328 {source="MONDO:equivalentTo"}
 xref: GARD:0026716 {source="MONDO:GARD"}
 xref: MEDGEN:1824072 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: OMIM:620211 {source="MONDO:equivalentTo"}
 xref: UMLS:C5774299 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:1824072"}
 is_a: MONDO:0005803 {source="DOID:0081328", source="OMIM:620211"} ! hyperinsulinemic hypoglycemia
+is_a: MONDO:0017182 {source="PMID:34971397", source="PMID:36695547", source="https://orcid.org/0000-0001-6071-4660"} ! familial hyperinsulinism
+intersection_of: MONDO:0005803 ! hyperinsulinemic hypoglycemia
+intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/25554 ! SLC25A36
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/25554 {source="OMIM:620211"} ! SLC25A36
 property_value: curated_content_resource "https://www.malacards.org/card/hyperinsulinemic_hypoglycemia_familial_8" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10913" xsd:anyURI
 
 [Term]
 id: MONDO:0859363
@@ -609721,24 +609742,13 @@ property_value: curated_content_resource "https://www.malacards.org/card/thrombo
 
 [Term]
 id: MONDO:0957580
-name: bleeding disorder, platelet-type, 25
-comment: This term is scheduled to be merged with MONDO:0100487 TPM4-related platelet disorder, based on the fact that the concept of these 2 terms are the same. This ID will therefore be obsoleted and replaced with MONDO:0100487
-subset: gard_rare {source="GARD:0026869", source="MONDO:GARD"}
-subset: obsoletion_candidate
-subset: omim {source="OMIM:620486"}
-subset: rare
-xref: GARD:0026869 {source="MONDO:GARD"}
-xref: MEDGEN:1846290 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
-xref: OMIM:620486 {source="MONDO:equivalentTo"}
-xref: UMLS:C5882683 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:1846290"}
-is_a: MONDO:0000009 {source="OMIM:620486"} ! inherited bleeding disorder, platelet-type
-is_a: MONDO:0003847 {source="OMIM:620486"} ! hereditary disease
-intersection_of: MONDO:0000009 ! inherited bleeding disorder, platelet-type
-intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/12013 ! TPM4
-relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/12013 {source="OMIM:620486"} ! TPM4
-property_value: curated_content_resource "https://www.malacards.org/card/bleeding_disorder_platelet_type_25" xsd:anyURI {source="MONDO:MalaCards"}
+name: obsolete bleeding disorder, platelet-type, 25
+xref: GARD:0026869 {source="MONDO:obsoleteEquivalent", source="MONDO:GARD"}
+property_value: IAO:0000231 MONDO:TermsMerged
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10625" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/9994" xsd:anyURI
-property_value: IAO:0006012 "2026-12-01" xsd:string
+is_obsolete: true
+replaced_by: MONDO:0100487
 
 [Term]
 id: MONDO:0957583
