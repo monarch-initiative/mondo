@@ -341769,37 +341769,32 @@ property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/
 
 [Term]
 id: MONDO:0013767
-name: autoimmune lymphoproliferative syndrome type 4
-def: "RAS-associated autoimmune leukoproliferative disease (RALD) is a rare genetic disorder characterized by monocytosis, autoimmune cytopenias, lymphoproliferation, hepatosplenomegaly, and hypergammaglobulinemia." [Orphanet:268114]
+name: RAS-associated autoimmune leukoproliferative disease
+def: "An autoimmune lymphoproliferative syndrome caused by variation in the NRAS or KRAS gene, most often somatic. It is characterized by monocytosis, autoimmune cytopenias, lymphoproliferation, hepatosplenomegaly, and hypergammaglobulinemia." [Orphanet:268114, PMID:33011939]
 subset: doid {source="DOID:0110117"}
 subset: doid_rare {source="DOID:0110117"}
 subset: gard_rare {source="GARD:0017262", source="MONDO:GARD"}
 subset: nord_rare {source="MONDO:NORD"}
-subset: omim {source="OMIM:614470"}
 subset: ordo_disorder {source="Orphanet:268114"}
 subset: orphanet {source="Orphanet:268114"}
 subset: orphanet_rare {source="Orphanet:268114"}
 subset: otar {source="MONDO:OTAR"}
 subset: rare
-synonym: "ALPS4" EXACT ABBREVIATION [DOID:0110117, OMIM:614470]
-synonym: "autoimmune lymphoproliferative syndrome caused by mutation in NRAS" EXACT [MONDO:design_pattern]
-synonym: "NRAS autoimmune lymphoproliferative syndrome" EXACT [MONDO:design_pattern, MONDO:patterns/disease_series_by_gene]
+synonym: "autoimmune lymphoproliferative syndrome type 4" RELATED [DOID:0110117]
 synonym: "RALD" EXACT ABBREVIATION [DOID:0110117, Orphanet:268114]
 synonym: "RAS-associated autoimmune leukoproliferative disease" EXACT [DOID:0110117, Orphanet:268114]
 synonym: "RAS-associated autoimmune leukoproliferative disorder" EXACT [DOID:0110117]
-synonym: "RAS-associated autoimmune lymphoproliferative syndrome type IV, somatic" EXACT []
 xref: DOID:0110117 {source="MONDO:equivalentTo"}
 xref: GARD:0017262 {source="MONDO:GARD"}
 xref: ICD10CM:D72.8 {source="DOID:0110117", source="Orphanet:268114"}
-xref: MEDGEN:1899249 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
-xref: OMIM:614470 {source="DOID:0110117", source="Orphanet:268114", source="MONDO:equivalentTo", source="Orphanet:268114/e"}
-xref: Orphanet:268114 {source="DOID:0110117", source="MONDO:equivalentTo", source="OMIM:614470"}
+xref: OMIM:614470 {source="Orphanet:268114", source="MONDO:mondoIsBroaderThanSource"}
+xref: OMIM:621582 {source="Orphanet:268114", source="MONDO:mondoIsBroaderThanSource"}
+xref: Orphanet:268114 {source="DOID:0110117", source="MONDO:equivalentTo"}
 xref: SCTID:723508002 {source="MONDO:equivalentTo"}
-xref: UMLS:C6072215 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:1899249"}
-is_a: MONDO:0017979 {source="DC-OMIM:614470", source="DOID:0110117", source="MONDO:Redundant"} ! hereditary autoimmune lymphoproliferative syndrome
-intersection_of: MONDO:0017979 ! hereditary autoimmune lymphoproliferative syndrome
-intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/7989 ! NRAS
+is_a: MONDO:1060330 {source="OMIM:614470", source="PMID:33011939"} ! autoimmune lymphoproliferative syndrome
+relationship: excluded_subClassOf MONDO:0017979 {source="DC-OMIM:614470", source="DOID:0110117", source="MONDO:Redundant", source="https://orcid.org/0000-0002-7638-4659"} ! hereditary autoimmune lymphoproliferative syndrome
 property_value: curated_content_resource "https://www.malacards.org/card/ras_associated_autoimmune_leukoproliferative_disorder" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10923" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/4521" xsd:anyURI
 
 [Term]
@@ -703332,6 +703327,41 @@ is_a: MONDO:0001586 {source="PMID:20301341", source="https://orcid.org/0000-0001
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/5391 {source="PMID:20301341", source="https://orcid.org/0000-0001-5705-7831"} ! IDUA
 property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-7638-4659
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10863" xsd:anyURI
+
+[Term]
+id: MONDO:1060359
+name: RAS-associated autoimmune leukoproliferative disorder 1
+def: "An autoimmune lymphoproliferative syndrome in which the cause of the disease is a variation in the NRAS gene, most often somatic. It is characterized by splenomegaly, autoimmune cytopenia, and monocytosis." [OMIM:614470, PMID:17517660, PMID:33011939]
+subset: omim {source="OMIM:614470"}
+synonym: "ALPS4" EXACT ABBREVIATION [OMIM:614470]
+synonym: "autoimmune lymphoproliferative syndrome caused by mutation in NRAS" EXACT [MONDO:design_pattern]
+synonym: "autoimmune lymphoproliferative syndrome, type 4" EXACT [OMIM:614470]
+synonym: "NRAS autoimmune lymphoproliferative syndrome" EXACT [MONDO:design_pattern, MONDO:patterns/disease_series_by_gene]
+synonym: "RALD1" EXACT ABBREVIATION [OMIM:614470]
+synonym: "RAS-associated autoimmune leukoproliferative disorder 1" EXACT [OMIM:614470]
+xref: MEDGEN:1899249 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
+xref: OMIM:614470 {source="MONDO:equivalentTo"}
+xref: UMLS:C6072215 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:1899249"}
+is_a: MONDO:0013767 {source="OMIM:614470"} ! RAS-associated autoimmune leukoproliferative disease
+intersection_of: MONDO:1060330 ! autoimmune lymphoproliferative syndrome
+intersection_of: RO:0004000 http://identifiers.org/hgnc/7989 ! condition has genetic basis in NRAS
+relationship: RO:0004000 http://identifiers.org/hgnc/7989 {source="OMIM:614470", source="PMID:17517660", source="PMID:33011939"} ! condition has genetic basis in NRAS
+property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-7638-4659
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10923" xsd:anyURI
+
+[Term]
+id: MONDO:1060360
+name: RAS-associated autoimmune leukoproliferative disorder 2
+def: "An autoimmune lymphoproliferative syndrome in which the cause of the disease is a variation in the KRAS gene, most often somatic. It is characterized by splenomegaly, autoimmune cytopenia, and monocytosis." [OMIM:621582, PMID:21063026, PMID:33011939]
+synonym: "RALD2" EXACT ABBREVIATION [OMIM:621582]
+synonym: "RAS-associated autoimmune leukoproliferative disorder 2" EXACT [OMIM:621582]
+xref: OMIM:621582 {source="MONDO:equivalentTo"}
+is_a: MONDO:0013767 {source="OMIM:621582"} ! RAS-associated autoimmune leukoproliferative disease
+intersection_of: MONDO:1060330 ! autoimmune lymphoproliferative syndrome
+intersection_of: RO:0004000 http://identifiers.org/hgnc/6407 ! condition has genetic basis in KRAS
+relationship: RO:0004000 http://identifiers.org/hgnc/6407 {source="OMIM:621582", source="PMID:21063026"} ! condition has genetic basis in KRAS
+property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-7638-4659
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10923" xsd:anyURI
 
 [Term]
 id: MONDO:1061000
