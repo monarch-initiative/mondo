@@ -5,14 +5,14 @@ import SchematicHub from "../components/SchematicHub.astro";
 import DiseaseBars from "../components/DiseaseBars.astro";
 import { loadStats, fmt, url } from "../lib/data";
 import { rareCounts, RARE_AUTHORITIES } from "../lib/rare-subsets";
-import { latestReleaseDate } from "../lib/github-release";
+import { latestRelease } from "../lib/github-release";
 
 const { types } = loadStats();
 
 // Rare diseases by authority, from the rare disease subset file.
 // The total comes from the stats tables, so it matches the other counts.
 const rare = await rareCounts();
-const released = await latestReleaseDate();
+const released = (await latestRelease())?.date;
 const rareTotal = types.find((r) => r.depth === 2 && r.label === "Rare")?.count ?? rare?.total ?? 0;
 const authorities = RARE_AUTHORITIES
   .map((r) => ({ ...r, count: rare?.bySubset[r.subset] ?? 0 }))

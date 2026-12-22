@@ -3,9 +3,9 @@ import Page from "../../layouts/Page.astro";
 import Icon from "../../components/Icon.astro";
 import { url } from "../../lib/data";
 import { GOVERNANCE_LIVE, governance } from "../../lib/governance";
-import { latestReleaseDate } from "../../lib/github-release";
+import { latestRelease } from "../../lib/github-release";
 
-const released = await latestReleaseDate();
+const release = await latestRelease();
 
 // The same edition in the two other formats.
 const formats = (path: string) => ["obo", "json"].map((ext) => [ext.toUpperCase(), `${path}.${ext}`]);
@@ -63,7 +63,7 @@ const viewers = [
         <Icon name="github" size={18} /> Latest release on GitHub
       </a>
     </div>
-    {released && <p class="released">Latest Mondo Release: <strong>{released}</strong></p>}
+    {release && <p class="released">Latest Mondo release: <strong>version {release.version}</strong> ({release.date})</p>}
   </section>
 
   <p class="purls">Every file link on this page is permanent and always gives you the latest stable release.</p>
