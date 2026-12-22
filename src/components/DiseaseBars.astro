@@ -1,16 +1,15 @@
 ---
-// Disease total from src/data/stats.md, split into human and non-human diseases, plus cross references, definitions and synonyms.
+// Disease total from src/data/stats.md, split into human and non-human diseases, plus synonyms and exact mappings.
 import { loadStats, fmt } from "../lib/data";
+import { exactMappingCount } from "../lib/mondo-release";
 const { types, metrics } = loadStats();
 
 const total = types.find((r) => r.depth === 0)!;
 const groups = types.filter((r) => r.depth === 1);
 const share = (n: number) => (n / total.count) * 100;
 const pct = (n: number) => `${Math.round(share(n))}%`;
-const metric = (re: RegExp) => metrics.find((m) => re.test(m.label))?.count;
 const facts = [
-  { count: metric(/cross references/i), text: "database cross references" },
-  { count: metric(/^term definitions$/i), text: "term definitions" },
+  { count: await exactMappingCount(), text: "exact mappings to external terminologies" },
   // Exact, narrow, broad and related synonyms added together.
   { count: metrics.filter((m) => /synonyms$/i.test(m.label)).reduce((a, m) => a + m.count, 0), text: "synonyms" },
 ].filter((f) => f.count);

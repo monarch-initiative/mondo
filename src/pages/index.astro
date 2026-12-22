@@ -4,25 +4,20 @@ import NetBg from "../components/NetBg.astro";
 import SchematicHub from "../components/SchematicHub.astro";
 import DiseaseBars from "../components/DiseaseBars.astro";
 import { loadStats, fmt, url } from "../lib/data";
-import { rareCounts } from "../lib/rare-subsets";
+import { rareCounts, RARE_AUTHORITIES } from "../lib/rare-subsets";
 import { latestReleaseDate } from "../lib/github-release";
 
 const { types } = loadStats();
 
-// Rare diseases by source, from the rare disease subset file. Sources and subset names match the Rare Diseases page.
-// The total comes from the stats tables (like the Rare bar in the chart), so the two numbers always match.
+// Rare diseases by authority, from the rare disease subset file.
+// The total comes from the stats tables, so it matches the other counts.
 const rare = await rareCounts();
 const released = await latestReleaseDate();
 const rareTotal = types.find((r) => r.depth === 2 && r.label === "Rare")?.count ?? rare?.total ?? 0;
-const rareSources = [
-  { label: "Orphanet", subset: "orphanet_rare" },
-  { label: "GARD", subset: "gard_rare" },
-  { label: "NORD", subset: "nord_rare" },
-  { label: "Disease Ontology", subset: "doid_rare" },
-  { label: "NCI Thesaurus", subset: "ncit_rare" },
-  { label: "Literature", subset: "mondo_curated_rare" },
-  { label: "Ontology inference", subset: "inferred_rare" },
-].map((r) => ({ ...r, count: rare?.bySubset[r.subset] ?? 0 }));
+const authorities = RARE_AUTHORITIES
+  .map((r) => ({ ...r, count: rare?.bySubset[r.subset] ?? 0 }))
+  .sort((a, b) => b.count - a.count);
+const onAllLists = rare?.combinations.find((c) => c.subsets.length === RARE_AUTHORITIES.length)?.count ?? 0;
 
 // The four boxes under the hero.
 const callouts = [
@@ -98,11 +93,16 @@ const callouts = [
           <div class="panel rare">
             <h3>Rare diseases</h3>
             <p class="big"><strong>{fmt(rareTotal)}</strong> rare diseases</p>
-            <p class="sub">Rare according to each source:</p>
+            <p class="sub">Listed as rare by each authority:</p>
             <ul class="src">
-              {rareSources.map((r) => <li><span>{r.label}</span><strong>{fmt(r.count)}</strong></li>)}
+              {authorities.map((r) => (
+                <li>
+                  <span>{r.label}</span><strong>{fmt(r.count)}</strong>
+                  <span class="track" aria-hidden="true"><span class="fill" style={`--w:${(r.count / rareTotal) * 100}%`}></span></span>
+                </li>
+              ))}
             </ul>
-            <p class="fine">A disease can be rare according to more than one source. <a href={url("/pages/rare-disease/")}>About rare diseases in Mondo</a></p>
+            <p class="fine"><strong>{fmt(onAllLists)}</strong> diseases are listed by all three. The total also includes diseases from other sources. <a href={url("/pages/rare-disease/")}>About rare diseases in Mondo</a></p>
           </div>
         )}
       </div>
@@ -156,10 +156,13 @@ const callouts = [
   .rare h3 { margin: 0 0 8px; font-size: 1.1rem; }
   .rare .big { font-size: 1rem; margin: 10px 0; }
   .rare .sub { margin: 0; font-size: 0.92rem; }
-  .src { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; }
-  .src li { display: flex; justify-content: space-between; background: var(--teal-wash); border-radius: 4px; padding: 8px 12px; font-size: 0.9rem; }
-  .src li span { color: var(--teal-deep); font-weight: 500; }
-  .rare .fine { margin: 12px 0 0; font-size: 0.85rem; color: var(--ink-soft); }
+  .src { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 16px; }
+  .src li { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; font-size: 1rem; }
+  .src li > span:first-child { color: var(--ink); font-weight: 500; }
+  .src strong { color: var(--teal-deep); font-variant-numeric: tabular-nums; }
+  .track { grid-column: 1 / -1; height: 22px; border-radius: 4px; background: var(--teal-wash); overflow: hidden; }
+  .fill { display: block; width: var(--w); height: 100%; background: var(--teal-deep); }
+  .rare .fine { margin: 18px 0 0; font-size: 0.85rem; color: var(--ink-soft); }
   .rare .fine a { color: var(--teal-deep); }
   .rare .big strong { color: var(--teal-deep); font-size: 1.5rem; margin-right: 4px; }
 </style>
