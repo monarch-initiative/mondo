@@ -26,9 +26,9 @@ For clinicians and rare disease experts, this means the same patient's condition
 
 ## How Mondo Helps
 
-Mondo brings these resources together into one disease terminology. Mondo's curators match each disease to its entries in other resources, and record a match only when both describe exactly the same condition. These are curated, validated mappings, not loose cross-references.
+Mondo brings these resources together into one disease terminology, by matching each disease to its entries in other resources. Most of these matches are marked as exact, which means both entries describe the same disease. The rest are looser, and can point to related, broader or narrower entries.
 
-Because the matches are exact, information about a disease in one resource can be safely carried over to the same disease in another. This works across [OMIM](https://omim.org/), [Orphanet](https://www.orpha.net/), the cancer and tumor terms in the [National Cancer Institute Thesaurus](https://ncithesaurus.nci.nih.gov/) (NCIt), and other disease terminologies and ontologies.
+The exact matches let you bring together what different resources say about the same disease. This works across [OMIM](https://omim.org/), [Orphanet](https://www.orpha.net/), the cancer and tumor terms in the [National Cancer Institute Thesaurus](https://ncithesaurus.nci.nih.gov/) (NCIt), and other disease terminologies and ontologies.
 
 Mondo also records which authorities consider each disease rare (see [Rare Diseases](/pages/rare-disease/)), and clinicians and domain experts help shape how diseases are classified through [Mondo workshops](/pages/workshop/).
 

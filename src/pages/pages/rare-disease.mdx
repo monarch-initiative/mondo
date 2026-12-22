@@ -7,6 +7,7 @@ intro: An estimated 300 million people worldwide live with a rare disease. Mondo
 ---
 
 import RareOverlap from "../../components/RareOverlap.astro";
+import RareShare from "../../components/RareShare.astro";
 
 ## The Global Challenge of Rare Diseases
 
@@ -69,8 +70,8 @@ This means:
 ### Understanding the Overlap
 
 Not all sources agree on which diseases are rare. Our analysis shows:
-- Only ~33% of diseases in Mondo's rare subset are considered rare by **all three** authorities (GARD, NORD and Orphanet)
-- ~39% are recognized by Orphanet
+- Only <RareShare lists="all" /> of diseases in Mondo's rare subset are considered rare by **all three** authorities (GARD, NORD and Orphanet)
+- <RareShare lists="orphanet_rare" /> are recognized by Orphanet
 - Different sources use different criteria for what counts as a distinct "rare disease" (e.g., Orphanet counts only "disorders," while NORD and GARD also count disease subtypes)
 
 <RareOverlap />
