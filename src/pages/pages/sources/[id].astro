@@ -29,7 +29,7 @@ const role: Record<string, string> = { Source: "Merged into Mondo", "xref/Alignm
       {s.docs && <tr><th scope="row">Technical notes</th><td><a href={s.docs}>How Mondo processes {prefixes(s)[0]} data</a></td></tr>}
     </tbody>
   </table>
-  {released && s.count > 0 && <p class="fine">Counts from the {released} release.</p>}
+  {released && s.count > 0 && <p class="fine">Counts from the latest Mondo release, version {release} ({released}).</p>}
   <p><a href={url("/pages/sources/")}>See all sources</a></p>
 </Page>
 

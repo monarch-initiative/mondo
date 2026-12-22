@@ -55,7 +55,7 @@ const line = (subsets: string[], i: number) => {
     </div>
     <figcaption>
       Filled dots show which authorities list the diseases as rare. Each disease is counted in one row only, so the rows add up to {fmt(covered)} diseases.
-      {released && <> Counts from the {released} release.</>}
+      {released && <> Counts from the latest Mondo release, version {rare?.release} ({released}).</>}
     </figcaption>
   </figure>
 )}
