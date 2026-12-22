@@ -92704,6 +92704,7 @@ xref: UMLS:C0027128 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source=
 is_a: MONDO:0005129 {source="DOID:82", source="MONDO:Redundant", source="NCIT:C34833"} ! cataract
 relationship: excluded_subClassOf MONDO:0016107 {source="NCIT:C34833", source="https://orcid.org/0000-0001-5208-3432", source="icd11.foundation:1723425593"} ! myotonic dystrophy
 property_value: curated_content_resource "https://www.malacards.org/card/myotonic_cataract" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/11006" xsd:anyURI
 
 [Term]
 id: MONDO:0004496
@@ -476469,13 +476470,14 @@ xref: SCTID:709018004 {source="MONDO:equivalentTo", source="DOID:9784"}
 xref: UMLS:C0040896 {source="MEDGEN:21645", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 is_a: MONDO:0004664 {source="DOID:9784"} ! helminthiasis
 is_a: MONDO:0005135 {source="DOID:9784/inferred", source="EFO:0007520", source="MONDO:Redundant", source="NCIT:C85199", source="Orphanet:863"} ! parasitic infectious disease
-is_a: MONDO:0016128 {source="Orphanet:863"} ! parasitic myositis
 intersection_of: MONDO:0005550 ! infectious disease
 intersection_of: disease_has_infectious_agent NCBITaxon:6333 ! Trichinella
 relationship: disease_has_feature HP:0001880 {source="MONDO:Wikidata"} ! Increased total eosinophil count
 relationship: disease_has_feature HP:0002027 {source="MONDO:Wikidata"} ! Abdominal pain
 relationship: disease_has_infectious_agent NCBITaxon:6333 {source="MONDO:Wikidata"} ! Trichinella
+relationship: excluded_subClassOf MONDO:0016128 {source="Orphanet:863", source="https://orcid.org/0000-0001-5208-3432"} ! parasitic myositis
 property_value: curated_content_resource "https://www.malacards.org/card/trichinosis" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/11006" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/4225" xsd:anyURI
 
 [Term]
