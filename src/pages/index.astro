@@ -3,17 +3,16 @@ import Base from "../layouts/Base.astro";
 import NetBg from "../components/NetBg.astro";
 import SchematicHub from "../components/SchematicHub.astro";
 import DiseaseBars from "../components/DiseaseBars.astro";
-import { loadStats, fmt, url } from "../lib/data";
+import { fmt, url } from "../lib/data";
 import { rareCounts, RARE_AUTHORITIES } from "../lib/rare-subsets";
+import { releaseCounts } from "../lib/mondo-release";
 import { latestRelease } from "../lib/github-release";
 
-const { types } = loadStats();
-
-// Rare diseases by authority, from the rare disease subset file.
-// The total comes from the stats tables, so it matches the other counts.
+// Counted from the latest Mondo release when the site builds.
+const diseases = (await releaseCounts())?.diseases;
 const rare = await rareCounts();
 const release = await latestRelease();
-const rareTotal = types.find((r) => r.depth === 2 && r.label === "Rare")?.count ?? rare?.total ?? 0;
+const rareTotal = rare?.total ?? 0;
 const authorities = RARE_AUTHORITIES
   .map((r) => ({ ...r, count: rare?.bySubset[r.subset] ?? 0 }))
   .sort((a, b) => b.count - a.count);
@@ -88,7 +87,7 @@ const callouts = [
       <h2>Disease coverage</h2>
       <p class="lede wide">Counts from the latest Mondo release{release && <>, <strong class="date">version {release.version}</strong> ({release.date})</>}. See every release and its statistics on <a href="https://github.com/monarch-initiative/mondo/releases/latest">GitHub</a>.</p>
       <div class="coverage">
-        <div class="panel all"><DiseaseBars /></div>
+        {diseases && <div class="panel all"><DiseaseBars counts={diseases} /></div>}
         {rare && (
           <div class="panel rare">
             <h3>Rare diseases</h3>

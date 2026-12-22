@@ -22,7 +22,7 @@ Most updates are a single entry in a YAML (a plain-text data format) file. No HT
 | Publications and blogs | `src/data/publications.yaml` |
 | Presentations and posters | `src/data/presentations.yaml` |
 | Sources (list and details pages) | `src/data/sources.yaml` (cross-reference and linkout counts come from the latest Mondo release) |
-| Homepage disease coverage | `src/data/stats.md` (see below) |
+| Homepage disease coverage | Nothing to edit (see below) |
 | Workshops | `src/data/workshops.yaml` |
 | Team | `src/data/team.yaml` (photos go in `public/img/team/`) |
 | Funding | `src/data/funding.yaml` |
@@ -34,7 +34,9 @@ Most updates are a single entry in a YAML (a plain-text data format) file. No HT
 
 ## Summary Statistics
 
-`src/data/stats.md` keeps the same `<!-- START:TABLE1 -->` / `<!-- END:TABLE2 -->` markers as the old `index.md`. The existing "Update The Stats for Mondo Website" GitHub Action (`.github/workflows/update-stats-mondo-web.yaml` in the mondo repo) only needs its target path changed from `index.md` to `src/data/stats.md`. The homepage disease coverage counts are generated from these tables at build time. The rare disease counts by source come from the rare disease subset file (`mondo-rare.obo`), and the release dates from the latest GitHub release, both read when the site builds.
+The homepage disease coverage counts are read from the latest Mondo release each time the site builds, so there is nothing to update by hand. They come from `mondo-base.obo` (see `src/lib/mondo-release.ts` and `src/lib/rare-subsets.ts`), using the same rules as Mondo's own statistics queries. The release version comes from the latest GitHub release.
+
+A new Mondo release shows up the next time the site builds.
 
 ## Old URLs
 
@@ -54,4 +56,4 @@ Pushing to the `gh-pages` branch runs `.github/workflows/deploy-site.yml`, which
 
 This needs **Settings > Pages > Source** set to **GitHub Actions** (instead of "Deploy from a branch"). Change it when this site first merges, or GitHub's legacy Jekyll build will try to build these files and fail.
 
-After the first deploy, update the "Update The Stats for Mondo Website" workflow on `master` to write to `src/data/stats.md` instead of `index.md`.
+The "Update The Stats for Mondo Website" workflow on `master` is no longer needed for this site. It edits the old `index.md`, so it can be retired.

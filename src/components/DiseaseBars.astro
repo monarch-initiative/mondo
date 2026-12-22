@@ -1,22 +1,26 @@
 ---
-// Disease total from src/data/stats.md, split into human and non-human diseases, plus exact mappings and exact synonyms.
-import { loadStats, fmt } from "../lib/data";
-import { exactMappingCount } from "../lib/mondo-release";
-const { types, metrics } = loadStats();
+// Disease total, split into human and non-human diseases, plus exact mappings and exact synonyms.
+// All counted from the latest Mondo release (see src/lib/mondo-release.ts).
+import { fmt } from "../lib/data";
+import { exactMappingCount, type DiseaseCounts } from "../lib/mondo-release";
+interface Props { counts: DiseaseCounts }
+const { counts } = Astro.props;
 
-const total = types.find((r) => r.depth === 0)!;
-const groups = types.filter((r) => r.depth === 1);
-const share = (n: number) => (n / total.count) * 100;
+const groups = [
+  { label: "Human diseases", count: counts.human },
+  { label: "Non-human diseases", count: counts.nonHuman },
+];
+const share = (n: number) => (n / counts.total) * 100;
 const pct = (n: number) => `${Math.round(share(n))}%`;
 const facts = [
   { count: await exactMappingCount(), text: "exact mappings to external terminologies" },
-  { count: metrics.find((m) => /^exact synonyms$/i.test(m.label))?.count, text: "exact synonyms" },
+  { count: counts.exactSynonyms, text: "exact synonyms" },
 ].filter((f) => f.count);
 ---
 <div class="split">
   <h3>All diseases</h3>
-  <p class="total"><strong>{fmt(total.count)}</strong> diseases in total</p>
-  <div class="split-bar" role="img" aria-label={`Of ${fmt(total.count)} diseases, ${groups.map((g) => `${fmt(g.count)} (${pct(g.count)}) are ${g.label.toLowerCase()}`).join(" and ")}`}>
+  <p class="total"><strong>{fmt(counts.total)}</strong> diseases in total</p>
+  <div class="split-bar" role="img" aria-label={`Of ${fmt(counts.total)} diseases, ${groups.map((g) => `${fmt(g.count)} (${pct(g.count)}) are ${g.label.toLowerCase()}`).join(" and ")}`}>
     {groups.map((g, i) => <span class={`seg g${i}`} style={`--w:${share(g.count)}%`}></span>)}
   </div>
   <ul class="legend" aria-hidden="true">
