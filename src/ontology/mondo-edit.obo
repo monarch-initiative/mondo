@@ -88957,16 +88957,14 @@ property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/
 
 [Term]
 id: MONDO:0004323
-name: muscular atrophy
-def: "The loss of muscle tissue due to inactivity or disease." [NCIT:P378]
-comment: This term is scheduled for obsoletion based on the fact that it is a not a disease. After obsoletion, this term will not have a replacement ID, but one could consider the following term: Skeletal muscle atrophy-HP:0003202
+name: obsolete muscular atrophy
+def: "OBSOLETE. The loss of muscle tissue due to inactivity or disease." [NCIT:P378]
 subset: doid {source="DOID:767"}
-subset: obsoletion_candidate
 subset: otar {source="MONDO:OTAR"}
-xref: DOID:767 {source="MONDO:equivalentTo"}
+xref: DOID:767 {source="MONDO:obsoleteEquivalent"}
 xref: ICD9:728.2 {source="MONDO:relatedTo", source="MONDO:i2s"}
-xref: MEDGEN:892680 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
-xref: MESH:D009133 {source="DOID:767", source="MONDO:equivalentTo"}
+xref: MEDGEN:892680 {source="MONDO:obsoleteEquivalent", source="MONDO:MEDGEN"}
+xref: MESH:D009133 {source="DOID:767", source="MONDO:obsoleteEquivalent"}
 xref: NCIT:C94834 {source="DOID:767", source="MONDO:otherHierarchy"}
 xref: SCTID:155014006 {source="DOID:767"}
 xref: SCTID:156721007 {source="DOID:767"}
@@ -88975,11 +88973,12 @@ xref: SCTID:249827008 {source="DOID:767"}
 xref: SCTID:267693003 {source="DOID:767"}
 xref: SCTID:268104000 {source="DOID:767"}
 xref: SCTID:88092000 {source="DOID:767", source="MONDO:equivalentTo"}
-xref: UMLS:C0541794 {source="MEDGEN:892680", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
-is_a: MONDO:0005336 {source="DOID:767"} ! myopathy
+xref: UMLS:C0541794 {source="MEDGEN:892680", source="MONDO:obsoleteEquivalent", source="MONDO:MEDGEN"}
 property_value: curated_content_resource "https://www.malacards.org/card/muscular_atrophy" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000231 OMO:0001000 {source="MONDO:excludePhenotype"}
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10587" xsd:anyURI
-property_value: IAO:0006012 "2026-11-01" xsd:string
+is_obsolete: true
+consider: HP:0003202
 
 [Term]
 id: MONDO:0004324
@@ -518874,7 +518873,7 @@ property_value: seeAlso "https://rarediseases.info.nih.gov/diseases/9223/arena-s
 
 [Term]
 id: MONDO:0021921
-name: Arnold stickler bourne syndrome
+name: Arnold Stickler Bourne syndrome
 subset: gard_rare {source="GARD:0000366", source="MONDO:GARD"}
 subset: rare
 synonym: "corneal crystals myopathy and nephropathy" RELATED [MESH:C537431]
@@ -518884,8 +518883,7 @@ xref: MEDGEN:419426 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: MESH:C537431 {source="MONDO:equivalentTo"}
 xref: UMLS:C2931492 {source="MEDGEN:419426", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 is_a: MONDO:0000942 {source="MESH:C537431"} ! corneal disorder
-is_a: MONDO:0002254 ! syndromic disease
-is_a: MONDO:0004323 {source="MESH:C537431"} ! muscular atrophy
+is_a: MONDO:0002254 {source="https://orcid.org/0000-0001-5208-3432"} ! syndromic disease
 is_a: MONDO:0005240 {source="MESH:C537431"} ! kidney disorder
 property_value: seeAlso "https://rarediseases.info.nih.gov/diseases/366/arnold-stickler-bourne-syndrome" xsd:anyURI {source="GARD:0000366"}
 
