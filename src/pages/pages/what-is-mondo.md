@@ -14,6 +14,8 @@ intro: The Mondo Disease Ontology (Mondo) aims to harmonize disease definitions,
 
 [Watch "Mondo Disease Ontology: Introduction for Clinicians and Newcomers" on YouTube](https://youtu.be/FqeGdELNOLE)
 
+[See the slides on Zenodo](https://doi.org/10.5281/zenodo.23900328)
+
 ## Why Mondo Exists
 
 The same disease is often described in many places. Clinical coding systems such as [SNOMED CT](https://www.snomed.org/) and the [International Classification of Diseases](https://icd.who.int/en/) (ICD), genetic resources such as [Online Mendelian Inheritance in Man](https://omim.org/) (OMIM), and rare disease resources such as [Orphanet](https://www.orpha.net/) and the [Genetic and Rare Diseases Information Center](https://rarediseases.info.nih.gov/) (GARD) each describe diseases in their own way. They partly overlap and sometimes disagree, so it's hard to tell when two entries describe the same condition.
