@@ -160591,13 +160591,10 @@ subset: gard_rare {source="GARD:0024541", source="MONDO:GARD"}
 subset: nord_rare {source="MONDO:NORD"}
 subset: omim {source="OMIM:115196"}
 subset: rare
-synonym: "cardiomyopathy, familial hypertrophic, 3" RELATED []
-synonym: "cardiomyopathy, familial hypertrophic, type 3" EXACT []
-synonym: "cardiomyopathy, hypertrophic, 3" EXACT []
+synonym: "cardiomyopathy, familial hypertrophic, 3" EXACT [OMIM:115196]
 synonym: "CMH3" EXACT ABBREVIATION [DOID:0110309, OMIM:115196]
 synonym: "hypertrophic cardiomyopathy 3" EXACT [DOID:0110309] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
 synonym: "hypertrophic cardiomyopathy caused by mutation in TPM1" EXACT [MONDO:design_pattern]
-synonym: "hypertrophic cardiomyopathy type 3" EXACT []
 synonym: "TPM1 hypertrophic cardiomyopathy" EXACT [MONDO:design_pattern, MONDO:patterns/disease_series_by_gene]
 xref: DOID:0110309 {source="MONDO:equivalentTo"}
 xref: GARD:0024541 {source="MONDO:GARD"}
@@ -160607,10 +160604,12 @@ xref: OMIM:115196 {source="DOID:0110309", source="MONDO:equivalentTo"}
 xref: UMLS:C1861863 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:349382"}
 is_a: MONDO:0005045 {source="DC-OMIM:115196", source="DOID:0110309", source="MESH:C566170/inferred", source="MONDO:Redundant", source="OMIM:115196"} ! hypertrophic cardiomyopathy
 is_a: MONDO:0024573 {source="DOID:0110309", source="MESH:C566170", source="MONDO:OMIM", source="OMIM:115196"} ! familial hypertrophic cardiomyopathy
+is_a: MONDO:1060354 {source="https://clinicalgenome.org/affiliation/40104/"} ! TPM1-related cardiomyopathy
 intersection_of: MONDO:0005045 ! hypertrophic cardiomyopathy
 intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/12010 ! TPM1
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/12010 {source="OMIM:115196"} ! TPM1
 property_value: curated_content_resource "https://www.malacards.org/card/cardiomyopathy_familial_hypertrophic_3" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10904" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/4521" xsd:anyURI
 
 [Term]
@@ -160626,13 +160625,10 @@ subset: omim {source="OMIM:115197"}
 subset: otar {source="MONDO:OTAR"}
 subset: rare
 synonym: "cardiomyopathy, familial hypertrophic, 4" EXACT [DOID:0110310, OMIM:115197]
-synonym: "cardiomyopathy, familial hypertrophic, type 4" EXACT []
-synonym: "cardiomyopathy, hypertrophic, 4" EXACT []
 synonym: "CMH4" EXACT ABBREVIATION [DOID:0110310, NCIT:C133725, OMIM:115197]
 synonym: "familial hypertrophic cardiomyopathy type 4" EXACT [NCIT:C133725]
 synonym: "hypertrophic cardiomyopathy 4" EXACT [DOID:0110310] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
 synonym: "hypertrophic cardiomyopathy caused by mutation in MYBPC3" EXACT [MONDO:design_pattern]
-synonym: "hypertrophic cardiomyopathy type 4" EXACT []
 synonym: "MYBPC3 hypertrophic cardiomyopathy" EXACT [MONDO:design_pattern, MONDO:patterns/disease_series_by_gene]
 xref: DOID:0110310 {source="MONDO:equivalentTo"}
 xref: GARD:0024542 {source="MONDO:GARD"}
@@ -160643,10 +160639,12 @@ xref: OMIM:115197 {source="MONDO:equivalentTo", source="DOID:0110310"}
 xref: UMLS:C1861862 {source="MEDGEN:350526", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 is_a: MONDO:0005045 {source="DC-OMIM:115197", source="DOID:0110310", source="MESH:C566169/inferred", source="MONDO:Redundant", source="NCIT:C133725", source="NCIT:C133725/inferred", source="OMIM:115197"} ! hypertrophic cardiomyopathy
 is_a: MONDO:0024573 {source="DOID:0110310", source="MESH:C566169", source="MONDO:OMIM", source="NCIT:C133725", source="OMIM:115197"} ! familial hypertrophic cardiomyopathy
+is_a: MONDO:1060352 {source="https://clinicalgenome.org/affiliation/40104/"} ! MYBPC3-related cardiomyopathy
 intersection_of: MONDO:0005045 ! hypertrophic cardiomyopathy
 intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/7551 ! MYBPC3
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/7551 {source="OMIM:115197"} ! MYBPC3
 property_value: curated_content_resource "https://www.malacards.org/card/cardiomyopathy_familial_hypertrophic_4" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10904" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/4521" xsd:anyURI
 
 [Term]
@@ -160700,9 +160698,8 @@ subset: nord_rare {source="MONDO:NORD"}
 subset: omim {source="OMIM:115210"}
 subset: rare
 synonym: "cardiomyopathy, familial restrictive, 1" EXACT [OMIM:115210] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
-synonym: "cardiomyopathy, familial restrictive, type 1" EXACT []
 synonym: "familial isolated restrictive cardiomyopathy caused by mutation in TNNI3" EXACT [MONDO:design_pattern]
-synonym: "RCM1" RELATED ABBREVIATION []
+synonym: "RCM1" EXACT ABBREVIATION [OMIM:115210]
 synonym: "TNNI3 familial isolated restrictive cardiomyopathy" EXACT [MONDO:design_pattern, MONDO:patterns/disease_series_by_gene]
 xref: DOID:0111425 {source="MONDO:equivalentTo"}
 xref: GARD:0018070 {source="MONDO:GARD"}
@@ -160711,8 +160708,10 @@ xref: MESH:C566168 {source="MONDO:equivalentTo"}
 xref: OMIM:115210 {source="MONDO:equivalentTo"}
 xref: UMLS:C1861861 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:396236"}
 is_a: MONDO:0016340 {source="MONDO:Redundant", source="OMIM:115210"} ! familial restrictive cardiomyopathy
+is_a: MONDO:1060353 {source="https://clinicalgenome.org/affiliation/40104/"} ! TNNI3-related cardiomyopathy
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/11947 {source="OMIM:115210"} ! TNNI3
 property_value: curated_content_resource "https://www.malacards.org/card/cardiomyopathy_familial_restrictive_1" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10904" xsd:anyURI
 
 [Term]
 id: MONDO:0007271
@@ -197167,15 +197166,10 @@ subset: gard_rare {source="GARD:0024636", source="MONDO:GARD"}
 subset: nord_rare {source="MONDO:NORD"}
 subset: omim {source="OMIM:192600"}
 subset: rare
-synonym: "cardiomyopathy, familial hypertrophic, 1" RELATED []
-synonym: "cardiomyopathy, familial hypertrophic, Autosomal dominant, Digenic dominant" EXACT []
-synonym: "cardiomyopathy, familial hypertrophic, type 1" EXACT []
-synonym: "cardiomyopathy, hypertrophic, 1, Autosomal dominant, Digenic dominant" EXACT []
-synonym: "cardiomyopathy, hypertrophic, 1, digenic, Autosomal dominant, Digenic dominant" EXACT []
+synonym: "cardiomyopathy, familial hypertrophic, 1" EXACT [OMIM:192600]
 synonym: "CMH1" EXACT ABBREVIATION [DOID:0110307, OMIM:192600]
 synonym: "hypertrophic cardiomyopathy 1" EXACT [DOID:0110307] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
 synonym: "hypertrophic cardiomyopathy caused by mutation in MYH7" EXACT [MONDO:design_pattern]
-synonym: "hypertrophic cardiomyopathy type 1" EXACT []
 synonym: "MYH7 hypertrophic cardiomyopathy" EXACT [MONDO:design_pattern, MONDO:patterns/disease_series_by_gene]
 xref: DOID:0110307 {source="MONDO:equivalentTo"}
 xref: GARD:0024636 {source="MONDO:GARD"}
@@ -197185,10 +197179,12 @@ xref: UMLS:C3495498 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source=
 is_a: MONDO:0005045 {source="DOID:0110307", source="MONDO:0020484-obsoleted", source="MONDO:Redundant", source="OMIM:192600"} ! hypertrophic cardiomyopathy
 is_a: MONDO:0005267 {source="MONDO:0020484-obsoleted"} ! heart disorder
 is_a: MONDO:0024573 {source="DOID:0110307", source="MONDO:OMIM", source="MONDO:Redundant", source="OMIM:192600"} ! familial hypertrophic cardiomyopathy
+is_a: MONDO:1060351 {source="https://clinicalgenome.org/affiliation/40104/"} ! MYH7-related cardiomyopathy
 intersection_of: MONDO:0005045 ! hypertrophic cardiomyopathy
 intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/7577 ! MYH7
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/7577 {source="OMIM:192600"} ! MYH7
 property_value: curated_content_resource "https://www.malacards.org/card/cardiomyopathy_familial_hypertrophic_1" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10904" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/4521" xsd:anyURI
 
 [Term]
@@ -303768,9 +303764,7 @@ subset: nord_rare {source="MONDO:NORD"}
 subset: omim {source="OMIM:609909"}
 subset: rare
 synonym: "cardiomyopathy, dilated, 1P" EXACT [OMIM:609909]
-synonym: "cardiomyopathy, dilated, type 1P" EXACT []
 synonym: "CMD1P" EXACT ABBREVIATION [DOID:0110439, OMIM:609909]
-synonym: "dilated cardiomyopathy type 1P" EXACT []
 synonym: "familial isolated dilated cardiomyopathy caused by mutation in PLN" EXACT [MONDO:design_pattern]
 synonym: "PLN familial isolated dilated cardiomyopathy" EXACT [MONDO:design_pattern, MONDO:patterns/disease_series_by_gene]
 xref: DOID:0110439 {source="MONDO:equivalentTo"}
@@ -303781,8 +303775,10 @@ xref: OMIM:609909 {source="DOID:0110439", source="MONDO:equivalentTo"}
 xref: UMLS:C1835928 {source="MEDGEN:322782", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 is_a: MONDO:0016333 {source="MONDO:Redundant", source="OMIM:609909"} ! familial dilated cardiomyopathy
 is_a: MONDO:0700335 {source="OMIM:609909", source="Orphanet:154/btnt"} ! familial isolated dilated cardiomyopathy
+is_a: MONDO:1060357 {source="https://clinicalgenome.org/affiliation/40104/"} ! PLN-related arrhythmogenic cardiomyopathy
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/9080 {source="OMIM:609909"} ! PLN
 property_value: curated_content_resource "https://www.malacards.org/card/cardiomyopathy_dilated_1p" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10904" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/7693" xsd:anyURI
 
 [Term]
@@ -314032,10 +314028,8 @@ subset: gard_rare {source="GARD:0015530", source="MONDO:GARD"}
 subset: nord_rare {source="MONDO:NORD"}
 subset: omim {source="OMIM:611878"}
 subset: rare
-synonym: "cardiomyopathy, dilated, 1Y" RELATED []
-synonym: "cardiomyopathy, dilated, type 1Y" EXACT []
+synonym: "cardiomyopathy, dilated, 1Y" EXACT [OMIM:611878]
 synonym: "CMD1Y" EXACT ABBREVIATION [DOID:0110457, OMIM:611878]
-synonym: "dilated cardiomyopathy type 1Y" EXACT []
 synonym: "familial isolated dilated cardiomyopathy caused by mutation in TPM1" EXACT [MONDO:design_pattern]
 synonym: "TPM1 familial isolated dilated cardiomyopathy" EXACT [MONDO:design_pattern, MONDO:patterns/disease_series_by_gene]
 xref: DOID:0110457 {source="MONDO:equivalentTo"}
@@ -314047,8 +314041,10 @@ xref: UMLS:C2678476 {source="MEDGEN:437215", source="MONDO:equivalentTo", source
 is_a: MONDO:0016333 {source="OMIM:611878"} ! familial dilated cardiomyopathy
 is_a: MONDO:0018901 {source="DC-OMIM:611878", source="OMIM:611878"} ! left ventricular noncompaction
 is_a: MONDO:0700335 {source="OMIM:611878", source="Orphanet:154/btnt"} ! familial isolated dilated cardiomyopathy
+is_a: MONDO:1060354 {source="https://clinicalgenome.org/affiliation/40104/"} ! TPM1-related cardiomyopathy
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/12010 {source="OMIM:611878"} ! TPM1
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10711" xsd:anyURI
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10904" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/7693" xsd:anyURI
 
 [Term]
@@ -314060,10 +314056,8 @@ subset: gard_rare {source="GARD:0015531", source="MONDO:GARD"}
 subset: nord_rare {source="MONDO:NORD"}
 subset: omim {source="OMIM:611879"}
 subset: rare
-synonym: "cardiomyopathy, dilated, 1Z" RELATED []
-synonym: "cardiomyopathy, dilated, type 1Z" EXACT []
+synonym: "cardiomyopathy, dilated, 1Z" EXACT [OMIM:611879]
 synonym: "CMD1Z" EXACT ABBREVIATION [DOID:0110434, OMIM:611879]
-synonym: "dilated cardiomyopathy type 1Z" EXACT []
 synonym: "familial isolated dilated cardiomyopathy caused by mutation in TNNC1" EXACT [MONDO:design_pattern]
 synonym: "TNNC1 familial isolated dilated cardiomyopathy" EXACT [MONDO:design_pattern, MONDO:patterns/disease_series_by_gene]
 xref: DOID:0110434 {source="MONDO:equivalentTo"}
@@ -314074,8 +314068,10 @@ xref: OMIM:611879 {source="DOID:0110434", source="MONDO:equivalentTo"}
 xref: UMLS:C2678475 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:395631"}
 is_a: MONDO:0016333 {source="MONDO:Redundant", source="OMIM:611879"} ! familial dilated cardiomyopathy
 is_a: MONDO:0700335 {source="OMIM:611879", source="Orphanet:154/btnt"} ! familial isolated dilated cardiomyopathy
+is_a: MONDO:1060356 {source="https://clinicalgenome.org/affiliation/40104/"} ! TNNC1-related cardiomyopathy
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/11943 {source="OMIM:611879"} ! TNNC1
 property_value: curated_content_resource "https://www.malacards.org/card/cardiomyopathy_dilated_1z" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10904" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/7693" xsd:anyURI
 
 [Term]
@@ -315441,13 +315437,10 @@ subset: omim {source="OMIM:612098"}
 subset: otar {source="MONDO:OTAR"}
 subset: rare
 synonym: "ACTC1 hypertrophic cardiomyopathy" EXACT [MONDO:design_pattern, MONDO:patterns/disease_series_by_gene]
-synonym: "cardiomyopathy, familial hypertrophic, 11" RELATED []
-synonym: "cardiomyopathy, familial hypertrophic, type 11" EXACT []
-synonym: "cardiomyopathy, hypertrophic, 11" EXACT []
+synonym: "cardiomyopathy, familial hypertrophic, 11" EXACT [OMIM:612098]
 synonym: "CMH11" EXACT ABBREVIATION [DOID:0110317, OMIM:612098]
 synonym: "hypertrophic cardiomyopathy 11" EXACT [DOID:0110317] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
 synonym: "hypertrophic cardiomyopathy caused by mutation in ACTC1" EXACT [MONDO:design_pattern]
-synonym: "hypertrophic cardiomyopathy type 11" EXACT []
 xref: DOID:0110317 {source="MONDO:equivalentTo"}
 xref: GARD:0024889 {source="MONDO:GARD"}
 xref: MEDGEN:436962 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
@@ -315456,10 +315449,12 @@ xref: OMIM:612098 {source="DOID:0110317", source="MONDO:equivalentTo"}
 xref: UMLS:C2677506 {source="MEDGEN:436962", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 is_a: MONDO:0005045 {source="DC-OMIM:612098", source="DOID:0110317", source="MESH:C567419/inferred", source="MONDO:Redundant", source="OMIM:612098"} ! hypertrophic cardiomyopathy
 is_a: MONDO:0024573 {source="DOID:0110317", source="MESH:C567419", source="MONDO:OMIM", source="OMIM:612098"} ! familial hypertrophic cardiomyopathy
+is_a: MONDO:1060355 {source="https://clinicalgenome.org/affiliation/40104/", source="https://clinicalgenome.org/affiliation/40130/"} ! ACTC1-related cardiomyopathy and congenital heart disease
 intersection_of: MONDO:0005045 ! hypertrophic cardiomyopathy
 intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/143 ! ACTC1
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/143 {source="OMIM:612098"} ! ACTC1
 property_value: curated_content_resource "https://www.malacards.org/card/cardiomyopathy_familial_hypertrophic_11" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10904" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/4521" xsd:anyURI
 
 [Term]
@@ -321177,9 +321172,7 @@ subset: rare
 synonym: "ACTC1 atrial heart septal defect" EXACT [MONDO:design_pattern, MONDO:patterns/disease_series_by_gene]
 synonym: "ASD5" EXACT ABBREVIATION [DOID:0110110, OMIM:612794]
 synonym: "atrial heart septal defect caused by mutation in ACTC1" EXACT [MONDO:design_pattern]
-synonym: "atrial heart septal defect type 5" EXACT []
 synonym: "atrial septal defect 5" EXACT [DOID:0110110, OMIM:612794]
-synonym: "atrial septal defect type 5" EXACT []
 xref: DOID:0110110 {source="MONDO:equivalentTo"}
 xref: GARD:0024898 {source="MONDO:GARD"}
 xref: MEDGEN:412580 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
@@ -321187,10 +321180,12 @@ xref: MESH:C567561 {source="MONDO:equivalentTo"}
 xref: OMIM:612794 {source="MONDO:equivalentTo", source="DOID:0110110"}
 xref: UMLS:C2748552 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:412580"}
 is_a: MONDO:0006664 {source="DC-OMIM:612794", source="DOID:0110110", source="MESH:C567561", source="MONDO:Redundant", source="OMIM:612794"} ! atrial septal defect
+is_a: MONDO:1060355 {source="https://clinicalgenome.org/affiliation/40104/", source="https://clinicalgenome.org/affiliation/40130/"} ! ACTC1-related cardiomyopathy and congenital heart disease
 intersection_of: MONDO:0006664 ! atrial septal defect
 intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/143 ! ACTC1
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/143 {source="OMIM:612794"} ! ACTC1
 property_value: curated_content_resource "https://www.malacards.org/card/atrial_septal_defect_5" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10904" xsd:anyURI
 
 [Term]
 id: MONDO:0013012
@@ -326195,12 +326190,9 @@ subset: nord_rare {source="MONDO:NORD"}
 subset: omim {source="OMIM:613243"}
 subset: otar {source="MONDO:OTAR"}
 subset: rare
-synonym: "cardiomyopathy, familial hypertrophic, 13" RELATED []
-synonym: "cardiomyopathy, familial hypertrophic, type 13" EXACT []
-synonym: "cardiomyopathy, hypertrophic, 13" EXACT []
+synonym: "cardiomyopathy, familial hypertrophic, 13" EXACT [OMIM:613243]
 synonym: "CMH13" EXACT ABBREVIATION [DOID:0110319, OMIM:613243]
 synonym: "hypertrophic cardiomyopathy caused by mutation in TNNC1" EXACT [MONDO:design_pattern]
-synonym: "hypertrophic cardiomyopathy type 13" EXACT []
 synonym: "TNNC1 hypertrophic cardiomyopathy" EXACT [MONDO:design_pattern, MONDO:patterns/disease_series_by_gene]
 xref: DOID:0110319 {source="MONDO:equivalentTo"}
 xref: GARD:0024906 {source="MONDO:GARD"}
@@ -326210,10 +326202,12 @@ xref: OMIM:613243 {source="MONDO:equivalentTo", source="DOID:0110319"}
 xref: UMLS:C2750472 {source="MONDO:equivalentTo", source="MEDGEN:442487", source="MONDO:MEDGEN"}
 is_a: MONDO:0005045 {source="DC-OMIM:613243", source="DOID:0110319", source="MESH:C567686/inferred", source="MONDO:Redundant", source="OMIM:613243"} ! hypertrophic cardiomyopathy
 is_a: MONDO:0024573 {source="DOID:0110319", source="MESH:C567686", source="MONDO:OMIM", source="OMIM:613243"} ! familial hypertrophic cardiomyopathy
+is_a: MONDO:1060356 {source="https://clinicalgenome.org/affiliation/40104/"} ! TNNC1-related cardiomyopathy
 intersection_of: MONDO:0005045 ! hypertrophic cardiomyopathy
 intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/11943 ! TNNC1
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/11943 {source="OMIM:613243"} ! TNNC1
 property_value: curated_content_resource "https://www.malacards.org/card/cardiomyopathy_familial_hypertrophic_13" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10904" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/4521" xsd:anyURI
 
 [Term]
@@ -326628,10 +326622,8 @@ subset: gard_rare {source="GARD:0015643", source="MONDO:GARD"}
 subset: nord_rare {source="MONDO:NORD"}
 subset: omim {source="OMIM:613286"}
 subset: rare
-synonym: "cardiomyopathy, dilated, 1FF" RELATED []
-synonym: "cardiomyopathy, dilated, type 1Ff" EXACT []
+synonym: "cardiomyopathy, dilated, 1FF" EXACT [OMIM:613286]
 synonym: "CMD1FF" EXACT ABBREVIATION [DOID:0110459, OMIM:613286]
-synonym: "dilated cardiomyopathy type 1FF" EXACT []
 xref: DOID:0110459 {source="MONDO:equivalentTo"}
 xref: GARD:0015643 {source="MONDO:GARD"}
 xref: MEDGEN:412876 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
@@ -326640,8 +326632,10 @@ xref: OMIM:613286 {source="DOID:0110459", source="MONDO:equivalentTo"}
 xref: UMLS:C2750091 {source="MEDGEN:412876", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 is_a: MONDO:0016333 {source="MONDO:Redundant", source="OMIM:613286"} ! familial dilated cardiomyopathy
 is_a: MONDO:0700335 {source="OMIM:613286", source="Orphanet:154/btnt"} ! familial isolated dilated cardiomyopathy
+is_a: MONDO:1060353 {source="https://clinicalgenome.org/affiliation/40104/"} ! TNNI3-related cardiomyopathy
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/11947 {source="OMIM:613286"} ! TNNI3
 property_value: curated_content_resource "https://www.malacards.org/card/cardiomyopathy_dilated_1ff" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10904" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/7693" xsd:anyURI
 
 [Term]
@@ -327992,10 +327986,8 @@ subset: nord_rare {source="MONDO:NORD"}
 subset: omim {source="OMIM:613424"}
 subset: rare
 synonym: "ACTC1 familial isolated dilated cardiomyopathy" EXACT [MONDO:design_pattern, MONDO:patterns/disease_series_by_gene]
-synonym: "cardiomyopathy, dilated, 1R" RELATED []
-synonym: "cardiomyopathy, dilated, type 1R" EXACT []
+synonym: "cardiomyopathy, dilated, 1R" EXACT [OMIM:613424]
 synonym: "CMD1R" EXACT ABBREVIATION [DOID:0110456, OMIM:613424]
-synonym: "dilated cardiomyopathy type 1R" EXACT []
 synonym: "familial isolated dilated cardiomyopathy caused by mutation in ACTC1" EXACT [MONDO:design_pattern]
 xref: DOID:0110456 {source="MONDO:equivalentTo"}
 xref: GARD:0015661 {source="MONDO:GARD"}
@@ -328005,9 +327997,11 @@ xref: UMLS:C3150681 {source="MEDGEN:462031", source="MONDO:equivalentTo", source
 is_a: MONDO:0016333 {source="OMIM:613424"} ! familial dilated cardiomyopathy
 is_a: MONDO:0018901 {source="DC-OMIM:613424", source="OMIM:613424"} ! left ventricular noncompaction
 is_a: MONDO:0700335 {source="OMIM:613424", source="Orphanet:154/btnt"} ! familial isolated dilated cardiomyopathy
+is_a: MONDO:1060355 {source="https://clinicalgenome.org/affiliation/40104/", source="https://clinicalgenome.org/affiliation/40130/"} ! ACTC1-related cardiomyopathy and congenital heart disease
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/143 {source="OMIM:613424"} ! ACTC1
 property_value: curated_content_resource "https://www.malacards.org/card/cardiomyopathy_dilated_1r" xsd:anyURI {source="MONDO:MalaCards"}
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10711" xsd:anyURI
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10904" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/7693" xsd:anyURI
 
 [Term]
@@ -328019,11 +328013,9 @@ subset: gard_rare {source="GARD:0012832", source="MONDO:GARD"}
 subset: nord_rare {source="MONDO:NORD"}
 subset: omim {source="OMIM:613426"}
 subset: rare
-synonym: "cardiomyopathy, dilated, 1S" RELATED [GARD:0012832]
-synonym: "cardiomyopathy, dilated, type 1S" EXACT []
+synonym: "cardiomyopathy, dilated, 1S" EXACT [GARD:0012832, OMIM:613426]
 synonym: "CMD1S" EXACT ABBREVIATION [DOID:0110454, OMIM:613426]
-synonym: "dilated cardiomyopathy type 1S" EXACT []
-synonym: "dilated cardiomyopathy-1S" RELATED [GARD:0012832]
+synonym: "dilated cardiomyopathy-1S" EXACT [GARD:0012832]
 synonym: "familial isolated dilated cardiomyopathy caused by mutation in MYH7" EXACT [MONDO:design_pattern]
 synonym: "left ventricular noncompaction 5" RELATED [GARD:0012832]
 synonym: "MYH7 familial isolated dilated cardiomyopathy" EXACT [MONDO:design_pattern, MONDO:patterns/disease_series_by_gene]
@@ -328036,8 +328028,10 @@ xref: UMLS:C1834481 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source=
 is_a: MONDO:0016333 {source="OMIM:613426"} ! familial dilated cardiomyopathy
 is_a: MONDO:0018901 {source="DC-OMIM:613426", source="OMIM:613426"} ! left ventricular noncompaction
 is_a: MONDO:0700335 {source="OMIM:613426", source="Orphanet:154/btnt"} ! familial isolated dilated cardiomyopathy
+is_a: MONDO:1060351 {source="https://clinicalgenome.org/affiliation/40104/"} ! MYH7-related cardiomyopathy
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/7577 {source="OMIM:613426"} ! MYH7
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10711" xsd:anyURI
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10904" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/7693" xsd:anyURI
 property_value: seeAlso "https://rarediseases.info.nih.gov/diseases/12832/dilated-cardiomyopathy-1s" xsd:anyURI {source="GARD:0012832"}
 
@@ -331138,13 +331132,10 @@ subset: gard_rare {source="GARD:0024916", source="MONDO:GARD"}
 subset: nord_rare {source="MONDO:NORD"}
 subset: omim {source="OMIM:613690"}
 subset: rare
-synonym: "cardiomyopathy, familial hypertrophic, 7" RELATED []
-synonym: "cardiomyopathy, familial hypertrophic, type 7" EXACT []
-synonym: "cardiomyopathy, hypertrophic, 7" EXACT []
+synonym: "cardiomyopathy, familial hypertrophic, 7" EXACT [OMIM:613690]
 synonym: "CMH7" EXACT ABBREVIATION [DOID:0110313, OMIM:613690]
 synonym: "hypertrophic cardiomyopathy 7" EXACT [DOID:0110313] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
 synonym: "hypertrophic cardiomyopathy caused by mutation in TNNI3" EXACT [MONDO:design_pattern]
-synonym: "hypertrophic cardiomyopathy type 7" EXACT []
 synonym: "TNNI3 hypertrophic cardiomyopathy" EXACT [MONDO:design_pattern, MONDO:patterns/disease_series_by_gene]
 xref: DOID:0110313 {source="MONDO:equivalentTo"}
 xref: GARD:0024916 {source="MONDO:GARD"}
@@ -331153,10 +331144,12 @@ xref: OMIM:613690 {source="DOID:0110313", source="MONDO:equivalentTo"}
 xref: UMLS:C1860752 {source="MEDGEN:348695", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 is_a: MONDO:0005045 {source="DC-OMIM:613690", source="DOID:0110313", source="MONDO:Redundant", source="OMIM:613690", source="OMIM:613690/inferred"} ! hypertrophic cardiomyopathy
 is_a: MONDO:0024573 {source="DOID:0110313", source="MONDO:OMIM", source="OMIM:613690"} ! familial hypertrophic cardiomyopathy
+is_a: MONDO:1060353 {source="https://clinicalgenome.org/affiliation/40104/"} ! TNNI3-related cardiomyopathy
 intersection_of: MONDO:0005045 ! hypertrophic cardiomyopathy
 intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/11947 ! TNNI3
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/11947 {source="OMIM:613690"} ! TNNI3
 property_value: curated_content_resource "https://www.malacards.org/card/cardiomyopathy_familial_hypertrophic_7" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10904" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/4521" xsd:anyURI
 
 [Term]
@@ -334077,12 +334070,9 @@ subset: gard_rare {source="GARD:0024930", source="MONDO:GARD"}
 subset: nord_rare {source="MONDO:NORD"}
 subset: omim {source="OMIM:613874"}
 subset: rare
-synonym: "cardiomyopathy, familial hypertrophic, 18" RELATED []
-synonym: "cardiomyopathy, familial hypertrophic, type 18" EXACT []
-synonym: "cardiomyopathy, hypertrophic, 18" EXACT []
+synonym: "cardiomyopathy, familial hypertrophic, 18" EXACT [OMIM:613874]
 synonym: "CMH18" EXACT ABBREVIATION [DOID:0110324, OMIM:613874]
 synonym: "hypertrophic cardiomyopathy caused by mutation in PLN" EXACT [MONDO:design_pattern]
-synonym: "hypertrophic cardiomyopathy type 18" EXACT []
 synonym: "PLN hypertrophic cardiomyopathy" EXACT [MONDO:design_pattern, MONDO:patterns/disease_series_by_gene]
 xref: DOID:0110324 {source="MONDO:equivalentTo"}
 xref: GARD:0024930 {source="MONDO:GARD"}
@@ -334091,10 +334081,12 @@ xref: OMIM:613874 {source="DOID:0110324", source="MONDO:equivalentTo"}
 xref: UMLS:C3151265 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:462615"}
 is_a: MONDO:0005045 {source="DC-OMIM:613874", source="DOID:0110324", source="MONDO:Redundant", source="OMIM:613874"} ! hypertrophic cardiomyopathy
 is_a: MONDO:0024573 {source="DOID:0110324", source="MONDO:OMIM", source="OMIM:613874"} ! familial hypertrophic cardiomyopathy
+is_a: MONDO:1060357 {source="https://clinicalgenome.org/affiliation/40104/"} ! PLN-related arrhythmogenic cardiomyopathy
 intersection_of: MONDO:0005045 ! hypertrophic cardiomyopathy
 intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/9080 ! PLN
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/9080 {source="OMIM:613874"} ! PLN
 property_value: curated_content_resource "https://www.malacards.org/card/cardiomyopathy_familial_hypertrophic_18" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10904" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/4521" xsd:anyURI
 
 [Term]
@@ -352810,8 +352802,7 @@ subset: omim {source="OMIM:615396"}
 subset: rare
 synonym: "left ventricular noncompaction 10" EXACT [OMIM:615396]
 synonym: "left ventricular noncompaction caused by mutation in MYBPC3" EXACT [MONDO:design_pattern]
-synonym: "left ventricular noncompaction type 10" EXACT []
-synonym: "LVNC10" RELATED ABBREVIATION []
+synonym: "LVNC10" EXACT ABBREVIATION [OMIM:615396]
 synonym: "MYBPC3 left ventricular noncompaction" EXACT [MONDO:design_pattern, MONDO:patterns/disease_series_by_gene]
 xref: GARD:0015956 {source="MONDO:GARD"}
 xref: MEDGEN:811617 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
@@ -352820,11 +352811,13 @@ xref: UMLS:C3715165 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source=
 is_a: MONDO:0016333 {source="OMIM:615396"} ! familial dilated cardiomyopathy
 is_a: MONDO:0018901 {source="DC-OMIM:615396", source="MONDO:Redundant", source="OMIM:615396"} ! left ventricular noncompaction
 is_a: MONDO:0700335 {source="OMIM:615396", source="Orphanet:154/btnt"} ! familial isolated dilated cardiomyopathy
+is_a: MONDO:1060352 {source="https://clinicalgenome.org/affiliation/40104/"} ! MYBPC3-related cardiomyopathy
 intersection_of: MONDO:0018901 ! left ventricular noncompaction
 intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/7551 ! MYBPC3
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/7551 {source="OMIM:615396"} ! MYBPC3
 property_value: curated_content_resource "https://www.malacards.org/card/left_ventricular_noncompaction_10" xsd:anyURI {source="MONDO:MalaCards"}
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10711" xsd:anyURI
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10904" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/7693" xsd:anyURI
 
 [Term]
@@ -598231,12 +598224,14 @@ id: MONDO:0800346
 name: left ventricular noncompaction 9
 subset: gard_rare {source="GARD:0026511", source="MONDO:GARD"}
 subset: rare
-synonym: "LVNC9" EXACT []
+synonym: "LVNC9" EXACT ABBREVIATION [OMIM:611878]
 xref: GARD:0026511 {source="MONDO:GARD"}
 xref: MEDGEN:814475 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: OMIM:611878 {source="MONDO:includedEntryInOMIM"}
 xref: UMLS:C3808145 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:814475"}
 is_a: MONDO:0018901 {source="https://orcid.org/0000-0001-5208-3432"} ! left ventricular noncompaction
+is_a: MONDO:1060354 {source="https://clinicalgenome.org/affiliation/40104/"} ! TPM1-related cardiomyopathy
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10904" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/5507" xsd:anyURI
 
 [Term]
@@ -598283,12 +598278,14 @@ id: MONDO:0800350
 name: left ventricular noncompaction 4
 subset: gard_rare {source="GARD:0026515", source="MONDO:GARD"}
 subset: rare
-synonym: "LVNC4" EXACT []
+synonym: "LVNC4" EXACT ABBREVIATION [OMIM:613424]
 xref: GARD:0026515 {source="MONDO:GARD"}
 xref: MEDGEN:462032 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: OMIM:613424 {source="MONDO:includedEntryInOMIM"}
 xref: UMLS:C3150682 {source="MEDGEN:462032", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 is_a: MONDO:0018901 {source="https://orcid.org/0000-0001-5208-3432"} ! left ventricular noncompaction
+is_a: MONDO:1060355 {source="https://clinicalgenome.org/affiliation/40104/", source="https://clinicalgenome.org/affiliation/40130/"} ! ACTC1-related cardiomyopathy and congenital heart disease
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10904" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/5507" xsd:anyURI
 
 [Term]
@@ -598296,12 +598293,14 @@ id: MONDO:0800351
 name: left ventricular noncompaction 5
 subset: gard_rare {source="GARD:0026516", source="MONDO:GARD"}
 subset: rare
-synonym: "LVNC5" EXACT ABBREVIATION []
+synonym: "LVNC5" EXACT ABBREVIATION [OMIM:613426]
 xref: GARD:0026516 {source="MONDO:GARD"}
 xref: MEDGEN:462040 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: OMIM:613426 {source="MONDO:includedEntryInOMIM"}
 xref: UMLS:C3150690 {source="MEDGEN:462040", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 is_a: MONDO:0018901 {source="https://orcid.org/0000-0001-5208-3432"} ! left ventricular noncompaction
+is_a: MONDO:1060351 {source="https://clinicalgenome.org/affiliation/40104/"} ! MYH7-related cardiomyopathy
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10904" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/5507" xsd:anyURI
 
 [Term]
@@ -598488,15 +598487,17 @@ subset: doid {source="DOID:0081158"}
 subset: gard_rare {source="GARD:0026527", source="MONDO:GARD"}
 subset: nord_rare {source="MONDO:NORD"}
 subset: rare
-synonym: "CMD1MM" EXACT ABBREVIATION []
+synonym: "CMD1MM" EXACT ABBREVIATION [OMIM:615396]
 xref: DOID:0081158 {source="MONDO:equivalentTo"}
 xref: GARD:0026527 {source="MONDO:GARD"}
 xref: MEDGEN:815676 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: OMIM:615396 {source="MONDO:includedEntryInOMIM"}
 xref: UMLS:C3809346 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:815676"}
 is_a: MONDO:0016333 {source="OMIM:615396", source="https://orcid.org/0000-0001-5208-3432"} ! familial dilated cardiomyopathy
+is_a: MONDO:1060352 {source="https://clinicalgenome.org/affiliation/40104/"} ! MYBPC3-related cardiomyopathy
 property_value: curated_content_resource "https://www.malacards.org/card/dilated_cardiomyopathy_1mm" xsd:anyURI {source="MONDO:MalaCards"}
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10445" xsd:anyURI
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10904" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/5507" xsd:anyURI
 
 [Term]
@@ -621629,11 +621630,13 @@ id: MONDO:1010193
 name: TNNT2-related cardiomyopathy
 def: "A genetically heterogeneous cardiac disorder caused by pathogenic variants in the TNNT2 gene and inherited in an autosomal dominant manner. Affected individuals present with a spectrum of cardiomyopathy phenotypes, including dilated cardiomyopathy (DCM), hypertrophic cardiomyopathy (HCM), restrictive cardiomyopathy (RCM), and left ventricular noncompaction (LVNC). Clinical features may include heart failure, ventricular arrhythmias, and sudden cardiac death. Overlapping or mixed cardiomyopathy phenotypes, as well as variable expressivity within families, have also been reported." [https://www.clinicalgenome.org/affiliation/40104/, PMID:11106718, PMID:11684629, PMID:15542288, PMID:16651346, PMID:18506004, PMID:20031601, PMID:20083571, PMID:20978592, PMID:32098556, PMID:35514357, PMID:37180798]
 synonym: "TNNT2-related cardiomyopathy" EXACT [https://www.clinicalgenome.org/affiliation/40104/] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
+is_a: MONDO:0005217 {source="https://www.clinicalgenome.org/affiliation/40104/"} ! familial cardiomyopathy
 is_a: MONDO:0100547 {source="https://www.clinicalgenome.org/affiliation/40104/"} ! cardiogenetic disease
 intersection_of: MONDO:0100547 ! cardiogenetic disease
 intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/11949 ! TNNT2
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/11949 {source="https://www.clinicalgenome.org/affiliation/40104/"} ! TNNT2
 property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-5002-8648
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10904" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/9878" xsd:anyURI
 
 [Term]
@@ -703322,6 +703325,110 @@ is_a: MONDO:0001586 {source="PMID:20301341", source="https://orcid.org/0000-0001
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/5391 {source="PMID:20301341", source="https://orcid.org/0000-0001-5705-7831"} ! IDUA
 property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-7638-4659
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10863" xsd:anyURI
+
+[Term]
+id: MONDO:1060351
+name: MYH7-related cardiomyopathy
+def: "Any familial cardiomyopathy in which the cause of the disease is a variation in the MYH7 gene, whose protein product forms part of the cardiac sarcomere. Inheritance is autosomal dominant. Phenotypes of this disease present as hypertrophic cardiomyopathy, dilated cardiomyopathy, or left ventricular non-compaction. A subset of individuals with HCM may develop systolic dysfunction and ventricular dilation during disease progression. Age-of-onset and disease severity are variable, ranging from childhood to adulthood, with substantial intrafamilial and interfamilial variability." [https://clinicalgenome.org/affiliation/40104/]
+synonym: "MYH7-related cardiomyopathy" EXACT [https://clinicalgenome.org/affiliation/40104/] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
+is_a: MONDO:0005217 {source="https://clinicalgenome.org/affiliation/40104/"} ! familial cardiomyopathy
+relationship: has_characteristic HP:0000006 {source="https://clinicalgenome.org/affiliation/40104/"} ! Autosomal dominant inheritance
+relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/7577 {source="https://clinicalgenome.org/affiliation/40104/"} ! MYH7
+property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-7638-4659
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10904" xsd:anyURI
+
+[Term]
+id: MONDO:1060352
+name: MYBPC3-related cardiomyopathy
+def: "Any familial cardiomyopathy in which the cause of the disease is a variation in the MYBPC3 gene, whose protein product forms part of the cardiac sarcomere. Inheritance is semidominant, with either mono- or biallelic variation. Phenotypes of this disease present as hypertrophic cardiomyopathy, dilated cardiomyopathy, or left ventricular non-compaction. A subset of individuals with HCM may develop systolic dysfunction and ventricular dilation during disease progression. Age-of-onset and disease severity are variable, ranging from childhood to adulthood, with substantial intrafamilial and interfamilial variability." [https://clinicalgenome.org/affiliation/40104/]
+synonym: "MYBPC3-related cardiomyopathy" EXACT [https://clinicalgenome.org/affiliation/40104/] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
+is_a: MONDO:0005217 {source="https://clinicalgenome.org/affiliation/40104/"} ! familial cardiomyopathy
+intersection_of: MONDO:0005217 ! familial cardiomyopathy
+intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/7551 ! MYBPC3
+relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/7551 {source="https://clinicalgenome.org/affiliation/40104/"} ! MYBPC3
+property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-7638-4659
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10904" xsd:anyURI
+
+[Term]
+id: MONDO:1060353
+name: TNNI3-related cardiomyopathy
+def: "Any familial cardiomyopathy in which the cause of the disease is a variation in the TNNI3 gene, whose protein product forms part of the cardiac sarcomere. Inheritance is autosomal dominant. Phenotypes of this disease present as hypertrophic cardiomyopathy, restrictive cardiomyopathy, or dilated cardiomyopathy. A subset of individuals with HCM may develop systolic dysfunction and ventricular dilation during disease progression. Age-of-onset and disease severity are variable, ranging from childhood to adulthood, with substantial intrafamilial and interfamilial variability." [https://clinicalgenome.org/affiliation/40104/]
+synonym: "TNNI3-related cardiomyopathy" EXACT [https://clinicalgenome.org/affiliation/40104/] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
+is_a: MONDO:0005217 {source="https://clinicalgenome.org/affiliation/40104/"} ! familial cardiomyopathy
+intersection_of: MONDO:0005217 ! familial cardiomyopathy
+intersection_of: has_characteristic HP:0000006 ! Autosomal dominant inheritance
+intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/11947 ! TNNI3
+relationship: has_characteristic HP:0000006 {source="https://clinicalgenome.org/affiliation/40104/"} ! Autosomal dominant inheritance
+relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/11947 {source="https://clinicalgenome.org/affiliation/40104/"} ! TNNI3
+property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-7638-4659
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10904" xsd:anyURI
+
+[Term]
+id: MONDO:1060354
+name: TPM1-related cardiomyopathy
+def: "Any familial cardiomyopathy in which the cause of the disease is a variation in the TPM1 gene, whose protein product forms part of the cardiac sarcomere. Inheritance is autosomal dominant. Phenotypes of this disease present as hypertrophic cardiomyopathy, dilated cardiomyopathy, or left ventricular non-compaction. A subset of individuals with HCM may develop systolic dysfunction and ventricular dilation during disease progression. Age-of-onset and disease severity are variable, ranging from childhood to adulthood, with substantial intrafamilial and interfamilial variability." [https://clinicalgenome.org/affiliation/40104/]
+synonym: "TPM1-related cardiomyopathy" EXACT [https://clinicalgenome.org/affiliation/40104/] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
+is_a: MONDO:0005217 {source="https://clinicalgenome.org/affiliation/40104/"} ! familial cardiomyopathy
+intersection_of: MONDO:0005217 ! familial cardiomyopathy
+intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/12010 ! TPM1
+relationship: has_characteristic HP:0000006 {source="https://clinicalgenome.org/affiliation/40104/"} ! Autosomal dominant inheritance
+relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/12010 {source="https://clinicalgenome.org/affiliation/40104/"} ! TPM1
+property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-7638-4659
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10904" xsd:anyURI
+
+[Term]
+id: MONDO:1060355
+name: ACTC1-related cardiomyopathy and congenital heart disease
+def: "Any cardiogenetic disease in which the cause of the disease is a variation in the ACTC1 gene, whose protein product forms part of the cardiac sarcomere. Inheritance is autosomal dominant. Phenotypes of this disease present as hypertrophic cardiomyopathy or dilated cardiomyopathy. Observations of left ventricular noncompaction (LVNC) are also observed. A subset of individuals with HCM may develop systolic dysfunction and ventricular dilation during disease progression. Age-of-onset and disease severity are variable, ranging from childhood to adulthood, with substantial intrafamilial and interfamilial variability." [https://clinicalgenome.org/affiliation/40104/, https://clinicalgenome.org/affiliation/40130/]
+synonym: "ACTC1-related cardiovascular disease with variable cardiomyopathy, congenital heart disease, and syndromic features" EXACT [https://clinicalgenome.org/affiliation/40104/, https://clinicalgenome.org/affiliation/40130/] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
+is_a: MONDO:0100547 {source="https://clinicalgenome.org/affiliation/40104/", source="https://clinicalgenome.org/affiliation/40130/"} ! cardiogenetic disease
+intersection_of: MONDO:0100547 ! cardiogenetic disease
+intersection_of: has_characteristic HP:0000006 ! Autosomal dominant inheritance
+intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/143 ! ACTC1
+relationship: has_characteristic HP:0000006 {source="https://clinicalgenome.org/affiliation/40104/", source="https://clinicalgenome.org/affiliation/40130/"} ! Autosomal dominant inheritance
+relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/143 {source="https://clinicalgenome.org/affiliation/40104/", source="https://clinicalgenome.org/affiliation/40130/"} ! ACTC1
+property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-7638-4659
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10904" xsd:anyURI
+
+[Term]
+id: MONDO:1060356
+name: TNNC1-related cardiomyopathy
+def: "Any familial cardiomyopathy in which the cause of the disease is a variation in the TNNC1 gene, whose protein product forms part of the cardiac sarcomere. Inheritance is autosomal dominant. Phenotypes of this disease present as hypertrophic cardiomyopathy or dilated cardiomyopathy. Often times, if left untreated, the hypertrophic form progresses to dilatation. Intrafamilial and interfamilial variability is observed for severity and age of onset, however the condition is generally considered to have an adult onset." [https://clinicalgenome.org/affiliation/40104/]
+synonym: "TNNC1-related cardiomyopathy" EXACT [https://clinicalgenome.org/affiliation/40104/] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
+is_a: MONDO:0005217 {source="https://clinicalgenome.org/affiliation/40104/"} ! familial cardiomyopathy
+intersection_of: MONDO:0005217 ! familial cardiomyopathy
+intersection_of: has_characteristic HP:0000006 ! Autosomal dominant inheritance
+intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/11943 ! TNNC1
+relationship: has_characteristic HP:0000006 {source="https://clinicalgenome.org/affiliation/40104/"} ! Autosomal dominant inheritance
+relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/11943 {source="https://clinicalgenome.org/affiliation/40104/"} ! TNNC1
+property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-7638-4659
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10904" xsd:anyURI
+
+[Term]
+id: MONDO:1060357
+name: PLN-related arrhythmogenic cardiomyopathy
+def: "Any familial cardiomyopathy in which the cause of the disease is a variation in the PLN gene. Inheritance is autosomal dominant. It is a cardiomyopathy and cardiac arrhythmia disorder. The disease entity is characterized by dilated cardiomyopathy with or without fibrofatty replacement and fibrosis and arrhythmia. The age of onset is variable though a majority of cases are reported to first develop features of disease in adulthood." [https://clinicalgenome.org/affiliation/40104/]
+synonym: "PLN-related arrhythmogenic cardiomyopathy" EXACT [https://clinicalgenome.org/affiliation/40104/] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
+is_a: MONDO:0005217 {source="https://clinicalgenome.org/affiliation/40104/"} ! familial cardiomyopathy
+intersection_of: MONDO:0005217 ! familial cardiomyopathy
+intersection_of: has_characteristic HP:0000006 ! Autosomal dominant inheritance
+intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/9080 ! PLN
+relationship: has_characteristic HP:0000006 {source="https://clinicalgenome.org/affiliation/40104/"} ! Autosomal dominant inheritance
+relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/9080 {source="https://clinicalgenome.org/affiliation/40104/"} ! PLN
+property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-7638-4659
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10904" xsd:anyURI
+
+[Term]
+id: MONDO:1060358
+name: left ventricular noncompaction 6
+def: "Any left ventricular noncompaction in which the cause of the disease is a variation in the TNNT2 gene." [OMIM:601494]
+synonym: "LVNC6" EXACT ABBREVIATION [OMIM:601494]
+xref: OMIM:601494 {source="MONDO:includedEntryInOMIM"}
+is_a: MONDO:0018901 {source="OMIM:601494"} ! left ventricular noncompaction
+is_a: MONDO:1010193 {source="https://www.clinicalgenome.org/affiliation/40104/"} ! TNNT2-related cardiomyopathy
+relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/11949 {source="OMIM:601494"} ! TNNT2
+property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-7638-4659
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10904" xsd:anyURI
 
 [Term]
 id: MONDO:1061000
