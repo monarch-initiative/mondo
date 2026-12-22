@@ -185256,7 +185256,7 @@ property_value: curated_content_resource "https://www.malacards.org/card/paramol
 [Term]
 id: MONDO:0008195
 name: paramyotonia congenita of Von Eulenburg
-def: "Paramyotonia congenita of Von Eulenburg is characterized by exercise- or cold-induced myotonia and muscle weakness. Prevalence is unknown. The syndrome is nonprogressive and is transmitted as an autosomal dominant trait. It is caused by mutations in the gene encoding the alpha subunit of the type IV voltage-gated sodium channel (SCN4A; 17q23.3)." [Orphanet:684]
+def: "A rare genetic skeletal muscle ion channel disorder, part of the non-dystrophic myotonias, characterized by exercise and/or cold-exacerbated myotonia." [Orphanet:684]
 subset: doid {source="DOID:0111538"}
 subset: doid_rare {source="DOID:0111538"}
 subset: gard_rare {source="GARD:0007325", source="MONDO:GARD"}
@@ -185290,8 +185290,10 @@ xref: SCTID:41574007 {source="MONDO:equivalentTo"}
 xref: UMLS:C0221055 {source="MEDGEN:113142", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 is_a: MONDO:0016120 {source="Orphanet:684"} ! myotonic syndrome
 is_a: MONDO:0019119 {source="Orphanet:684"} ! muscular channelopathy
+is_a: MONDO:0054869 {source="PMID:37489215"} ! nondystrophic myotonia
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/10591 {source="OMIM:168300"} ! SCN4A
 property_value: curated_content_resource "https://www.malacards.org/card/paramyotonia_congenita" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10947" xsd:anyURI
 
 [Term]
 id: MONDO:0008196
@@ -229140,9 +229142,11 @@ xref: NCIT:C84912 {source="MONDO:equivalentTo", source="DOID:2106"}
 xref: Orphanet:614 {source="MONDO:equivalentTo", source="DOID:2106"}
 xref: SCTID:726051002 {source="MONDO:equivalentTo"}
 is_a: MONDO:0019119 {source="Orphanet:614"} ! muscular channelopathy
+is_a: MONDO:0054869 {source="PMID:37489215"} ! nondystrophic myotonia
 relationship: excluded_subClassOf MONDO:0016121 {source="Orphanet:614", source="https://orcid.org/0000-0001-5208-3432"} ! obsolete congenital myotonia
 relationship: excluded_subClassOf MONDO:0019952 {source="DC-OMIM:255300", source="https://orcid.org/0000-0001-5208-3432"} ! congenital myopathy
 property_value: curated_content_resource "https://www.malacards.org/card/batten_turner_congenital_myopathy" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10947" xsd:anyURI
 
 [Term]
 id: MONDO:0009711
@@ -463860,8 +463864,10 @@ xref: SCTID:702355008 {source="MONDO:equivalentTo"}
 xref: UMLS:C2931826 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:444151"}
 is_a: MONDO:0016120 {source="Orphanet:612"} ! myotonic syndrome
 is_a: MONDO:0019119 {source="Orphanet:612"} ! muscular channelopathy
+is_a: MONDO:0054869 {source="PMID:37489215"} ! nondystrophic myotonia
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/10591 {source="OMIM:608390"} ! SCN4A
 property_value: curated_content_resource "https://www.malacards.org/card/myotonia_potassium_aggravated" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10947" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/4521" xsd:anyURI
 
 [Term]
