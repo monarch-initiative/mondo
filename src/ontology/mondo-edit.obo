@@ -590221,7 +590221,7 @@ property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/
 [Term]
 id: MONDO:0600023
 name: idiopathic inflammatory myopathy
-def: "Idiopathic form of inflammatory myopathy." [MONDO:patterns/idiopathic]
+def: "The idiopathic inflammatory myopathies (IIM) are a group of myopathies characterized by muscle inflammation that are associated with motor weakness of varying severity." [PMID:30208379]
 subset: gard_rare {source="GARD:0026301", source="MONDO:GARD"}
 subset: ncit {source="NCIT:C116796"}
 subset: otar {source="MONDO:OTAR"}
@@ -590232,7 +590232,8 @@ xref: MEDGEN:148290 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: NCIT:C116796 {source="MONDO:equivalentTo"}
 xref: SCTID:702380008 {source="MONDO:equivalentTo"}
 xref: UMLS:C0751356 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:148290"}
-is_a: MONDO:0021167 ! myositis disease
+is_a: MONDO:0005336 {source="NCIT:C116796", source="PMID:32965961", source="https://orcid.org/0000-0001-5208-3432"} ! myopathy
+is_a: MONDO:0021167 {source="SCTID:702380008"} ! myositis disease
 property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0002-5460-8025
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/3143" xsd:anyURI
 
