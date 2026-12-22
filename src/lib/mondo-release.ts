@@ -2,7 +2,8 @@
 // Mondo has (using the same rules as Mondo's own COUNT-*.sparql statistics queries), how many cross-references (xrefs) Mondo
 // has to each outside resource, how many of those are exact mappings (source="MONDO:equivalentTo"),
 // and how many links it has to each linkout website.
-// If a file can't be fetched, these return null and the pages leave the numbers out.
+// If a file can't be fetched, the build fails in CI. Locally these return null and the pages leave the numbers out.
+import { unavailable } from "./unavailable";
 
 const RELEASE = "https://github.com/monarch-initiative/mondo/releases/latest/download";
 
@@ -15,10 +16,6 @@ const read = (file: string) =>
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return res.text();
   });
-const warn = (file: string) => (err: Error) => {
-  console.warn(`[release] Couldn't read ${file} (${err.message}).`);
-  return null;
-};
 
 // The top terms: "disease", "human disease" and "non-human animal disease".
 const DISEASE = "MONDO:0000001";
@@ -69,7 +66,7 @@ export function releaseCounts(): Promise<ReleaseCounts | null> {
       const rareLists = [...all].map((id) => subsets[id].filter((s) => /(^|_)rare$/.test(s))).filter((s) => s.length);
       return { release: /^data-version: mondo\/releases\/(\d{4}-\d{2}-\d{2})/m.exec(obo)?.[1], diseases, rareLists, xrefs, links };
     })
-    .catch(warn("mondo-base.obo"));
+    .catch(unavailable("mondo-base.obo"));
   return counts;
 }
 
@@ -86,6 +83,6 @@ export function sourceVersions(): Promise<Record<string, string> | null> {
     .then((tsv) => Object.fromEntries(
       tsv.trim().split("\n").slice(1).map((l) => l.split("\t")).map((c) => [c[0], (c[3] ?? "").replace(/"/g, "").trim()]),
     ))
-    .catch(warn("source-versions.tsv"));
+    .catch(unavailable("source-versions.tsv"));
   return versions;
 }

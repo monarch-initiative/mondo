@@ -14,9 +14,9 @@ export default defineConfig({
     "/pages/outreach-calls": "/pages/community-calls/",
     // Pages retired in the redesign.
     "/pages/editors": "/pages/contributors/",
-    "/pages/faq": "/",
+    "/pages/faq": "https://mondo.readthedocs.io/en/latest/editors-guide/faq/",
     "/pages/analysis": "/pages/rare-disease/",
-    "/pages/disease-naming": "/pages/publications/",
+    "/pages/disease-naming": "https://mondo.readthedocs.io/en/latest/editors-guide/f-entities/#disease-naming",
     "/pages/howToMakeAGoodTermRequest": "/pages/contributors/",
     "/pages/users": "/",
   },

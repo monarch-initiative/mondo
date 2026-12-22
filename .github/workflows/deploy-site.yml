@@ -2,25 +2,31 @@ name: Deploy Mondo website
 
 # Builds the Astro site on the gh-pages branch and publishes it with GitHub Pages.
 # Requires Settings > Pages > Source to be set to "GitHub Actions".
+# Pull requests against gh-pages are built, but not published.
 on:
   push:
     branches: [gh-pages]
+  pull_request:
+    branches: [gh-pages]
   workflow_dispatch:
+  # Called by rebuild-website.yaml on master, for new Mondo releases.
+  workflow_call:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: ${{ github.event_name == 'pull_request' && format('pages-pr-{0}', github.event.number) || 'pages' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          # When called from master, the default ref would be master.
+          ref: ${{ github.event_name == 'pull_request' && github.ref || 'gh-pages' }}
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -31,12 +37,17 @@ jobs:
           # Raises the GitHub API rate limit for reading the latest Mondo release date.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
         with:
           path: dist
 
   deploy:
     needs: build
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
