@@ -104,19 +104,35 @@ const year = new Date().getFullYear();
       toggle.addEventListener("click", () => {
         const open = header.classList.toggle("menu-open");
         toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
       });
+      const setOpen = (li: Element, open: boolean) => {
+        li.classList.toggle("open", open);
+        li.querySelector(":scope > button")?.setAttribute("aria-expanded", String(open));
+      };
+      const closeAll = () => header.querySelectorAll(".nav > li.open").forEach((li) => setOpen(li, false));
       header.querySelectorAll<HTMLButtonElement>(".nav > li > button").forEach((btn) => {
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
           const li = btn.parentElement!;
           const open = !li.classList.contains("open");
-          header.querySelectorAll(".nav > li.open").forEach((o) => { o.classList.remove("open"); o.querySelector("button")?.setAttribute("aria-expanded", "false"); });
-          li.classList.toggle("open", open);
-          btn.setAttribute("aria-expanded", String(open));
+          closeAll();
+          setOpen(li, open);
+        });
+        // Close the dropdown when keyboard focus moves on to something else.
+        btn.parentElement!.addEventListener("focusout", (e) => {
+          const next = e.relatedTarget as Node | null;
+          if (next && !btn.parentElement!.contains(next)) setOpen(btn.parentElement!, false);
         });
       });
-      document.addEventListener("click", () => header.querySelectorAll(".nav > li.open").forEach((o) => o.classList.remove("open")));
-      document.addEventListener("keydown", (e) => { if (e.key === "Escape") header.querySelectorAll(".nav > li.open").forEach((o) => o.classList.remove("open")); });
+      document.addEventListener("click", closeAll);
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        // If focus is inside the dropdown that's closing, move it back to its button.
+        const li = document.activeElement?.closest(".nav > li.open");
+        closeAll();
+        li?.querySelector<HTMLButtonElement>(":scope > button")?.focus();
+      });
     </script>
   </body>
 </html>

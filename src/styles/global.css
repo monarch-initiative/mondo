@@ -90,13 +90,11 @@ pre code { background: none; padding: 0; color: inherit; }
 }
 .dropdown::before { content: ""; position: absolute; top: -10px; left: 0; right: 0; height: 10px; }
 .nav li.open .dropdown,
-.nav li:hover .dropdown,
-.nav li:focus-within .dropdown { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+.nav li:hover .dropdown { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
 /* The last dropdown sits near the right edge, so anchor it right instead of centering it. */
 .nav > li:nth-last-child(2) .dropdown { left: auto; right: 0; transform: translateY(-4px); }
 .nav > li:nth-last-child(2).open .dropdown,
-.nav > li:nth-last-child(2):hover .dropdown,
-.nav > li:nth-last-child(2):focus-within .dropdown { transform: translateY(0); }
+.nav > li:nth-last-child(2):hover .dropdown { transform: translateY(0); }
 .dropdown a { display: block; color: var(--ink); padding: 10px 12px; border-radius: 8px; }
 .dropdown a:hover, .dropdown a[aria-current="page"] { background: var(--teal-wash); color: var(--teal-deep); }
 .dropdown .blurb { display: block; font-size: 0.8rem; font-weight: 400; color: var(--ink-muted); }
