@@ -165191,7 +165191,7 @@ xref: UMLS:C0751587 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source=
 is_a: MONDO:0002254 {source="NCIT:C84606"} ! syndromic disease
 is_a: MONDO:0005385 {source="https://orcid.org/0000-0001-5208-3432"} ! vascular disorder
 relationship: excluded_subClassOf MONDO:0015368 {source="MONDO:0020262-obsoleted", source="https://orcid.org/0000-0001-5208-3432"} ! obsolete neuro-ophthalmological disease
-relationship: excluded_subClassOf MONDO:0015547 {source="Orphanet:136", source="https://orcid.org/0000-0001-5208-3432"} ! hereditary dementia
+relationship: excluded_subClassOf MONDO:0015547 {source="Orphanet:136", source="https://orcid.org/0000-0001-5208-3432"} ! obsolete hereditary dementia
 relationship: excluded_subClassOf MONDO:0019046 {source="DOID:13945", source="https://orcid.org/0000-0001-5208-3432"} ! leukodystrophy
 relationship: has_characteristic MONDO:0021152 {source="OMIMPS:125310"} ! inherited
 
@@ -206185,7 +206185,7 @@ is_a: MONDO:0003996 {source="DOID:0060230", source="MESH:C536275"} ! basal gangl
 relationship: curated_content_resource basal_ganglia_calcification_idiopathic:1 {source="MONDO:MalaCards"}
 relationship: curated_content_resource https://www.malacards.org/card/basal_ganglia_calcification {source="MONDO:MalaCards"}
 relationship: disease_has_feature HP:0002135 ! Basal ganglia calcification
-relationship: excluded_subClassOf MONDO:0015547 {source="Orphanet:1980", source="https://orcid.org/0000-0001-5208-3432"} ! hereditary dementia
+relationship: excluded_subClassOf MONDO:0015547 {source="Orphanet:1980", source="https://orcid.org/0000-0001-5208-3432"} ! obsolete hereditary dementia
 relationship: has_characteristic MONDO:0021152 {source="OMIMPS:213600"} ! inherited
 property_value: curated_content_resource "https://www.malacards.org/card/basal_ganglia_calcification" xsd:anyURI {source="MONDO:MalaCards"}
 property_value: curated_content_resource "https://www.malacards.org/card/basal_ganglia_calcification_idiopathic_1" xsd:anyURI {source="MONDO:MalaCards"}
@@ -276366,7 +276366,6 @@ xref: Orphanet:2289 {source="MONDO:equivalentTo", source="OMIM:603472"}
 xref: SCTID:715437003 {source="MONDO:equivalentTo"}
 xref: UMLS:C1863843 {source="MEDGEN:355075", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 is_a: MONDO:0005395 ! movement disorder
-is_a: MONDO:0015547 ! hereditary dementia
 is_a: MONDO:0024237 {source="Orphanet:2289"} ! inherited neurodegenerative disorder
 relationship: disease_arises_from_feature MONDO:0005559 ! neurodegenerative disease
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/53924 {source="OMIM:603472"} ! NOTCH2NLC
@@ -337000,7 +336999,6 @@ xref: Orphanet:456318 {source="MONDO:equivalentTo", source="DOID:0070158"}
 xref: UMLS:C3279885 {source="MEDGEN:481515", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 is_a: MONDO:0003406 {source="Orphanet:456318"} ! sleep-wake disorder
 is_a: MONDO:0015364 {source="DOID:0070158", source="MESH:C580162", source="OMIM:614116", source="Orphanet:456318/inferred"} ! hereditary sensory and autonomic neuropathy
-is_a: MONDO:0015547 {source="MONDO:Redundant", source="Orphanet:456318", source="Orphanet:456318/inferred"} ! hereditary dementia
 is_a: MONDO:0018213 {source="https://orcid.org/0000-0002-6601-2165"} ! hereditary sensory and autonomic neuropathy type 1
 is_a: MONDO:0024237 {source="MONDO:Redundant", source="Orphanet:456318", source="Orphanet:456318/inferred"} ! inherited neurodegenerative disorder
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/2976 {source="OMIM:614116"} ! DNMT1
@@ -379316,7 +379314,6 @@ xref: GARD:0012798 {source="MONDO:GARD"}
 xref: ICD10CM:G30.0 {source="Orphanet:1020"}
 xref: Orphanet:1020 {source="MONDO:equivalentTo"}
 is_a: MONDO:0004975 {source="Orphanet:1020"} ! Alzheimer disease
-is_a: MONDO:0015547 {source="MONDO:Redundant", source="Orphanet:1020", source="Orphanet:1020/inferred"} ! hereditary dementia
 is_a: MONDO:0024237 {source="MONDO:Redundant", source="Orphanet:1020", source="Orphanet:1020/inferred"} ! inherited neurodegenerative disorder
 is_a: MONDO:0100087 {source="https://github.com/monarch-initiative/mondo/issues/2458", source="https://orcid.org/0000-0001-6330-7526"} ! familial Alzheimer disease
 relationship: disease_has_major_feature MONDO:0001627 {source="Orphanet:1020"} ! dementia
@@ -388685,28 +388682,25 @@ property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/
 
 [Term]
 id: MONDO:0015547
-name: hereditary dementia
-def: "An instance of dementia that is caused by an inherited genomic modification in an individual." [MONDO:patterns/hereditary]
-comment: Reason of obsoletion: out of scope - MONDO:excludeGroupingClass. Term to consider: none-
+name: obsolete hereditary dementia
+def: "OBSOLETE. An instance of dementia that is caused by an inherited genomic modification in an individual." [MONDO:patterns/hereditary]
 subset: disease_grouping
 subset: gard_rare {source="GARD:0020028", source="MONDO:GARD"}
-subset: obsoletion_candidate
 subset: ordo_group_of_disorders {source="Orphanet:158124"}
 subset: orphanet {source="Orphanet:158124"}
 subset: otar {source="MONDO:OTAR"}
 subset: rare
 synonym: "genetic dementia" EXACT [MONDO:patterns/genetic, Orphanet:158124]
 xref: GARD:0020028 {source="MONDO:GARD"}
-xref: MEDGEN:1842422 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
-xref: Orphanet:158124 {source="MONDO:equivalentTo"}
-xref: UMLS:C5680680 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:1842422"}
-intersection_of: MONDO:0001627 ! dementia
-intersection_of: has_characteristic MONDO:0021152 ! inherited
+xref: MEDGEN:1842422 {source="MONDO:obsoleteEquivalent", source="MONDO:MEDGEN"}
+xref: Orphanet:158124 {source="MONDO:obsoleteEquivalent"}
+xref: UMLS:C5680680 {source="MONDO:obsoleteEquivalent", source="MONDO:MEDGEN", source="MEDGEN:1842422"}
 property_value: curated_content_resource "https://www.malacards.org/card/genetic_dementia" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000231 OMO:0001000 {source="MONDO:excludeGroupingClass"}
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/5114" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/5952" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/8726" xsd:anyURI
-property_value: IAO:0006012 "2025-05-01" xsd:string
+is_obsolete: true
 
 [Term]
 id: MONDO:0015548
@@ -388726,7 +388720,6 @@ xref: Orphanet:158266 {source="MONDO:equivalentTo"}
 xref: SCTID:702376003 {source="MONDO:equivalentTo"}
 xref: UMLS:C3711380 {source="MEDGEN:777988", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 is_a: MONDO:0000167 ! Huntington disease and related disorders
-is_a: MONDO:0015547 ! hereditary dementia
 property_value: curated_content_resource "https://www.malacards.org/card/huntingtons_disease_like" xsd:anyURI {source="MONDO:MalaCards"}
 
 [Term]
@@ -423636,11 +423629,12 @@ xref: Orphanet:275872 {source="MONDO:equivalentTo"}
 xref: UMLS:C3888102 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:854771"}
 is_a: MONDO:0005395 ! movement disorder
 is_a: MONDO:0005559 ! neurodegenerative disease
-is_a: MONDO:0015547 {source="MONDO:Redundant", source="Orphanet:275872", source="Orphanet:275872/inferred"} ! hereditary dementia
+is_a: MONDO:0017276 {source="https://orcid.org/0000-0001-5208-3432"} ! frontotemporal dementia
 is_a: MONDO:0024237 {source="MONDO:Redundant", source="Orphanet:275872", source="Orphanet:275872/inferred"} ! inherited neurodegenerative disorder
 relationship: disease_arises_from_feature MONDO:0005559 ! neurodegenerative disease
 relationship: disease_has_feature HP:0002145 ! Frontotemporal dementia
 relationship: has_characteristic MONDO:0021152 {source="OMIMPS:105550"} ! inherited
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/8726" xsd:anyURI
 
 [Term]
 id: MONDO:0017162
@@ -425297,7 +425291,7 @@ synonym: "hereditary prion disease" EXACT [MONDO:patterns/hereditary]
 xref: ICD10CM:A81.8 {source="Orphanet:280400"}
 xref: NANDO:1200188 {source="MONDO:NANDO", source="https://orcid.org/0000-0003-0011-764X", source="https://orcid.org/0000-0002-0170-9172"}
 xref: Orphanet:280400 {source="MONDO:obsoleteEquivalent"}
-relationship: excluded_subClassOf MONDO:0015547 {source="MONDO:Redundant", source="Orphanet:280400", source="Orphanet:280400/inferred", source="https://orcid.org/0000-0001-5208-3432"} ! hereditary dementia
+relationship: excluded_subClassOf MONDO:0015547 {source="MONDO:Redundant", source="Orphanet:280400", source="Orphanet:280400/inferred", source="https://orcid.org/0000-0001-5208-3432"} ! obsolete hereditary dementia
 relationship: excluded_subClassOf MONDO:0024237 {source="MONDO:Redundant", source="Orphanet:280400", source="Orphanet:280400/inferred", source="https://orcid.org/0000-0001-5208-3432"} ! inherited neurodegenerative disorder
 property_value: curated_content_resource "https://www.malacards.org/card/inherited_human_prion_disease" xsd:anyURI {source="MONDO:MalaCards"}
 property_value: IAO:0000231 OMO:0001000 {source="MONDO:excludeGrouping"}
@@ -426133,7 +426127,6 @@ xref: SCTID:42369001 {source="DOID:9255"}
 xref: UMLS:C0338451 {source="MEDGEN:83266", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 is_a: MONDO:0001627 {source="DOID:9255", source="MESH:D057180/inferred", source="MONDO:Redundant", source="NCIT:C84719"} ! dementia
 is_a: MONDO:0005559 ! neurodegenerative disease
-is_a: MONDO:0015547 {source="MONDO:Redundant", source="Orphanet:282", source="Orphanet:282/inferred"} ! hereditary dementia
 is_a: MONDO:0024237 {source="MONDO:Redundant", source="Orphanet:282", source="Orphanet:282/inferred"} ! inherited neurodegenerative disorder
 relationship: disease_has_feature HP:0002145 ! Frontotemporal dementia
 relationship: excluded_subClassOf MONDO:0003996 {source="DOID:9255", source="https://orcid.org/0000-0001-5208-3432"} ! basal ganglia disorder
@@ -448789,7 +448782,6 @@ xref: UMLS:C2931845 {source="MEDGEN:444156", source="MONDO:equivalentTo", source
 is_a: MONDO:0002279 {source="MESH:C538421"} ! iron metabolism disease
 is_a: MONDO:0002283 {source="MESH:C538421"} ! neuroaxonal dystrophy
 is_a: MONDO:0005395 ! movement disorder
-is_a: MONDO:0015547 {source="MONDO:Redundant", source="Orphanet:385", source="Orphanet:385/inferred"} ! hereditary dementia
 is_a: MONDO:0024237 {source="MONDO:Redundant", source="Orphanet:385", source="Orphanet:385/inferred"} ! inherited neurodegenerative disorder
 relationship: disease_arises_from_feature MONDO:0005559 ! neurodegenerative disease
 relationship: disease_has_major_feature MONDO:0001627 {source="Orphanet:385"} ! dementia
@@ -452296,6 +452288,7 @@ property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/
 [Term]
 id: MONDO:0018475
 name: PRKAR1B-related neurodegenerative dementia with intermediate filaments
+def: "A rare, genetic neurodegenerative disease characterized by dementia and mild parkinsonism with poor levodopa response. Presenting clinical manifestations are memory problems, short attention span, disorientation, language impairment, rigidity, bradykinesia, postural instability and behavioral changes, including apathy, anxiety and delusions." [Orphanet:412066]
 subset: gard_rare {source="GARD:0021738", source="MONDO:GARD"}
 subset: nord_rare {source="MONDO:NORD"}
 subset: ordo_disorder {source="Orphanet:412066"}
@@ -452307,9 +452300,9 @@ xref: ICD10CM:G31.8 {source="Orphanet:412066"}
 xref: MEDGEN:1654800 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: Orphanet:412066 {source="MONDO:equivalentTo"}
 xref: UMLS:C4751505 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:1654800"}
-is_a: MONDO:0015547 {source="MONDO:Redundant", source="Orphanet:412066", source="Orphanet:412066/inferred"} ! hereditary dementia
 is_a: MONDO:0024237 {source="MONDO:Redundant", source="Orphanet:412066", source="Orphanet:412066/inferred"} ! inherited neurodegenerative disorder
 property_value: curated_content_resource "https://www.malacards.org/card/prkar1b_related_neurodegenerative_dementia_with_intermediate_filaments" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/8726" xsd:anyURI
 
 [Term]
 id: MONDO:0018476
@@ -453849,7 +453842,6 @@ xref: SCTID:44875002 {source="DOID:10588"}
 xref: UMLS:C0162309 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:57667"}
 is_a: MONDO:0000425 {source="MESH:D000326/inferred", source="Orphanet:43"} ! X-linked disease
 is_a: MONDO:0005495 {source="MONDO:Entailed", source="Orphanet:43", source="Orphanet:43/inferred"} ! adrenal gland disorder
-is_a: MONDO:0015547 ! hereditary dementia
 is_a: MONDO:0019046 {source="DOID:10588", source="NCIT:C61252", source="NCIT:C61252/inferred", source="Orphanet:43", source="icd11.foundation:1085655586"} ! leukodystrophy
 is_a: MONDO:0024237 {source="MESH:D000326/inferred"} ! inherited neurodegenerative disorder
 is_a: MONDO:0100257 {source="https://www.clinicalgenome.org/affiliation/40049/"} ! peroxisomal single enzyme/protein defect
@@ -457205,7 +457197,7 @@ property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/
 [Term]
 id: MONDO:0018696
 name: corticobasal syndrome
-def: "Corticobasal syndrome (CBS) is a rare neurodegenerative disease characterized by multifaceted motor system dysfunctions and cognitive defects such as asymmetric rigidity, bradykinesia, limb apraxia, and visuospatial dysfunction." [Orphanet:454887]
+def: "A rare neurologic disease characterized by multifaceted motor system dysfunctions and cognitive defects such as asymmetric rigidity, bradykinesia, limb apraxia, and visuospatial dysfunction." [Orphanet:454887]
 subset: doid {source="DOID:0081392"}
 subset: doid_rare {source="DOID:0081392"}
 subset: gard_rare {source="GARD:0013168", source="MONDO:GARD"}
@@ -457222,12 +457214,12 @@ xref: Orphanet:454887 {source="MONDO:equivalentTo"}
 xref: UMLS:C5575119 {source="MEDGEN:1801322", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 is_a: MONDO:0005395 ! movement disorder
 is_a: MONDO:0005559 ! neurodegenerative disease
-is_a: MONDO:0015547 {source="MONDO:Redundant", source="MONDO:indirect"} ! hereditary dementia
 is_a: MONDO:0024237 {source="MONDO:Redundant", source="MONDO:indirect"} ! inherited neurodegenerative disorder
 relationship: disease_arises_from_feature MONDO:0005559 ! neurodegenerative disease
 relationship: disease_has_feature HP:0002145 ! Frontotemporal dementia
 property_value: curated_content_resource "https://www.malacards.org/card/corticobasal_degeneration_syndrome" xsd:anyURI {source="MONDO:MalaCards"}
 property_value: curated_content_resource "https://www.malacards.org/card/corticobasal_syndrome" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/8726" xsd:anyURI
 
 [Term]
 id: MONDO:0018697
@@ -460849,7 +460841,6 @@ xref: SCTID:396338004 {source="https://orcid.org/0009-0002-1597-2198", source="M
 xref: SCTID:66521008 {source="MONDO:equivalentTo"}
 xref: UMLS:C0023522 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:6071"}
 is_a: MONDO:0002561 {source="DOID:10581/inferred", source="MESH:D007966/inferred", source="MONDO:Redundant", source="NCIT:C61251", source="Orphanet:512/inferred"} ! lysosomal storage disease
-is_a: MONDO:0015547 ! hereditary dementia
 is_a: MONDO:0019046 {source="NCIT:C61251", source="Orphanet:512", source="https://rarediseases.org/rare-diseases/leukodystrophy/", source="icd11.foundation:172326564"} ! leukodystrophy
 is_a: MONDO:0019255 {source="DOID:10581", source="MESH:D007966/inferred", source="MONDO:0018299-obsoleted", source="NCIT:C61251", source="Orphanet:512", source="icd11.foundation:172326564"} ! sphingolipidosis
 is_a: MONDO:0020127 {source="MONDO:0016133-obsoleted"} ! hereditary peripheral neuropathy
@@ -461836,7 +461827,7 @@ property_value: curated_content_resource "https://www.malacards.org/card/primary
 [Term]
 id: MONDO:0018899
 name: posterior cortical atrophy
-def: "Posterior Cortical Atrophy (PCA) is a rare progressive neurodegenerative disorder with a typical onset between 50-65 years of age characterized by progressive impairment of higher visual processing skills and other posterior cortical functions without any evidence of ocular abnormalities." [Orphanet:54247]
+def: "A rare neurologic disease characterized by impairment of higher visual processing skills and other posterior cortical functions without any evidence of ocular abnormalities, relatively intact memory and language in the early stages, and atrophy of posterior brain regions." [Orphanet:54247]
 subset: gard_rare {source="GARD:0018846", source="MONDO:GARD"}
 subset: nord_rare {source="MONDO:NORD"}
 subset: ordo_disorder {source="Orphanet:54247"}
@@ -461854,9 +461845,9 @@ xref: MEDGEN:909667 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: Orphanet:54247 {source="MONDO:equivalentTo"}
 xref: SCTID:715574002 {source="MONDO:equivalentTo"}
 xref: UMLS:C4275079 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:909667"}
-is_a: MONDO:0015547 ! hereditary dementia
 is_a: MONDO:0024237 {source="Orphanet:54247"} ! inherited neurodegenerative disorder
 property_value: curated_content_resource "https://www.malacards.org/card/posterior_cortical_atrophy" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/8726" xsd:anyURI
 
 [Term]
 id: MONDO:0018900
@@ -466058,7 +466049,7 @@ is_a: MONDO:0020257 {source="Orphanet:683"} ! supranuclear oculomotor palsy
 relationship: disease_arises_from_feature MONDO:0005559 ! neurodegenerative disease
 relationship: disease_has_feature HP:0002145 ! Frontotemporal dementia
 relationship: excluded_from_qc_check http://purl.obolibrary.org/obo/mondo/sparql/qc/general/qc-single-child.sparql
-relationship: excluded_subClassOf MONDO:0015547 {source="Orphanet:683", source="https://orcid.org/0000-0001-5208-3432"} ! hereditary dementia
+relationship: excluded_subClassOf MONDO:0015547 {source="Orphanet:683", source="https://orcid.org/0000-0001-5208-3432"} ! obsolete hereditary dementia
 relationship: has_characteristic MONDO:0021152 {source="OMIMPS:601104"} ! inherited
 property_value: curated_content_resource "https://www.malacards.org/card/progressive_supranuclear_palsy" xsd:anyURI {source="MONDO:MalaCards"}
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/3100" xsd:anyURI
@@ -495950,7 +495941,6 @@ xref: Orphanet:99 {source="MONDO:equivalentTo"}
 xref: SCTID:129609000 {source="DOID:1441", source="MONDO:equivalentTo"}
 xref: UMLS:C4087347 {source="MEDGEN:1684639", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 is_a: MONDO:0000426 {source="DOID:1441"} ! autosomal dominant disease
-is_a: MONDO:0015547 ! hereditary dementia
 is_a: MONDO:0022687 {source="MONDO:Redundant"} ! cerebellar degeneration
 is_a: MONDO:0100310 {source="https://orcid.org/0000-0001-5208-3432"} ! hereditary cerebellar ataxia
 intersection_of: MONDO:0100310 ! hereditary cerebellar ataxia
