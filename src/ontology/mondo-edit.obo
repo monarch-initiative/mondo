@@ -186046,7 +186046,7 @@ property_value: curated_content_resource "https://www.malacards.org/card/anderse
 [Term]
 id: MONDO:0008223
 name: hypokalemic periodic paralysis
-def: "Hypokalemic periodic paralysis (hypoPP) is characterized by episodes of muscle paralysis lasting from a few to 24-48 hours and associated with a fall in blood potassium levels." [Orphanet:681]
+def: "A rare genetic, muscle channelopathy characterized by recurrent episodic attacks of generalized muscle weakness associated with a decrease in blood potassium levels." [Orphanet:681]
 subset: doid {source="DOID:14452"}
 subset: doid_rare {source="DOID:14452"}
 subset: gard_rare {source="GARD:0006729", source="MONDO:GARD"}
@@ -199386,8 +199386,10 @@ xref: MEDGEN:1632829 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: Orphanet:83467 {source="MONDO:equivalentTo"}
 xref: SCTID:763803004 {source="MONDO:equivalentTo"}
 xref: UMLS:C3854373 {source="MEDGEN:1632829", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
-is_a: MONDO:0019119 {source="EFO:1001897", source="Orphanet:83467"} ! muscular channelopathy
+is_a: MONDO:0002977 {source="PMID:29939664"} ! autoimmune disorder of the nervous system
+relationship: excluded_subClassOf MONDO:0019119 {source="EFO:1001897", source="Orphanet:83467"} ! muscular channelopathy
 property_value: curated_content_resource "https://www.malacards.org/card/neuropathy_hereditary_sensory_and_autonomic_type_iia" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/11007" xsd:anyURI
 
 [Term]
 id: MONDO:0008719
