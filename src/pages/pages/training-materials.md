@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/Page.astro
 title: "Training Materials"
-eyebrow: Learn More
+eyebrow: Resources
 ---
 
 Content coming soon.

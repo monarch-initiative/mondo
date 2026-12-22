@@ -6,11 +6,12 @@ export interface NavItem {
   children?: { label: string; href: string; blurb?: string }[];
 }
 
+// The logo links to the homepage, so there is no separate Home item.
 export const nav: NavItem[] = [
-  { label: "Home", href: "/" },
   {
     label: "About",
     children: [
+      { label: "What is Mondo?", href: "/pages/what-is-mondo/", blurb: "An introduction to Mondo and why it exists" },
       { label: "Sources", href: "/pages/sources/", blurb: "Resources Mondo integrates and aligns with" },
       { label: "Team", href: "/pages/team/", blurb: "The people who build and maintain Mondo" },
       { label: "Funding", href: "/pages/funding/", blurb: "Grants that support Mondo" },
@@ -25,22 +26,16 @@ export const nav: NavItem[] = [
   {
     label: "Community",
     children: [
+      { label: "Contribute", href: "/pages/contributors/", blurb: "Ways to get involved, and thanks to our contributors" },
       { label: "Community Calls", href: "/pages/community-calls/", blurb: "Community use-case talks" },
       { label: "Workshops", href: "/pages/workshop/", blurb: "Expert workshops, reports and recordings" },
-      { label: "Contribute", href: "/pages/contributors/", blurb: "Ways to get involved, and thanks to our contributors" },
     ],
   },
   {
-    label: "Publications & Talks",
+    label: "Resources",
     children: [
       { label: "Publications", href: "/pages/publications/", blurb: "Papers, blogs and how to cite Mondo" },
       { label: "Presentations", href: "/pages/presentations/", blurb: "Talks, keynotes and posters" },
-    ],
-  },
-  {
-    label: "Learn More",
-    children: [
-      { label: "What is Mondo?", href: "/pages/what-is-mondo/", blurb: "An introduction to Mondo and why it exists" },
       { label: "Training Materials", href: "/pages/training-materials/", blurb: "Materials for learning to use Mondo" },
     ],
   },

@@ -7,7 +7,7 @@ const talks = loadYaml<any[]>("presentations.yaml").sort((a, b) => b.year - a.ye
 const kind = (t: any) => (/poster/i.test(t.type) ? "Poster" : /keynote/i.test(t.type) ? "Keynote" : "Talk");
 const types = [...new Set(talks.map(kind))];
 ---
-<Page title="Presentations" eyebrow="Publications & Talks" intro="Talks, keynotes and posters about Mondo from the team and our collaborators." wide>
+<Page title="Presentations" eyebrow="Resources" intro="Talks, keynotes and posters about Mondo from the team and our collaborators." wide>
   <div class="filters" role="group" aria-label="Filter by type">
     <button type="button" class="chip" data-filter="all" aria-pressed="true">All ({talks.length})</button>
     {types.map((t) => <button type="button" class="chip" data-filter={t} aria-pressed="false">{t}s ({talks.filter((x) => kind(x) === t).length})</button>)}
