@@ -17,7 +17,10 @@ const actions = [...governance.routes]
   <section class="block" aria-labelledby="involved">
     <div class="block-head">
       <h2 id="involved">Ways to contribute</h2>
-      <a class="btn-team" href="https://github.com/monarch-initiative/mondo/issues">Mondo issue tracker</a>
+      <div class="block-links">
+        <a class="btn-team" href="https://github.com/monarch-initiative/mondo/issues">Mondo issue tracker</a>
+        <a class="btn-team" href="https://docs.google.com/forms/d/e/1FAIpQLSf0hOZv6UMW6PD1sRtK74OQLV8ZA8nFRICo0T0ngb2IKFBh5A/viewform">Join the Monarch Slack</a>
+      </div>
     </div>
     <p class="lede-sm">
       {GOVERNANCE_LIVE
@@ -66,6 +69,7 @@ const actions = [...governance.routes]
   .block h2, .team-band h2, .thanks h2 { font-size: 1.4rem; margin: 0 0 6px; }
   .block-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; margin: 0 0 6px; }
   .block-head h2 { margin: 0; }
+  .block-links { display: flex; flex-wrap: wrap; gap: 10px; }
   .lede-sm { margin: 0 0 18px; max-width: 65ch; }
   .fine { font-size: 0.9rem; color: var(--ink-soft); margin: 14px 0 0; }
   .fine a { color: var(--teal-deep); }
