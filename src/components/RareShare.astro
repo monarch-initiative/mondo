@@ -1,0 +1,13 @@
+---
+// The share of Mondo's rare diseases that are on one authority's list, or on all three (lists="all").
+// Read from the same counts as the RareOverlap chart.
+import { rareCounts, RARE_AUTHORITIES } from "../lib/rare-subsets";
+
+interface Props { lists: string }
+const { lists } = Astro.props;
+const rare = await rareCounts();
+const count = lists === "all"
+  ? rare?.combinations.find((c) => c.subsets.length === RARE_AUTHORITIES.length)?.count
+  : rare?.bySubset[lists];
+---
+{rare && count !== undefined ? `~${Math.round((count / rare.total) * 100)}%` : "(count not available)"}

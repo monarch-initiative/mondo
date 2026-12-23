@@ -1,0 +1,68 @@
+---
+import Page from "../../layouts/Page.astro";
+import { fmt, url } from "../../lib/data";
+import { loadSources, prefixes, FLAGS } from "../../lib/sources";
+import { releaseCounts } from "../../lib/mondo-release";
+
+const sources = await loadSources();
+const release = (await releaseCounts())?.release;
+const released = release && new Date(`${release}T12:00:00`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+const roles = [
+  { role: "Source", slug: "sources-merged-into-mondo", title: "Sources Merged into Mondo", text: "Content from these resources, such as disease terms and synonyms, becomes part of Mondo." },
+  { role: "xref/Alignments", slug: "cross-references-and-alignments", title: "Cross-References and Alignments", text: "Mondo points to the matching or related entry in these resources, so you can follow a disease from one database to another." },
+  { role: "linkouts", slug: "linkouts", title: "Linkouts", text: "Mondo links to these resources, where you can find more curated information about a disease." },
+];
+const headings = roles.map((r) => ({ depth: 2, slug: r.slug, text: r.title }));
+---
+<Page title="Sources" eyebrow="About" intro="Mondo connects disease information from many other databases and vocabularies. Some provide content that becomes part of Mondo. Others describe the same diseases, and Mondo links to them." wide toc headings={headings}>
+  {released && (
+    <p class="counted">The numbers on this page are cross-references and linkouts in Mondo, counted from the latest Mondo release, <strong>version {release}</strong> ({released}). See the release on <a href={`https://github.com/monarch-initiative/mondo/releases/tag/v${release}`}>GitHub</a>.</p>
+  )}
+  <dl class="key">
+    {Object.values(FLAGS).map((f) => <div><dt><span class="pill flag">{f.label}</span></dt><dd>{f.meaning}</dd></div>)}
+  </dl>
+  {roles.map((r) => {
+    const list = sources.filter((s) => s.role === r.role);
+    return (
+      <section class="role">
+        <h2 id={r.slug}>{r.title} <span>{list.length}</span></h2>
+        <p class="about">{r.text}</p>
+        <div class="grid grid-cols-4">
+          {list.map((s) => (
+            <a class="card src" href={url(`/pages/sources/${s.id}/`)}>
+              <h3>{s.name}</h3>
+              <p class="codes">{prefixes(s).map((p) => <code>{p}</code>)}</p>
+              <p class="desc">{s.description}</p>
+              {s.count > 0 && <p class="count"><strong>{fmt(s.count)}</strong> {s.link ? "linkouts" : s.count === 1 ? "cross-reference" : "cross-references"}</p>}
+              {s.flags && (
+                <p class="flags">
+                  {s.flags.map((f) => <span class="pill flag">{FLAGS[f].label}</span>)}
+                </p>
+              )}
+            </a>
+          ))}
+        </div>
+      </section>
+    );
+  })}
+  <div style="height:72px"></div>
+</Page>
+
+<style>
+  .counted { margin: 44px 0 0; }
+  .counted strong { color: var(--teal-deep); }
+  .key { margin: 24px 0 0; display: grid; gap: 10px; }
+  .key div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+  .key dd { margin: 0; }
+  .role { padding: 44px 0 0; }
+  .role h2 { font-size: 1.35rem; display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .role h2 span { font-size: 0.85rem; background: var(--teal-deep); color: #fff; border-radius: 999px; padding: 1px 10px; }
+  .about { margin: 0 0 18px; max-width: 70ch; }
+  .src { display: flex; flex-direction: column; gap: 10px; }
+  .src h3 { font-size: 1rem; margin: 0; color: var(--teal-deep); text-decoration: underline; text-underline-offset: 3px; }
+  .codes, .flags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .desc { font-size: 0.92rem; }
+  .count { margin-top: auto; font-size: 0.92rem; }
+  .count strong { font-size: 1.15rem; color: var(--teal-deep); font-variant-numeric: tabular-nums; }
+  .flag { border: 1px solid var(--teal-deep); }
+</style>

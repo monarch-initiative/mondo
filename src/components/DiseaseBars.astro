@@ -1,0 +1,55 @@
+---
+// Disease total, split into human and non-human diseases, plus exact mappings and exact synonyms.
+// All counted from the latest Mondo release (see src/lib/mondo-release.ts).
+import { fmt } from "../lib/data";
+import { exactMappingCount, type DiseaseCounts } from "../lib/mondo-release";
+interface Props { counts: DiseaseCounts }
+const { counts } = Astro.props;
+
+const groups = [
+  { label: "Human diseases", count: counts.human },
+  { label: "Non-human diseases", count: counts.nonHuman },
+];
+const share = (n: number) => (n / counts.total) * 100;
+const pct = (n: number) => `${Math.round(share(n))}%`;
+const facts = [
+  { count: await exactMappingCount(), text: "exact mappings to external terminologies" },
+  { count: counts.exactSynonyms, text: "exact synonyms" },
+].filter((f) => f.count);
+---
+<div class="split">
+  <h3>All diseases</h3>
+  <p class="total"><strong>{fmt(counts.total)}</strong> diseases in total</p>
+  <div class="split-bar" role="img" aria-label={`Of ${fmt(counts.total)} diseases, ${groups.map((g) => `${fmt(g.count)} (${pct(g.count)}) are ${g.label.toLowerCase()}`).join(" and ")}`}>
+    {groups.map((g, i) => <span class={`seg g${i}`} style={`--w:${share(g.count)}%`}></span>)}
+  </div>
+  <ul class="legend" aria-hidden="true">
+    {groups.map((g, i) => <li><span class={`sw g${i}`}></span>{g.label} <strong>{fmt(g.count)}</strong> <span>({pct(g.count)})</span></li>)}
+  </ul>
+  <ul class="facts">
+    {facts.map((f) => <li><span><strong>{fmt(f.count!)}</strong> {f.text}</span></li>)}
+  </ul>
+</div>
+
+<style>
+  h3 { margin: 0 0 8px; font-size: 1.1rem; }
+  .total { margin: 10px 0 12px; font-size: 1rem; }
+  .total strong { font-size: 1.5rem; color: var(--teal-deep); margin-right: 4px; font-variant-numeric: tabular-nums; }
+  .split-bar { display: flex; gap: 3px; height: 22px; }
+  .seg { display: block; width: var(--w); height: 100%; transform-origin: left; animation: grow 1s cubic-bezier(.2,.8,.2,1) both; }
+  .seg:first-child { border-radius: 4px 0 0 4px; }
+  .seg:last-child { border-radius: 0 4px 4px 0; }
+  .seg.g0, .sw.g0 { background: var(--teal-deep); }
+  .seg.g1, .sw.g1 { background: var(--teal); }
+  @keyframes grow { from { transform: scaleX(0); } }
+  .legend { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 0.92rem; }
+  .legend li { display: flex; align-items: center; gap: 7px; }
+  .legend strong { font-variant-numeric: tabular-nums; }
+  .legend li > span:last-child { color: var(--ink-muted); }
+  .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .split { flex: 1; display: flex; flex-direction: column; }
+  .facts { list-style: none; margin: 18px 0 0; padding: 0; flex: 1; display: flex; flex-direction: column; font-size: 1rem; }
+  .facts li { flex: 1; display: flex; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+  .facts li:last-child { padding-bottom: 0; }
+  .facts strong { font-size: 1.5rem; color: var(--teal-deep); margin-right: 4px; font-variant-numeric: tabular-nums; }
+</style>

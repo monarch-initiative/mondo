@@ -1,0 +1,101 @@
+---
+import Page from "../../layouts/Page.astro";
+import { url } from "../../lib/data";
+import { GOVERNANCE_LIVE, governance } from "../../lib/governance";
+
+// The ways to contribute, from the Mondo Governance and Operations docs. Until that site is published,
+// the cards show without links. The community calls card always links to our own page.
+const communityCard = { label: "Join a community call or workshop", href: url("/pages/community-calls/"), blurb: "Community talks and expert workshops." };
+// Display order, by the governance page each card comes from.
+const ORDER = ["ontology-and-project-code", "curation-assistants", "domain-experts", "workshops-and-community", "emc-maintainers", "code-and-ontology-editing"];
+const page = (href: string) => href.split("/").pop()!.replace(".html", "");
+const actions = [...governance.routes]
+  .sort((a, b) => ORDER.indexOf(page(a.href)) - ORDER.indexOf(page(b.href)))
+  .map((r) => (page(r.href) === "workshops-and-community" ? communityCard : { ...r, href: GOVERNANCE_LIVE ? r.href : undefined }));
+---
+<Page title="Contribute" eyebrow="Community" intro="Mondo is built by a global community of curators, clinicians, ontologists and developers. Here is how to join them." wide>
+  <section class="block" aria-labelledby="involved">
+    <div class="block-head">
+      <h2 id="involved">Ways to contribute</h2>
+      <div class="block-links">
+        <a class="btn-team" href="https://github.com/monarch-initiative/mondo/issues">Mondo issue tracker</a>
+        <a class="btn-team" href="https://docs.google.com/forms/d/e/1FAIpQLSf0hOZv6UMW6PD1sRtK74OQLV8ZA8nFRICo0T0ngb2IKFBh5A/viewform">Join the Monarch Slack</a>
+      </div>
+    </div>
+    <p class="lede-sm">
+      {GOVERNANCE_LIVE
+        ? <>There are several ways to contribute, depending on your interests and expertise. Each one is described in the <a href={governance.contributing}>Mondo Governance and Operations documentation</a>.</>
+        : <>Everyone is welcome to contribute, whatever your expertise. To ask for a new term or a change, see <a href="https://mondo.readthedocs.io/en/latest/editors-guide/c-make-good-term-request/">how to make a good term request</a>. To edit Mondo yourself, see the <a href="https://mondo.readthedocs.io/en/latest/">Mondo editors guide</a>.</>}
+    </p>
+    <ul class="actions">
+      {actions.map((a) => (
+        <li>
+          {a.href ? (
+            <a class="route" href={a.href}>
+              <span class="a-label">{a.label}</span>
+              <span class="a-blurb">{a.blurb}</span>
+            </a>
+          ) : (
+            <div class="route">
+              <span class="a-label">{a.label}</span>
+              <span class="a-blurb">{a.blurb}</span>
+            </div>
+          )}
+        </li>
+      ))}
+    </ul>
+    {GOVERNANCE_LIVE && (
+      <p class="fine">All contributors are expected to follow the <a href={governance.codeOfConduct}>Code of Conduct</a>.</p>
+    )}
+  </section>
+
+  <section class="thanks" aria-labelledby="thanks">
+    <h2 id="thanks">Thank you for contributing</h2>
+    <p>Mondo is built by hundreds of people who request terms, report issues, share expertise and write code.</p>
+    <p>We appreciate every one of you.</p>
+    <p class="thanks-link"><a class="btn-team" href="https://github.com/monarch-initiative/mondo/graphs/contributors">See our contributors on GitHub</a></p>
+  </section>
+  <section class="team-band" aria-labelledby="team">
+    <div>
+      <h2 id="team">Meet the Mondo team</h2>
+      <p>The people who build and maintain Mondo.</p>
+    </div>
+    <a class="btn-team" href={url("/pages/team/")}>Meet the team</a>
+  </section>
+
+</Page>
+
+<style>
+  .block { padding: 48px 0 0; }
+  .block h2, .team-band h2, .thanks h2 { font-size: 1.4rem; margin: 0 0 6px; }
+  .block-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; margin: 0 0 6px; }
+  .block-head h2 { margin: 0; }
+  .block-links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .lede-sm { margin: 0 0 18px; max-width: 65ch; }
+  .lede-sm a { color: var(--teal-deep); }
+  .fine { font-size: 0.9rem; color: var(--ink-soft); margin: 14px 0 0; }
+  .fine a { color: var(--teal-deep); }
+
+  .actions { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 900px) { .actions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .actions { grid-template-columns: 1fr; } }
+  .actions .route { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: #fff; text-decoration: none; color: var(--ink); }
+  .actions a .a-label { text-decoration: underline; text-underline-offset: 2px; }
+  div.route .a-label { color: var(--ink); }
+  .actions a:hover { border-color: var(--teal-deep); }
+  .actions a:focus-visible { outline: 3px solid var(--teal-deep); outline-offset: 2px; }
+  .a-label { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 600; color: var(--teal-deep); }
+  .a-blurb { font-size: 0.9rem; color: var(--ink-soft); }
+
+  .team-band { margin: 0 0 72px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; padding: 22px 26px; border-radius: var(--radius-lg); background: var(--teal-wash); }
+  .team-band p { margin: 0; }
+  .thanks { margin: 40px 0 24px; padding: 22px 26px; border-left: 4px solid var(--teal-deep); border-radius: 0 var(--radius-lg) var(--radius-lg) 0; background: #fff; border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .thanks p { margin: 0; text-wrap: pretty; }
+  .thanks p + p { margin-top: 4px; }
+  .thanks p.thanks-link { margin-top: 14px; }
+  .btn-team { display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border-radius: 999px; background: var(--teal-deep); color: #fff; text-decoration: none; font-weight: 500; }
+  .btn-team:hover { background: #003d43; color: #fff; }
+  .btn-team:focus-visible { outline: 3px solid var(--teal-deep); outline-offset: 3px; }
+
+</style>
+

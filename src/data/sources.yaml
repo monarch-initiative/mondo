@@ -1,0 +1,181 @@
+# Sources and alignments, shown on /pages/sources/. Each one also gets its own page at /pages/sources/<id>/.
+# id: the page address. Keep it the same once the site is live.
+# role: Source | xref/Alignments | linkouts
+# prefix: exactly as it's written in the Mondo files, because the cross-reference counts are looked up by prefix.
+# link: for linkouts only, the website Mondo links to (these links are counted, not cross-references)
+# flags: rare (rare disease authority) and/or provider (maintains its own content in Mondo)
+# provides: what Mondo gets from the resource
+# version: the resource's name in source-versions.tsv, a file in each Mondo release
+# docs: Mondo's technical notes on the resource
+
+- id: omim
+  name: "OMIM Phenotypes"
+  prefix: "OMIM, OMIMPS"
+  role: "Source"
+  url: "https://www.omim.org/"
+  description: "Online Mendelian Inheritance in Man, a comprehensive catalog of human genes and genetic conditions."
+  provides: ["Disease terms", "Synonyms", "Evidence for how diseases are classified", "Links between genes and diseases"]
+  version: omim
+  docs: "https://github.com/monarch-initiative/mondo-ingest/blob/main/docs/sources/omim.md"
+- id: orphanet
+  name: "Orphanet"
+  prefix: "Orphanet"
+  role: "Source"
+  url: "https://www.orpha.net/consor/cgi-bin/index.php"
+  description: "A European reference for rare diseases, with disease descriptions, diagnostic tests and orphan drug data."
+  flags: [rare]
+  provides: ["Disease terms", "Synonyms", "Evidence for how diseases are classified", "A list of the diseases it considers rare"]
+  version: ordo
+  docs: "https://github.com/monarch-initiative/mondo-ingest/blob/main/docs/sources/ordo.md"
+- id: snomed
+  name: "SNOMED (disorder subset)"
+  prefix: "SCTID"
+  role: "xref/Alignments"
+  url: "http://www.snomed.org/"
+  description: "A multilingual clinical terminology for electronic health records, used in more than 80 countries."
+- id: ncit
+  name: "National Cancer Institute Thesaurus (disease/disorder subset)"
+  prefix: "NCIT"
+  role: "Source"
+  url: "https://ncit.nci.nih.gov/ncitbrowser/"
+  description: "A reference terminology from the US National Cancer Institute, with broad coverage of cancer."
+  provides: ["Disease terms", "Synonyms", "Evidence for how diseases are classified", "A list of the diseases it considers rare"]
+  version: ncit
+  docs: "https://github.com/monarch-initiative/mondo-ingest/blob/main/docs/sources/ncit.md"
+- id: gard
+  name: "Genetic and Rare Diseases Information Center"
+  prefix: "GARD"
+  role: "xref/Alignments"
+  url: "https://rarediseases.info.nih.gov/"
+  description: "A US National Institutes of Health program that offers free, easy-to-understand information about genetic and rare diseases."
+  flags: [rare, provider]
+  provides: ["Cross-references", "A list of the diseases it considers rare"]
+- id: mesh
+  name: "Medical Subject Headings"
+  prefix: "MESH"
+  role: "xref/Alignments"
+  url: "https://id.nlm.nih.gov/mesh/"
+  description: "A controlled vocabulary of medical topics, produced by the US National Library of Medicine."
+- id: umls
+  name: "Unified Medical Language System"
+  prefix: "UMLS"
+  role: "xref/Alignments"
+  url: "https://www.nlm.nih.gov/research/umls/index.html"
+  description: "Files and software from the US National Library of Medicine that bring many health vocabularies together."
+- id: icd9
+  name: "ICD - ICD-9 - International Classification of Diseases"
+  prefix: "ICD9"
+  role: "xref/Alignments"
+  description: "The ninth revision of the World Health Organization's classification of diseases."
+- id: icd10cm
+  name: "ICD - ICD-10 - International Classification of Diseases"
+  prefix: "ICD10CM"
+  role: "xref/Alignments"
+  description: "The US clinical version of the tenth revision of the World Health Organization's classification of diseases."
+  version: icd10cm
+  docs: "https://github.com/monarch-initiative/mondo-ingest/blob/main/docs/sources/icd10cm.md"
+- id: icd10who
+  name: "ICD - ICD-10 (WHO) - International Classification of Diseases"
+  prefix: "ICD10WHO"
+  role: "xref/Alignments"
+  url: "https://icd.who.int/browse10/2019/en"
+  description: "The international version of the tenth revision of the World Health Organization's classification of diseases."
+  docs: "https://github.com/monarch-initiative/mondo-ingest/blob/main/docs/sources/icd10who.md"
+- id: icd11-foundation
+  name: "ICD11 Foundation"
+  prefix: "icd11.foundation"
+  role: "xref/Alignments"
+  url: "https://icd.who.int/dev11/"
+  description: "The full set of entries behind the eleventh revision of the World Health Organization's classification of diseases."
+  version: icd11foundation
+  docs: "https://github.com/monarch-initiative/mondo-ingest/blob/main/docs/sources/icd11foundation.md"
+- id: efo
+  name: "Experimental Factor Ontology"
+  prefix: "EFO"
+  role: "xref/Alignments"
+  url: "https://www.ebi.ac.uk/efo/"
+  description: "An ontology from EMBL's European Bioinformatics Institute that describes variables in experiments. It's the core ontology for Open Targets."
+  flags: [provider]
+  provides: ["Cross-references", "A list of the diseases used in Open Targets"]
+- id: do
+  name: "Disease Ontology"
+  prefix: "DOID"
+  role: "Source"
+  url: "http://www.obofoundry.org/ontology/doid.html"
+  description: "A standardized ontology of human disease, coordinated by the University of Maryland School of Medicine."
+  provides: ["Disease terms", "Synonyms", "Evidence for how diseases are classified", "A list of the diseases it considers rare"]
+  version: doid
+  docs: "https://github.com/monarch-initiative/mondo-ingest/blob/main/docs/sources/doid.md"
+- id: medgen
+  name: "MedGen"
+  prefix: "MEDGEN"
+  role: "xref/Alignments"
+  url: "https://www.ncbi.nlm.nih.gov/medgen/"
+  description: "A portal from the US National Center for Biotechnology Information to conditions and phenotypes in medical genetics."
+  flags: [provider]
+  provides: ["Cross-references to MedGen and UMLS"]
+- id: ogms
+  name: "Ontology for General Medical Science"
+  prefix: "OGMS"
+  role: "xref/Alignments"
+  url: "https://github.com/OGMS/ogms"
+  description: "An ontology of general medical concepts, such as diagnosis and the treatment of disease."
+- id: meddra
+  name: "Medical Dictionary for Regulatory Activities"
+  prefix: "MedDRA"
+  role: "xref/Alignments"
+  url: "https://www.meddra.org/"
+  description: "A standardized medical terminology used to register, document and monitor the safety of medical products."
+- id: oncotree
+  name: "OncoTree"
+  prefix: "ONCOTREE"
+  role: "xref/Alignments"
+  url: "http://oncotree.mskcc.org/#/home"
+  description: "An open-source ontology of cancer types, developed at Memorial Sloan Kettering Cancer Center."
+- id: nord
+  name: "National Organization for Rare Disorders"
+  prefix: "NORD"
+  role: "xref/Alignments"
+  url: "https://rarediseases.org/"
+  description: "An organization that supports education, care, research and policy for rare diseases."
+  flags: [rare, provider]
+  provides: ["Cross-references", "A list of the diseases it considers rare", "Preferred names for some diseases"]
+  docs: "https://github.com/monarch-initiative/mondo-ingest/blob/main/docs/external/nord.md"
+- id: nando
+  name: "Nanbyo Disease Ontology"
+  prefix: "NANDO"
+  role: "xref/Alignments"
+  url: "https://nanbyodata.jp/about_nando"
+  description: "An ontology of the intractable and rare diseases covered by national health programs in Japan."
+  flags: [provider]
+  provides: ["Cross-references"]
+- id: omia
+  name: "Online Mendelian Inheritance in Animals"
+  prefix: "OMIA"
+  role: "xref/Alignments"
+  url: "https://www.omia.org/home/"
+  description: "A manually curated database of inherited conditions in animals."
+- id: venom
+  name: "Veterinary Nomenclature (VeNom)"
+  prefix: "VeNom"
+  role: "xref/Alignments"
+  url: "https://venomcoding.org/"
+  description: "A standardized list of clinical veterinary terms, used to record diagnoses in animals."
+- id: malacards
+  name: "MalaCards"
+  prefix: "MalaCards"
+  role: "linkouts"
+  url: "https://www.malacards.org/"
+  link: "malacards.org"
+  description: "A database of human diseases."
+  flags: [provider]
+  provides: ["Links to disease pages"]
+- id: clingen
+  name: "ClinGen"
+  prefix: "ClinGen"
+  role: "linkouts"
+  url: "https://clinicalgenome.org/"
+  link: "search.clinicalgenome.org"
+  description: "A resource funded by the National Institutes of Health that defines the clinical relevance of genes and variants."
+  flags: [provider]
+  provides: ["Links to curated gene and disease information", "Preferred names for some diseases"]

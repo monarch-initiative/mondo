@@ -1,0 +1,167 @@
+---
+import Base from "../layouts/Base.astro";
+import NetBg from "../components/NetBg.astro";
+import SchematicHub from "../components/SchematicHub.astro";
+import DiseaseBars from "../components/DiseaseBars.astro";
+import { fmt, url } from "../lib/data";
+import { rareCounts, RARE_AUTHORITIES } from "../lib/rare-subsets";
+import { releaseCounts } from "../lib/mondo-release";
+import { latestRelease } from "../lib/github-release";
+
+// Counted from the latest Mondo release when the site builds.
+const diseases = (await releaseCounts())?.diseases;
+const rare = await rareCounts();
+const release = await latestRelease();
+const rareTotal = rare?.total ?? 0;
+const authorities = RARE_AUTHORITIES
+  .map((r) => ({ ...r, count: rare?.bySubset[r.subset] ?? 0 }))
+  .sort((a, b) => b.count - a.count);
+const onAllLists = rare?.combinations.find((c) => c.subsets.length === RARE_AUTHORITIES.length)?.count ?? 0;
+
+// The four boxes under the hero.
+const callouts = [
+  {
+    title: "Join the Community",
+    text: "Request a term, report an issue or lend your expertise. Everyone is welcome to contribute.",
+    button: "Ways to contribute",
+    href: url("/pages/contributors/"),
+  },
+  {
+    title: "What is Mondo?",
+    text: "Watch an introduction to Mondo, and find out why it exists and how it helps.",
+    button: "Learn about Mondo",
+    href: url("/pages/what-is-mondo/"),
+  },
+  {
+    title: "Mondo Workshops",
+    text: "Expert workshops that shape how Mondo classifies disease. Find dates, agendas, recordings and reports.",
+    button: "See workshops",
+    href: url("/pages/workshop/"),
+  },
+  {
+    title: "Mondo Publications",
+    text: "Peer-reviewed papers, preprints and blog posts about the Mondo Disease Ontology.",
+    button: "See publications",
+    href: url("/pages/publications/"),
+  },
+];
+---
+<Base>
+  <section class="hero">
+    <NetBg seed={11} nodes={60} />
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Mondo Disease Ontology</p>
+        <h1>Disease Concepts <span>Unified</span></h1>
+        <div class="cta">
+          <a class="btn btn-primary" href={url("/pages/download/")}>Get Mondo</a>
+          <a class="btn btn-ghost" href="https://monarchinitiative.org/disease/MONDO:0000001">Browse in the Monarch Knowledge Graph</a>
+        </div>
+        <p class="hero-meta">
+          Also on the <a href="https://www.ebi.ac.uk/ols4/ontologies/mondo">Ontology Lookup Service</a> · Free and open under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+        </p>
+      </div>
+      <div class="hero-visual">
+        <SchematicHub />
+      </div>
+    </div>
+
+    <div class="container now" role="region" aria-label="Get involved and learn more">
+      <ul class="callouts">
+        {callouts.map((c) => (
+          <li>
+            <div>
+              <h2>{c.title}</h2>
+              <p>{c.text}</p>
+            </div>
+            <a class="btn btn-solid" href={c.href}>{c.button}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="stats">
+    <div class="container">
+      <p class="eyebrow">What's inside</p>
+      <h2>Disease coverage</h2>
+      <p class="lede wide">Counts from the latest Mondo release{release && <>, <strong class="date">version {release.version}</strong> ({release.date})</>}. See every release and its statistics on <a href="https://github.com/monarch-initiative/mondo/releases/latest">GitHub</a>.</p>
+      <div class="coverage">
+        {diseases && <div class="panel all"><DiseaseBars counts={diseases} /></div>}
+        {rare && (
+          <div class="panel rare">
+            <h3>Rare diseases</h3>
+            <p class="big"><strong>{fmt(rareTotal)}</strong> rare diseases</p>
+            <p class="sub">Listed as rare by each authority:</p>
+            <ul class="src">
+              {authorities.map((r) => (
+                <li>
+                  <span>{r.label}</span><strong>{fmt(r.count)}</strong>
+                  <span class="track" aria-hidden="true"><span class="fill" style={`--w:${(r.count / rareTotal) * 100}%`}></span></span>
+                </li>
+              ))}
+            </ul>
+            <p class="fine"><strong>{fmt(onAllLists)}</strong> diseases are listed by all three. The total also includes diseases from other sources. <a href={url("/pages/rare-disease/")}>About rare diseases in Mondo</a></p>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; overflow: hidden; background: linear-gradient(135deg, var(--band) 0%, var(--band-deep) 100%); color: #fff; padding: 56px 0 64px; }
+  /* Fade the background network out before it reaches the schematic, so the two don't compete. */
+  .hero :global(.net-bg) {
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 28%, transparent 55%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 28%, transparent 55%);
+  }
+  @media (max-width: 900px) {
+    .hero :global(.net-bg) {
+      -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 22%, transparent 40%);
+      mask-image: linear-gradient(180deg, #000 0%, #000 22%, transparent 40%);
+    }
+  }
+  .hero-grid { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
+  .hero h1 { color: #fff; font-size: clamp(2.2rem, 5vw, 3.5rem); margin: 0 0 28px; letter-spacing: -0.01em; text-wrap: balance; }
+  .hero h1 span { color: var(--on-band-accent); }
+  .hero .eyebrow { color: var(--on-band-accent); }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-meta { margin: 20px 0 0; font-size: 0.9rem; color: var(--on-band); }
+  .hero-meta a { color: #fff; }
+  .hero-visual { max-width: 460px; justify-self: center; width: 100%; }
+  /* On smaller screens the schematic is decorative clutter, so the hero shows the heading and buttons only. */
+  @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } .hero-visual { display: none; } }
+
+  .now { position: relative; margin-top: 48px; }
+  .callouts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 14px; }
+  .callouts li { display: flex; align-items: center; justify-content: space-between; gap: 14px 24px; background: #fff; color: var(--ink); border-radius: 4px; padding: 16px 18px; }
+  .callouts li > div { align-self: flex-start; }
+  .callouts h2 { font-size: 1.05rem; margin: 0 0 6px; line-height: 1.3; color: var(--teal-deep); }
+  .callouts p { margin: 0; font-size: 0.93rem; }
+  .callouts .btn { flex-shrink: 0; }
+  .callouts .btn:focus-visible { outline-color: var(--teal-deep); }
+  /* Between phone and desktop widths, the button sits under the text so the text isn't squeezed. */
+  @media (min-width: 861px) and (max-width: 1080px) { .callouts li { flex-direction: column; align-items: flex-start; } }
+  @media (max-width: 860px) { .callouts { grid-template-columns: 1fr; grid-auto-rows: auto; } }
+  @media (max-width: 480px) { .callouts li { flex-direction: column; align-items: flex-start; } }
+
+  .coverage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+  @media (max-width: 900px) { .coverage { grid-template-columns: 1fr; } }
+  .panel { background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 24px; }
+  .section .lede.wide { max-width: 840px; }
+  .lede .date { color: var(--teal-deep); font-weight: 600; }
+  .panel.all { display: flex; flex-direction: column; }
+  .rare h3 { margin: 0 0 8px; font-size: 1.1rem; }
+  .rare .big { font-size: 1rem; margin: 10px 0; }
+  .rare .sub { margin: 0; font-size: 0.92rem; }
+  .src { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 16px; }
+  .src li { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; font-size: 1rem; }
+  .src li > span:first-child { color: var(--ink); font-weight: 500; }
+  .src strong { color: var(--teal-deep); font-variant-numeric: tabular-nums; }
+  .track { grid-column: 1 / -1; height: 22px; border-radius: 4px; background: var(--teal-wash); overflow: hidden; }
+  .fill { display: block; width: var(--w); height: 100%; background: var(--teal-deep); }
+  .rare .fine { margin: 18px 0 0; font-size: 0.85rem; color: var(--ink-soft); }
+  .rare .fine a { color: var(--teal-deep); }
+  .rare .big strong { color: var(--teal-deep); font-size: 1.5rem; margin-right: 4px; }
+</style>
