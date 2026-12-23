@@ -506068,8 +506068,8 @@ consider: MONDO:0005071
 
 [Term]
 id: MONDO:0021018
-name: autosomal dominant limb-girdle muscular dystrophy type 1D (DNAJB6)
-def: "Autosomal dominant limb-girdle muscular dystrophy type 1D (LGMD1D) is a subtype of autosomal dominant limb-girdle muscular dystrophy characterized by an adult-onset of slowly progressive, proximal pelvic girdle weakness, with none, or only minimal, shoulder girdle involvement, and absence of cardiac and respiratory symptoms. Mild to moderate elevated creatine kinase serum levels and gait abnormalities are frequently observed. LGMD1D is caused by heterozygous missense mutations in the DNAJB6 gene at chr. 7q36.3." [https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4021627/, Orphanet:34516]
+name: muscular dystrophy, limb-girdle, autosomal dominant 1
+def: "A subtype of autosomal dominant limb-girdle muscular dystrophy characterized by an adult-onset of slowly progressive, proximal pelvic girdle weakness, with none, or only minimal, shoulder girdle involvement, and absence of cardiac and respiratory symptoms. Mild to moderate elevated creatine kinase serum levels and gait abnormalities are frequently observed." [https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4021627/, Orphanet:34516]
 comment: Terminology note: Autosomal dominant LGMD mapped to 7q36 has been classified as LGMD1E in OMIM, but as LGMD1D in the Human Gene Nomenclature Committee Database. In the literature there is another LGMD1D/E erroneously mapped to 6q, but we will use the acronym LGMD1D for the 7q-disease and LGMD1E for the 6q-form. LGMD1D is caused by heterozygous missense mutations in the DNAJB6 gene at chr. 7q36.3 {source="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4021627/"}
 subset: doid {source="DOID:0110305"}
 subset: doid_rare {source="DOID:0110305"}
@@ -506082,8 +506082,10 @@ subset: orphanet_rare {source="Orphanet:34516"}
 subset: otar {source="MONDO:OTAR"}
 subset: rare
 synonym: "autosomal dominant limb-girdle muscular dystrophy caused by mutation in DNAJB6" EXACT [MONDO:design_pattern]
+synonym: "autosomal dominant limb-girdle muscular dystrophy type 1D (DNAJB6)" EXACT [OMIM:603511]
 synonym: "autosomal dominant limb-girdle muscular dystrophy type 1E" RELATED DEPRECATED []
 synonym: "DNAJB6 autosomal dominant limb-girdle muscular dystrophy" EXACT [MONDO:design_pattern, MONDO:patterns/disease_series_by_gene]
+synonym: "DNAJB6-related limb-girdle muscular dystrophy D1" EXACT [Orphanet:34516, PMID:30055862]
 synonym: "LGMD1D" EXACT ABBREVIATION [Orphanet:34516]
 synonym: "LGMD1D (DNAJB6)" EXACT [https://orcid.org/0000-0002-6601-2165]
 synonym: "LGMD1E" RELATED DEPRECATED [https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4021627/]
@@ -506105,6 +506107,7 @@ intersection_of: MONDO:0015151 ! muscular dystrophy, limb-girdle, autosomal domi
 intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/14888 ! DNAJB6
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/14888 {source="OMIM:603511"} ! DNAJB6
 property_value: curated_content_resource "https://www.malacards.org/card/muscular_dystrophy_limb_girdle_autosomal_dominant_1" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/11011" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/4521" xsd:anyURI
 
 [Term]
