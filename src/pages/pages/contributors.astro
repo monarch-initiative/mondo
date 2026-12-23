@@ -25,7 +25,7 @@ const actions = [...governance.routes]
     <p class="lede-sm">
       {GOVERNANCE_LIVE
         ? <>There are several ways to contribute, depending on your interests and expertise. Each one is described in the <a href={governance.contributing}>Mondo Governance and Operations documentation</a>.</>
-        : "Everyone is welcome to contribute, whatever your expertise."}
+        : <>Everyone is welcome to contribute, whatever your expertise. To ask for a new term or a change, see <a href="https://mondo.readthedocs.io/en/latest/editors-guide/c-make-good-term-request/">how to make a good term request</a>. To edit Mondo yourself, see the <a href="https://mondo.readthedocs.io/en/latest/">Mondo editors guide</a>.</>}
     </p>
     <ul class="actions">
       {actions.map((a) => (
@@ -72,6 +72,7 @@ const actions = [...governance.routes]
   .block-head h2 { margin: 0; }
   .block-links { display: flex; flex-wrap: wrap; gap: 10px; }
   .lede-sm { margin: 0 0 18px; max-width: 65ch; }
+  .lede-sm a { color: var(--teal-deep); }
   .fine { font-size: 0.9rem; color: var(--ink-soft); margin: 14px 0 0; }
   .fine a { color: var(--teal-deep); }
 
