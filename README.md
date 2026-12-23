@@ -53,6 +53,8 @@ Every existing page URL keeps working. Retired pages redirect (see `astro.config
 - `/pages/analysis/` goes to Rare Diseases
 - `/pages/disease-naming/` goes to the disease naming section of the editors guide
 
+The old `/sitemap.xml` and `/feed.xml` are written at build time (see `siteFiles` in `astro.config.mjs`), and the logos stay at `/assets/img/mondo_logo_black-banner.png` and `/assets/img/mondo_logo_black-stacked.png`, so existing links to them keep working.
+
 ## Deploying
 
 Pushing to the `gh-pages` branch runs `.github/workflows/deploy-site.yml`, which builds the site and publishes `dist/` to GitHub Pages. Pull requests against `gh-pages` are built but not published. `public/CNAME` keeps the custom domain.
