@@ -26,6 +26,7 @@ Most updates are a single entry in a YAML (a plain-text data format) file. No HT
 | Workshops | `src/data/workshops.yaml` |
 | Team | `src/data/team.yaml` (photos go in `public/img/team/`) |
 | Funding | `src/data/funding.yaml` |
+| GitHub contributors | Nothing to edit, updated monthly (see `scripts/contributors/README.md`) |
 | What is Mondo? | `src/pages/pages/what-is-mondo.md` |
 | Training Materials | `src/pages/pages/training-materials.md` |
 | Rare Diseases | `src/pages/pages/rare-disease.mdx` (Markdown, plus the `<RareOverlap />` chart) |
