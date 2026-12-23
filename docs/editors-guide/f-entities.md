@@ -50,6 +50,11 @@ In Mondo:
   - if the original term label comes from OMIM, the original label is retained and the requested new label is added as an "exact synonym". If the request comes for a ClinGen working group, the synonym type called ‘ClinGen label’ will be added.  
   - if the original term label does not come from OMIM, the term will be relabeled as requested (note that the original label will be added as an exact synonym)  
 
+Design patterns for gene-related diseases:
+
+- Diseases caused by germline variants in one gene follow [disease_series_by_gene](patterns/disease_series_by_gene.md) ([OMIM_disease_series_by_gene](patterns/OMIM_disease_series_by_gene.md) for OMIM disease series). The pattern also works for non-OMIM diseases.  
+- Diseases caused by somatic variants use `has material basis in somatic mutation in` in the logical definition, e.g. [MONDO:0010438](http://purl.obolibrary.org/obo/MONDO_0010438) 'paroxysmal nocturnal hemoglobinuria 1'. See [#4675](https://github.com/monarch-initiative/mondo/issues/4675) for the discussion.  
+
 
 ## Text definitions
 
