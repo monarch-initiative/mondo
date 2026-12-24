@@ -185256,7 +185256,7 @@ property_value: curated_content_resource "https://www.malacards.org/card/paramol
 [Term]
 id: MONDO:0008195
 name: paramyotonia congenita of Von Eulenburg
-def: "Paramyotonia congenita of Von Eulenburg is characterized by exercise- or cold-induced myotonia and muscle weakness. Prevalence is unknown. The syndrome is nonprogressive and is transmitted as an autosomal dominant trait. It is caused by mutations in the gene encoding the alpha subunit of the type IV voltage-gated sodium channel (SCN4A; 17q23.3)." [Orphanet:684]
+def: "A rare genetic skeletal muscle ion channel disorder, part of the non-dystrophic myotonias, characterized by exercise and/or cold-exacerbated myotonia." [Orphanet:684]
 subset: doid {source="DOID:0111538"}
 subset: doid_rare {source="DOID:0111538"}
 subset: gard_rare {source="GARD:0007325", source="MONDO:GARD"}
@@ -185290,8 +185290,10 @@ xref: SCTID:41574007 {source="MONDO:equivalentTo"}
 xref: UMLS:C0221055 {source="MEDGEN:113142", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 is_a: MONDO:0016120 {source="Orphanet:684"} ! myotonic syndrome
 is_a: MONDO:0019119 {source="Orphanet:684"} ! muscular channelopathy
+is_a: MONDO:0054869 {source="PMID:37489215"} ! nondystrophic myotonia
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/10591 {source="OMIM:168300"} ! SCN4A
 property_value: curated_content_resource "https://www.malacards.org/card/paramyotonia_congenita" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10947" xsd:anyURI
 
 [Term]
 id: MONDO:0008196
@@ -186044,7 +186046,7 @@ property_value: curated_content_resource "https://www.malacards.org/card/anderse
 [Term]
 id: MONDO:0008223
 name: hypokalemic periodic paralysis
-def: "Hypokalemic periodic paralysis (hypoPP) is characterized by episodes of muscle paralysis lasting from a few to 24-48 hours and associated with a fall in blood potassium levels." [Orphanet:681]
+def: "A rare genetic, muscle channelopathy characterized by recurrent episodic attacks of generalized muscle weakness associated with a decrease in blood potassium levels." [Orphanet:681]
 subset: doid {source="DOID:14452"}
 subset: doid_rare {source="DOID:14452"}
 subset: gard_rare {source="GARD:0006729", source="MONDO:GARD"}
@@ -186079,10 +186081,12 @@ xref: SCTID:82732003 {source="MONDO:equivalentTo", source="DOID:14452"}
 xref: UMLS:C0238358 {source="MEDGEN:116058", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 is_a: MONDO:0000995 {source="DOID:14452", source="MESH:D020514", source="Orphanet:681"} ! familial periodic paralysis
 is_a: MONDO:0016122 {source="MONDO:Redundant", source="Orphanet:681"} ! periodic paralysis
+is_a: MONDO:0019119 {source="Orphanet:681", source="PMID:32965961", source="https://orcid.org/0000-0001-5208-3432"} ! muscular channelopathy
 intersection_of: MONDO:0000995 ! familial periodic paralysis
 intersection_of: disease_has_feature HP:0002900 ! Hypokalemia
 disjoint_from: MONDO:0008224 ! hyperkalemic periodic paralysis
 property_value: curated_content_resource "https://www.malacards.org/card/hypokalemic_periodic_paralysis_type_1_2" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/11007" xsd:anyURI
 property_value: seeAlso "https://rarediseases.info.nih.gov/diseases/6729/hypokalemic-periodic-paralysis" xsd:anyURI {source="GARD:0006729"}
 
 [Term]
@@ -199376,7 +199380,7 @@ subset: orphanet_rare {source="Orphanet:83467"}
 subset: otar {source="MONDO:OTAR"}
 subset: rare
 synonym: "limbic encephalitis-neuromyotonia-hyperhidrosis-polyneuropathy syndrome" EXACT [Orphanet:83467]
-synonym: "Morvan's fibrillary chorea" EXACT []
+synonym: "Morvan's fibrillary chorea" EXACT [Orphanet:83467]
 xref: EFO:1001897 {source="MONDO:equivalentTo", source="MONDO:EFO"}
 xref: GARD:0009766 {source="MONDO:GARD"}
 xref: ICD10CM:G60.8 {source="Orphanet:83467"}
@@ -199384,8 +199388,10 @@ xref: MEDGEN:1632829 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: Orphanet:83467 {source="MONDO:equivalentTo"}
 xref: SCTID:763803004 {source="MONDO:equivalentTo"}
 xref: UMLS:C3854373 {source="MEDGEN:1632829", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
-is_a: MONDO:0019119 {source="EFO:1001897", source="Orphanet:83467"} ! muscular channelopathy
+is_a: MONDO:0002977 {source="PMID:29939664"} ! autoimmune disorder of the nervous system
+relationship: excluded_subClassOf MONDO:0019119 {source="EFO:1001897", source="Orphanet:83467", source="https://orcid.org/0000-0001-5208-3432"} ! muscular channelopathy
 property_value: curated_content_resource "https://www.malacards.org/card/neuropathy_hereditary_sensory_and_autonomic_type_iia" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/11007" xsd:anyURI
 
 [Term]
 id: MONDO:0008719
@@ -229140,9 +229146,11 @@ xref: NCIT:C84912 {source="MONDO:equivalentTo", source="DOID:2106"}
 xref: Orphanet:614 {source="MONDO:equivalentTo", source="DOID:2106"}
 xref: SCTID:726051002 {source="MONDO:equivalentTo"}
 is_a: MONDO:0019119 {source="Orphanet:614"} ! muscular channelopathy
+is_a: MONDO:0054869 {source="PMID:37489215"} ! nondystrophic myotonia
 relationship: excluded_subClassOf MONDO:0016121 {source="Orphanet:614", source="https://orcid.org/0000-0001-5208-3432"} ! obsolete congenital myotonia
 relationship: excluded_subClassOf MONDO:0019952 {source="DC-OMIM:255300", source="https://orcid.org/0000-0001-5208-3432"} ! congenital myopathy
 property_value: curated_content_resource "https://www.malacards.org/card/batten_turner_congenital_myopathy" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10947" xsd:anyURI
 
 [Term]
 id: MONDO:0009711
@@ -400856,21 +400864,17 @@ is_obsolete: true
 [Term]
 id: MONDO:0016110
 name: obsolete non-dystrophic myopathy
-def: "OBSOLETE. A group of rare skeletal muscle ion-channel disorders caused by genetic mutations in the sodium and chloride channel genes. It is characterized by altered membrane excitability resulting in skeletal muscle stiffness. This group of myotonias is distinct from myotonic dystrophy because of the absence of systemic features or progressive weakness." [NCIT:C122787]
-comment: Reason: grouping class. Term to consider: none
 subset: disease_grouping
 subset: ncit_rare {source="NCIT:C122787"}
 subset: ordo_group_of_disorders {source="Orphanet:206656"}
-synonym: "non dystrophic myotonia" EXACT []
-synonym: "non-dystrophic myotonia" EXACT []
-xref: NANDO:1200496 {source="MONDO:NANDO", source="https://orcid.org/0000-0003-0011-764X", source="https://orcid.org/0000-0002-0170-9172"}
-xref: NCIT:C122787 {source="MONDO:obsoleteEquivalent"}
 xref: Orphanet:206656 {source="MONDO:obsoleteEquivalent"}
-xref: SCTID:424795008 {source="MONDO:obsoleteEquivalent"}
 property_value: curated_content_resource "https://www.malacards.org/card/non_dystrophic_myopathy" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000231 MONDO:TermsMerged
 property_value: IAO:0000231 OMO:0001000 {source="MONDO:excludeGroupingPhenotype"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10947" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/5045" xsd:anyURI
 is_obsolete: true
+replaced_by: MONDO:0054869
 
 [Term]
 id: MONDO:0016111
@@ -463834,7 +463838,7 @@ property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/
 [Term]
 id: MONDO:0018959
 name: potassium-aggravated myotonia
-def: "Potassium-aggravated myotonia (PAM) is a muscular channelopathy presenting with a pure myotonia dramatically aggravated by potassium ingestion, with variable cold sensitivity and no episodic weakness. This group includes three forms: myotonia fluctuans, myotonia permanens, and acetazolamide-responsive myotonia." [Orphanet:612]
+def: "A muscular channelopathy presenting with a pure myotonia dramatically aggravated by potassium ingestion, with variable cold sensitivity and no episodic weakness. This group includes three forms: myotonia fluctuans, myotonia permanens, and acetazolamide-responsive myotonia." [Orphanet:612]
 subset: disease_grouping
 subset: gard_rare {source="GARD:0004459", source="MONDO:GARD"}
 subset: ncit {source="NCIT:C122788"}
@@ -463848,7 +463852,7 @@ synonym: "K+-aggravated myotonia" EXACT [Orphanet:612]
 synonym: "K-aggravated myotonia" EXACT [Orphanet:612]
 synonym: "myotonia congenita, atypical, acetazolamide-responsive" EXACT []
 synonym: "PAM" EXACT ABBREVIATION [NCIT:C122788, Orphanet:612]
-synonym: "Potassium aggravated myotonia" EXACT [NCIT:C122788]
+synonym: "potassium aggravated myotonia" EXACT [NCIT:C122788]
 xref: GARD:0004459 {source="MONDO:GARD"}
 xref: ICD10CM:G71.1 {source="Orphanet:612"}
 xref: icd11.foundation:1707250468 {source="MONDO:equivalentTo"}
@@ -463862,8 +463866,10 @@ xref: SCTID:702355008 {source="MONDO:equivalentTo"}
 xref: UMLS:C2931826 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:444151"}
 is_a: MONDO:0016120 {source="Orphanet:612"} ! myotonic syndrome
 is_a: MONDO:0019119 {source="Orphanet:612"} ! muscular channelopathy
+is_a: MONDO:0054869 {source="PMID:37489215"} ! nondystrophic myotonia
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/10591 {source="OMIM:608390"} ! SCN4A
 property_value: curated_content_resource "https://www.malacards.org/card/myotonia_potassium_aggravated" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10947" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/4521" xsd:anyURI
 
 [Term]
@@ -467946,7 +467952,7 @@ xref: Orphanet:71864 {source="MONDO:equivalentTo"}
 xref: Orphanet:98737 {source="MONDO:mondoIsBroaderThanSource"}
 xref: UMLS:C5681306 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:1842600"}
 is_a: MONDO:0019056 {source="Orphanet:71864"} ! neuromuscular disease
-is_a: MONDO:7770011 ! disease by molecular mechanism
+is_a: MONDO:7770011 {source="https://orcid.org/0000-0001-5208-3432"} ! disease by molecular mechanism
 property_value: curated_content_resource "https://www.malacards.org/card/muscular_channelopathy" xsd:anyURI {source="MONDO:MalaCards"}
 
 [Term]
@@ -498124,7 +498130,7 @@ is_a: MONDO:0018959 {source="MONDO:Redundant", source="NCIT:C122789", source="Or
 [Term]
 id: MONDO:0020482
 name: myotonia permanens
-def: "Myotonia permanens is a very rare, persistent and more severe form of potassium-aggravated myotonia (PAM)." [Orphanet:99735]
+def: "A very rare, persistent and more severe form of potassium-aggravated myotonia (PAM)." [Orphanet:99735]
 subset: gard_rare {source="GARD:0016905", source="MONDO:GARD"}
 subset: nord_rare {source="MONDO:NORD"}
 subset: ordo_disorder {source="Orphanet:99735"}
@@ -576691,14 +576697,21 @@ is_a: MONDO:0004567 {source="NCIT:C98979"} ! ileus
 [Term]
 id: MONDO:0054869
 name: nondystrophic myotonia
+def: "A group of rare skeletal muscle ion-channel disorders caused by genetic mutations in the sodium and chloride channel genes. It is characterized by altered membrane excitability resulting in skeletal muscle stiffness. This group of myotonias is distinct from myotonic dystrophy because of the absence of systemic features or progressive weakness." [NCIT:C122787]
 subset: gard_rare {source="GARD:0009852", source="MONDO:GARD"}
 subset: rare
-synonym: "NDM" RELATED ABBREVIATION [GARD:0009852]
+synonym: "NDM" EXACT ABBREVIATION [GARD:0009852, MEDGEN:419721]
+synonym: "non-dystrophic myotonia" EXACT [NCIT:C122787]
 xref: GARD:0009852 {source="MONDO:GARD"}
 xref: MEDGEN:419721 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: MESH:C536245 {source="MONDO:equivalentTo"}
+xref: NANDO:1200496 {source="MONDO:NANDO", source="https://orcid.org/0000-0003-0011-764X", source="https://orcid.org/0000-0002-0170-9172"}
+xref: NCIT:C122787 {source="MONDO:equivalentTo"}
+xref: SCTID:424795008 {source="MONDO:equivalentTo"}
 xref: UMLS:C2931139 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:419721"}
-is_a: MONDO:0016120 ! myotonic syndrome
+is_a: MONDO:0016120 {source="NCIT:C122787"} ! myotonic syndrome
+is_a: MONDO:0019119 {source="PMID:32965961"} ! muscular channelopathy
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10947" xsd:anyURI
 
 [Term]
 id: MONDO:0056795
