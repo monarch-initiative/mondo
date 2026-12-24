@@ -1075,17 +1075,16 @@ relationship: has_characteristic MONDO:0021152 {source="OMIMPS:206100"} ! inheri
 
 [Term]
 id: MONDO:0000105
-name: anemia, nonspherocytic hemolytic
-comment: Reason of obsoletion: out of scope - MONDO:excludePhenotype. Term to consider: congenital nonspherocytic hemolytic anemia-MONDO:0006506
+name: obsolete anemia, nonspherocytic hemolytic
 subset: gard_rare {source="GARD:0022711", source="MONDO:GARD"}
-subset: obsoletion_candidate
 subset: rare
 xref: GARD:0022711 {source="MONDO:GARD"}
-xref: MEDGEN:871250 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
-xref: UMLS:C4025735 {source="MEDGEN:871250", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
-is_a: MONDO:0006506 {source="https://orcid.org/0000-0001-5208-3432"} ! congenital nonspherocytic hemolytic anemia
+xref: MEDGEN:871250 {source="MONDO:obsoleteEquivalent", source="MONDO:MEDGEN"}
+xref: UMLS:C4025735 {source="MEDGEN:871250", source="MONDO:obsoleteEquivalent", source="MONDO:MEDGEN"}
+property_value: IAO:0000231 OMO:0001000 {source="MONDO:excludePhenotype"}
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/8893" xsd:anyURI
-property_value: IAO:0006012 "2025-06-01" xsd:string
+is_obsolete: true
+consider: MONDO:0006506
 
 [Term]
 id: MONDO:0000106
@@ -201698,8 +201697,9 @@ xref: MEDGEN:349245 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: MESH:C565953 {source="MONDO:equivalentTo"}
 xref: OMIM:206300 {source="MONDO:equivalentTo"}
 xref: UMLS:C1859786 {source="MEDGEN:349245", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
-is_a: MONDO:0000105 {source="DC-OMIM:206300"} ! anemia, nonspherocytic hemolytic
+is_a: MONDO:0006506 {source="OMIM:206300", source="https://orcid.org/0000-0001-5208-3432"} ! congenital nonspherocytic hemolytic anemia
 property_value: curated_content_resource "https://www.malacards.org/card/anemia_nonspherocytic_hemolytic_associated_with_abnormality_of_red_cell_membrane" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/8893" xsd:anyURI
 
 [Term]
 id: MONDO:0008790
@@ -201713,8 +201713,9 @@ xref: MEDGEN:395345 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: MESH:C565952 {source="MONDO:equivalentTo"}
 xref: OMIM:206400 {source="MONDO:equivalentTo"}
 xref: UMLS:C1859785 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:395345"}
-is_a: MONDO:0000105 {source="DC-OMIM:206400"} ! anemia, nonspherocytic hemolytic
+is_a: MONDO:0006506 {source="OMIM:206400", source="https://orcid.org/0000-0001-5208-3432"} ! congenital nonspherocytic hemolytic anemia
 property_value: curated_content_resource "https://www.malacards.org/card/anemia_nonspherocytic_hemolytic_possibly_due_to_defect_in_porphyrin_metabolism" xsd:anyURI {source="MONDO:MalaCards"}
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/8893" xsd:anyURI
 
 [Term]
 id: MONDO:0008791
@@ -252252,7 +252253,6 @@ xref: MESH:C567533 {source="MONDO:equivalentTo"}
 xref: OMIM:300908 {source="MONDO:equivalentTo"}
 xref: Orphanet:466026 {source="MONDO:equivalentTo"}
 xref: UMLS:C2720289 {source="MEDGEN:403555", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
-is_a: MONDO:0000105 {source="DC-OMIM:300908"} ! anemia, nonspherocytic hemolytic
 is_a: MONDO:0003664 ! hemolytic anemia
 is_a: MONDO:0005775 {source="https://clinicalgenome.org/affiliation/50147/"} ! G6PD deficiency
 is_a: MONDO:0006506 {source="OMIM:300908"} ! congenital nonspherocytic hemolytic anemia
@@ -252266,6 +252266,7 @@ property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/4985" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/6252" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/8665" xsd:anyURI
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/8893" xsd:anyURI
 
 [Term]
 id: MONDO:0010481
@@ -634412,7 +634413,7 @@ def: "Nonspherocytic hemolytic anemia that occurs in non-human animals." [MONDO:
 xref: OMIA:000433 {source="MONDO:equivalentTo"}
 is_a: MONDO:0005583 {source="OMIA:000433"} ! non-human animal disease
 intersection_of: MONDO:0005583 ! non-human animal disease
-intersection_of: MONDO:0700097 MONDO:0000105 ! cross-species analog anemia, nonspherocytic hemolytic
+intersection_of: MONDO:0700097 MONDO:0000105 ! cross-species analog obsolete anemia, nonspherocytic hemolytic
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/7225" xsd:anyURI
 
 [Term]
@@ -636543,7 +636544,7 @@ xref: OMIA:000433-9615 {source="MONDO:equivalentTo"}
 is_a: MONDO:1011407 {source="OMIA:000433", source="https://orcid.org/0000-0002-5002-8648"} ! nonspherocytic hemolytic anemia, non-human animal
 intersection_of: MONDO:0005583 ! non-human animal disease
 intersection_of: in_taxon NCBITaxon:9615 ! Canis lupus familiaris
-intersection_of: MONDO:0700097 MONDO:0000105 ! cross-species analog anemia, nonspherocytic hemolytic
+intersection_of: MONDO:0700097 MONDO:0000105 ! cross-species analog obsolete anemia, nonspherocytic hemolytic
 relationship: excluded_from_qc_check http://purl.obolibrary.org/obo/mondo/sparql/qc/general/qc-single-child.sparql
 relationship: in_taxon NCBITaxon:9615 {source="OMIA:000433-9615", source="https://orcid.org/0000-0002-5002-8648"} ! Canis lupus familiaris
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/7225" xsd:anyURI
