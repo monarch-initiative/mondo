@@ -38,12 +38,22 @@ We strive for uniqueness. **However, be careful when evaluating uniqueness**. Va
 
 ### Disease naming 
  
-Disease naming conventions are explained [here](https://mondo.monarchinitiative.org/pages/disease-naming/).  
+There are two main approaches to naming Mendelian diseases:
+
+- OMIM numbers the molecular subtypes of a disease (e.g. Noonan syndrome 1-13) and groups them in a phenotypic series ([PMID:32555417](https://pubmed.ncbi.nlm.nih.gov/32555417/))  
+- The dyadic approach names the gene and the phenotype, "GENE-related phenotype descriptor" (e.g. TPM2-related myopathy) ([PMID:39241757](https://pubmed.ncbi.nlm.nih.gov/39241757/))  
+
+In Mondo:
 
 - Mondo follows the OMIM naming conventions. Therefore, the disease name coming from OMIM will be preferentially the primary term label  
 - Term relabeling requests (e.g. gene-based labels) are addressed as follow:  
   - if the original term label comes from OMIM, the original label is retained and the requested new label is added as an "exact synonym". If the request comes for a ClinGen working group, the synonym type called ‘ClinGen label’ will be added.  
   - if the original term label does not come from OMIM, the term will be relabeled as requested (note that the original label will be added as an exact synonym)  
+
+Design patterns for gene-related diseases:
+
+- Diseases caused by germline variants in one gene follow [disease_series_by_gene](patterns/disease_series_by_gene.md) ([OMIM_disease_series_by_gene](patterns/OMIM_disease_series_by_gene.md) for OMIM disease series). The pattern also works for non-OMIM diseases.  
+- Diseases caused by somatic variants use `has material basis in somatic mutation in` in the logical definition, e.g. [MONDO:0010438](http://purl.obolibrary.org/obo/MONDO_0010438) 'paroxysmal nocturnal hemoglobinuria 1'. See [#4675](https://github.com/monarch-initiative/mondo/issues/4675) for the discussion.  
 
 
 ## Text definitions

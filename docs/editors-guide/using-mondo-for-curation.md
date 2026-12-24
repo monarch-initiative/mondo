@@ -47,7 +47,7 @@ You would annotate the term `MONDO:0018943 myofibrillar myopathy 6`. See Figure 
 
 ## Disease Naming
 
-- See the [Mondo Disease Naming guide](https://mondo.monarchinitiative.org/pages/disease-naming/).
+- See the [disease naming section](f-entities.md#disease-naming).
 
 ## Report issues
 
