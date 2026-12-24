@@ -319782,7 +319782,7 @@ xref: MESH:C567234 {source="MONDO:equivalentTo"}
 xref: OMIM:612621 {source="DOID:0070035", source="MONDO:equivalentTo"}
 xref: Orphanet:544254 {source="MONDO:equivalentTo"}
 xref: UMLS:C2675473 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:382611"}
-is_a: MONDO:0020071 {source="Orphanet:544254"} ! infantile epilepsy syndrome
+is_a: MONDO:0100022 {source="Orphanet:544254"} ! neonatal/infantile epilepsy syndrome
 is_a: MONDO:0100172 {source="MONDO:Redundant", source="OMIM:612621"} ! intellectual disability, autosomal dominant
 intersection_of: MONDO:0100172 ! intellectual disability, autosomal dominant
 intersection_of: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/11497 ! SYNGAP1
@@ -353880,8 +353880,8 @@ xref: Orphanet:369894 {source="OMIM:615476", source="MONDO:equivalentObsolete"}
 xref: UMLS:C3809624 {source="MEDGEN:815954", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 is_a: MONDO:0015159 {source="Orphanet:369894"} ! multiple congenital anomalies/dysmorphic syndrome-intellectual disability
 is_a: MONDO:0100062 {source="DC-OMIM:615476", source="DOID:0080413", source="OMIM:615476"} ! genetic developmental and epileptic encephalopathy
-relationship: excluded_subClassOf MONDO:0020071 {source="Orphanet:369894", source="https://orcid.org/0000-0001-5208-3432"} ! infantile epilepsy syndrome
-relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/29040 {source="OMIM:615476"} ! SZT2
+relationship: excluded_subClassOf MONDO:0020071 {source="Orphanet:369894", source="https://orcid.org/0000-0001-5208-3432"} ! obsolete infantile epilepsy syndrome
+relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/29040 {source="MONDO:mim2gene_medgen", source="OMIM:615476"} ! SZT2
 property_value: curated_content_resource "https://www.malacards.org/card/developmental_and_epileptic_encephalopathy_18" xsd:anyURI {source="MONDO:MalaCards"}
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/4521" xsd:anyURI
 
@@ -390668,9 +390668,11 @@ subset: gard_rare {source="GARD:0020076", source="MONDO:GARD"}
 subset: nord_rare {source="MONDO:NORD"}
 subset: orphanet {source="Orphanet:166311"}
 subset: rare
-xref: GARD:0020076 {source="MONDO:GARD"}
-xref: Orphanet:166311 {source="MONDO:equivalentObsolete"}
-is_a: MONDO:0020071 {source="Orphanet:166311"} ! infantile epilepsy syndrome
+xref: GARD:20076 {source="MONDO:GARD"}
+xref: MEDGEN:1842641 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
+xref: Orphanet:166311 {source="MONDO:equivalentTo"}
+xref: UMLS:C5680426 {source="MEDGEN:1842641", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
+is_a: MONDO:0100022 {source="Orphanet:166311"} ! neonatal/infantile epilepsy syndrome
 property_value: curated_content_resource "https://www.malacards.org/card/benign_partial_infantile_seizures" xsd:anyURI {source="MONDO:MalaCards"}
 
 [Term]
@@ -398771,7 +398773,7 @@ xref: MEDGEN:1390817 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: Orphanet:1943 {source="MONDO:equivalentTo"}
 xref: SCTID:724274009 {source="MONDO:equivalentTo"}
 xref: UMLS:C4510564 {source="MONDO:equivalentTo", source="MONDO:MEDGEN", source="MEDGEN:1390817"}
-is_a: MONDO:0020071 {source="Orphanet:1943"} ! infantile epilepsy syndrome
+is_a: MONDO:0100022 {source="Orphanet:1943"} ! neonatal/infantile epilepsy syndrome
 relationship: has_characteristic HP:0003593 {source="Orphanet:1943"} ! Infantile onset
 property_value: curated_content_resource "https://www.malacards.org/card/early_onset_progressive_encephalopathy_with_migrant_continuous_myoclonus" xsd:anyURI {source="MONDO:MalaCards"}
 property_value: seeAlso "https://rarediseases.info.nih.gov/diseases/2995/infant-epilepsy-with-migrant-focal-crisis" xsd:anyURI {source="GARD:0002995"}
@@ -444728,7 +444730,7 @@ xref: MEDGEN:1642042 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: Orphanet:352596 {source="MONDO:equivalentTo"}
 xref: SCTID:763349002 {source="MONDO:equivalentTo"}
 xref: UMLS:C4706413 {source="MEDGEN:1642042", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
-is_a: MONDO:0020071 {source="Orphanet:352596"} ! infantile epilepsy syndrome
+is_a: MONDO:0100022 {source="Orphanet:352596"} ! neonatal/infantile epilepsy syndrome
 relationship: has_characteristic HP:0003593 {source="Orphanet:352596"} ! Infantile onset
 property_value: curated_content_resource "https://www.malacards.org/card/progressive_myoclonic_epilepsy_with_dystonia" xsd:anyURI {source="MONDO:MalaCards"}
 
@@ -449046,7 +449048,7 @@ xref: MEDGEN:1654958 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 xref: Orphanet:391316 {source="MONDO:equivalentTo"}
 xref: UMLS:C4750853 {source="MEDGEN:1654958", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 is_a: MONDO:0015653 {source="Orphanet:391316"} ! monogenic epilepsy
-is_a: MONDO:0020071 {source="Orphanet:391316"} ! infantile epilepsy syndrome
+is_a: MONDO:0100022 {source="Orphanet:391316"} ! neonatal/infantile epilepsy syndrome
 relationship: has_characteristic HP:0003593 {source="Orphanet:391316"} ! Infantile onset
 property_value: curated_content_resource "https://www.malacards.org/card/infantile_onset_mesial_temporal_lobe_epilepsy_with_severe_cognitive_regression" xsd:anyURI {source="MONDO:MalaCards"}
 
@@ -455306,7 +455308,7 @@ xref: Orphanet:442835 {source="MONDO:equivalentTo"}
 xref: UMLS:C5680057 {source="MEDGEN:1826068", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 is_a: MONDO:0019216 {source="PMID:33340416"} ! inborn disorder of amino acid transport
 is_a: MONDO:0020070 {source="Orphanet:442835"} ! neonatal epilepsy syndrome
-is_a: MONDO:0020071 {source="Orphanet:442835"} ! infantile epilepsy syndrome
+is_a: MONDO:0100022 {source="Orphanet:442835"} ! neonatal/infantile epilepsy syndrome
 relationship: curated_content_resource https://search.clinicalgenome.org/kb/conditions/MONDO:0018614 {source="MONDO:CLINGEN"}
 relationship: has_characteristic HP:0003593 {source="Orphanet:442835"} ! Infantile onset
 property_value: curated_content_resource "https://www.malacards.org/card/non_specific_early_onset_epileptic_encephalopathy" xsd:anyURI {source="MONDO:MalaCards"}
@@ -477793,8 +477795,8 @@ xref: NANDO:1200596 {source="MONDO:NANDO", source="https://orcid.org/0000-0003-0
 xref: Orphanet:86908 {source="MONDO:equivalentTo"}
 xref: SCTID:230407006 {source="MONDO:equivalentTo"}
 xref: UMLS:C0549118 {source="MEDGEN:639806", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
-is_a: MONDO:0020071 {source="Orphanet:86908"} ! infantile epilepsy syndrome
 is_a: MONDO:0020072 {source="MONDO:0018200-obsoleted", source="https://github.com/monarch-initiative/mondo/pull/2571/"} ! childhood-onset epilepsy syndrome
+is_a: MONDO:0100022 {source="Orphanet:86908"} ! neonatal/infantile epilepsy syndrome
 is_a: MONDO:0800500 {source="https://www.epilepsydiagnosis.org/syndrome/epilepsy-syndrome-groupoverview.html"} ! childhood-onset epilepsy syndrome with developmental and/or epileptic encephalopathy
 relationship: has_characteristic HP:0003593 {source="Orphanet:86908"} ! Infantile onset
 relationship: has_characteristic MONDO:0700005 {source="Orphanet:86908"} ! idiopathic
@@ -477857,7 +477859,7 @@ xref: Orphanet:86913 {source="MONDO:equivalentObsolete"}
 xref: UMLS:C4755298 {source="MEDGEN:1661865", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 is_a: MONDO:0100022 {source="https://orcid.org/0000-0001-8486-0558", source="https://www.epilepsydiagnosis.org/syndrome/menpd-overview.html"} ! neonatal/infantile epilepsy syndrome
 is_a: MONDO:0100577 {source="https://orcid.org/0000-0001-5208-3432"} ! myoclonic epilepsy
-relationship: excluded_subClassOf MONDO:0020071 {source="Orphanet:86913", source="https://orcid.org/0000-0001-5208-3432"} ! infantile epilepsy syndrome
+relationship: excluded_subClassOf MONDO:0020071 {source="Orphanet:86913", source="https://orcid.org/0000-0001-5208-3432"} ! obsolete infantile epilepsy syndrome
 property_value: curated_content_resource "https://www.malacards.org/card/myoclonic_epilepsy_in_non_progressive_encephalopathies" xsd:anyURI {source="MONDO:MalaCards"}
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/7700" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/8602" xsd:string
@@ -490605,27 +490607,11 @@ property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/
 
 [Term]
 id: MONDO:0020071
-name: infantile epilepsy syndrome
-def: "An epilepsy syndrome that occurs between 28 days to one year of life." [MONDO:design_pattern]
-comment: This type of grouping class represents an older way of classifying diseases, and represented here https://www.epilepsydiagnosis.org/index.html. This term will be obsoleted and be merged with MONDO:0100022 neonatal/infantile epilepsy syndrome'
-subset: disease_grouping
-subset: gard_rare {source="GARD:0019436", source="MONDO:GARD"}
-subset: obsoletion_candidate
-subset: otar {source="MONDO:OTAR"}
-subset: rare
-synonym: "epilepsy syndrome of infancy" EXACT [MONDO:design_pattern, MONDO:patterns/infantile]
-synonym: "infantile epilepsy syndrome" EXACT [] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
-synonym: "infantile onset epilepsy syndrome" EXACT [MONDO:design_pattern, MONDO:patterns/infantile]
-xref: GARD:0019436 {source="MONDO:GARD"}
-xref: ICD10CM:G40.4 {source="Orphanet:98258"}
-xref: Orphanet:98258 {source="MONDO:equivalentObsolete"}
-is_a: MONDO:0015650 {source="MONDO:Redundant", source="Orphanet:98258"} ! epilepsy syndrome
-intersection_of: MONDO:0015650 ! epilepsy syndrome
-intersection_of: has_characteristic HP:0003593 ! Infantile onset
-property_value: curated_content_resource "https://www.malacards.org/card/infantile_epilepsy_syndrome" xsd:anyURI {source="MONDO:MalaCards"}
-property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/1640" xsd:anyURI
+name: obsolete infantile epilepsy syndrome
+property_value: IAO:0000231 MONDO:TermsMerged
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/8668" xsd:anyURI
-property_value: IAO:0006012 "2025-08-01" xsd:string
+is_obsolete: true
+replaced_by: MONDO:0100022
 
 [Term]
 id: MONDO:0020072
@@ -579146,23 +579132,32 @@ property_value: seeAlso "https://www.epilepsydiagnosis.org/syndrome/idiophatic-p
 [Term]
 id: MONDO:0100022
 name: neonatal/infantile epilepsy syndrome
-def: "An epilepsy sydrome that has an onset during the neonatal or infantile stage of life." []
-comment: This type of grouping class represents an older way of classifying diseases, and represented here https://www.epilepsydiagnosis.org/index.html. Reason of obsoletion: out of scope - MONDO:excludeHistoricalDisease. Term to consider: -
-subset: inferred_rare
-subset: obsoletion_candidate
-subset: ordo_group_of_disorders {source="Orphanet:693802"}
-subset: orphanet {source="Orphanet:693802"}
+def: "An epilepsy sydrome that has an onset during the neonatal or infantile stage of life." [https://orcid.org/0000-0001-5208-3432, MONDO:patterns/infantile]
+comment: This type of grouping class represents an older way of classifying diseases, and represented here https://www.epilepsydiagnosis.org/index.html.
+subset: clingen {source="MONDO:CLINGEN"}
+subset: disease_grouping
+subset: gard_rare {source="GARD:19436", source="MONDO:GARD"}
+subset: obsoletion_protected
+subset: ordo_group_of_disorders {source="Orphanet:98258"}
+subset: otar {source="MONDO:OTAR"}
 subset: rare
-xref: MEDGEN:1897260 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
-xref: Orphanet:693802 {source="MONDO:equivalentTo"}
-xref: UMLS:C6012369 {source="MEDGEN:1897260", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
+synonym: "epilepsy syndrome of infancy" EXACT [MONDO:design_pattern, MONDO:patterns/infantile]
+synonym: "infantile epilepsy syndrome" EXACT [Orphanet:98258] {OMO:0002001="https://w3id.org/information-resource-registry/clingen"}
+synonym: "infantile onset epilepsy syndrome" EXACT [MONDO:design_pattern, MONDO:patterns/infantile]
+xref: GARD:19436 {source="MONDO:GARD"}
+xref: ICD10CM:G40.4 {source="Orphanet:98258/attributed", source="Orphanet:98258/ntbt", source="Orphanet:98258"}
+xref: MEDGEN:1826124 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
+xref: Orphanet:98258 {source="MONDO:equivalentTo"}
+xref: UMLS:C5681523 {source="MEDGEN:1826124", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
 is_a: MONDO:0015650 {source="https://orcid.org/0000-0001-5208-3432"} ! epilepsy syndrome
+relationship: curated_content_resource https://search.clinicalgenome.org/kb/conditions/MONDO:0100207 {source="MONDO:CLINGEN"}
 property_value: http://purl.org/dc/elements/1.1/date "2018-06-22T23:34:03Z" xsd:dateTime
 property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0001-5208-3432
 property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0001-8486-0558
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/1640" xsd:anyURI
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/5740" xsd:anyURI
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/7700" xsd:anyURI
-property_value: IAO:0006012 "2024-09-01" xsd:string
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/8668" xsd:anyURI
 
 [Term]
 id: MONDO:0100023
@@ -579172,10 +579167,7 @@ comment: Some cases have seizure onset just outside of the neonatal period (in t
 subset: obsoletion_protected
 synonym: "self-limited familial and non-familial neonatal seizures" EXACT [https://orcid.org/0000-0001-8486-0558, https://www.epilepsydiagnosis.org/syndrome/self-limited-neonatal-overview.html]
 synonym: "self-limited familial neonatal-infantile epilepsy" NARROW []
-xref: MEDGEN:65082 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
-xref: UMLS:C0220669 {source="MEDGEN:65082", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
-is_a: MONDO:0100207 {source="https://clinicalgenome.org/affiliation/40005/"} ! infantile-onset epilepsy
-relationship: excluded_subClassOf MONDO:0100022 {source="https://orcid.org/0000-0001-5208-3432", source="https://orcid.org/0000-0001-8486-0558"} ! neonatal/infantile epilepsy syndrome
+is_a: MONDO:0100022 {source="https://clinicalgenome.org/affiliation/40005/"} ! neonatal/infantile epilepsy syndrome
 property_value: http://purl.org/dc/elements/1.1/date "2018-06-22T23:38:16Z" xsd:dateTime
 property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0001-5208-3432
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/4940" xsd:anyURI
@@ -579193,10 +579185,7 @@ subset: gard_rare {source="GARD:0027273", source="MONDO:GARD"}
 subset: rare
 synonym: "self-limited familial and non-familial infantile seizures" EXACT [https://clinicalgenome.org/affiliation/40005/]
 synonym: "SeLFIE" EXACT ABBREVIATION [https://www.epilepsydiagnosis.org/syndrome/benign-fam-nonfam-infantile-overview.html]
-xref: GARD:0027273 {source="MONDO:GARD"}
-xref: MEDGEN:1806836 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
-xref: UMLS:C5575231 {source="MEDGEN:1806836", source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
-is_a: MONDO:0100207 {source="https://clinicalgenome.org/affiliation/40005/"} ! infantile-onset epilepsy
+is_a: MONDO:0100022 {source="https://clinicalgenome.org/affiliation/40005/"} ! neonatal/infantile epilepsy syndrome
 is_a: MONDO:0800488 {source="https://www.epilepsydiagnosis.org/syndrome/benign-fam-nonfam-infantile-overview.html"} ! neonatal/infantile-onset self-limited epilepsy syndrome
 property_value: http://purl.org/dc/elements/1.1/date "2018-06-22T23:46:09Z" xsd:dateTime
 property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0001-5208-3432
@@ -582369,18 +582358,11 @@ property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/
 
 [Term]
 id: MONDO:0100207
-name: infantile-onset epilepsy
-def: "Epilepsy starting in the first 12 months of life, including self-limiting and refractory seizures, and epilepsies with and without developmental disorders." [https://clinicalgenome.org/affiliation/40005/]
-comment: Note, this differs from MONDO:0020071 'infantile epilepsy syndrome', as there are forms of this disease that do not have a syndromic presentation. This term is scheduled for obsoletion as it will be merged with MONDO:0100022 'neonatal/infantile epilepsy syndrome'
-subset: clingen {source="MONDO:CLINGEN"}
-subset: obsoletion_candidate
-subset: otar {source="MONDO:OTAR"}
-is_a: MONDO:0005027 {source="https://clinicalgenome.org/affiliation/40005/"} ! epilepsy
-relationship: curated_content_resource https://search.clinicalgenome.org/kb/conditions/MONDO:0100207 {source="MONDO:CLINGEN"}
-property_value: http://purl.org/dc/terms/creator https://orcid.org/0000-0001-5208-3432
-property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/5740" xsd:anyURI
+name: obsolete infantile-onset epilepsy
+property_value: IAO:0000231 MONDO:TermsMerged
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/8668" xsd:anyURI
-property_value: IAO:0006012 "2025-08-01" xsd:string
+is_obsolete: true
+replaced_by: MONDO:0100022
 
 [Term]
 id: MONDO:0100208
@@ -600003,6 +599985,7 @@ comment: This term is scheduled to be merged with MONDO:0100023 self-limited fam
 subset: gard_rare {source="GARD:0026572", source="MONDO:GARD"}
 subset: obsoletion_candidate
 subset: rare
+synonym: "self-limited neonatal epilepsy" EXACT [https://www.epilepsydiagnosis.org/syndrome/self-limited-neonatal-overview.html]
 synonym: "SeLNE" EXACT ABBREVIATION [https://www.epilepsydiagnosis.org/syndrome/self-limited-neonatal-overview.html]
 xref: GARD:0026572 {source="MONDO:GARD"}
 is_a: MONDO:0800488 {source="https://orcid.org/0009-0008-4499-6539", source="https://www.epilepsydiagnosis.org/syndrome/self-limited-neonatal-overview.html"} ! neonatal/infantile-onset self-limited epilepsy syndrome
