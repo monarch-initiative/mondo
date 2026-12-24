@@ -466442,7 +466442,8 @@ replaced_by: MONDO:0004069
 [Term]
 id: MONDO:0019056
 name: neuromuscular disease
-def: "Any disease that impairs the functioning of the muscles, either directly, being pathologies of the voluntary muscle, or indirectly, being pathologies of nerves or neuromuscular junctions." [Wikipedia:Neuromuscular_disease]
+def: "A disease characterized by and originating in the primary impairment of the development, structure, degeneration, or function, including loss of function, of the motor neurons, peripheral nerves, neuromuscular junction, or skeletal muscle fibers." [https://orcid.org/0000-0002-4142-7153]
+comment: Secondary or externally caused conditions (e.g., injury) are excluded.
 subset: clingen {source="MONDO:CLINGEN"}
 subset: disease_grouping
 subset: doid {source="DOID:440"}
@@ -466451,6 +466452,7 @@ subset: orphanet {source="Orphanet:68381"}
 subset: otar {source="MONDO:OTAR"}
 synonym: "nerve and muscle disorder" EXACT [ISBN-13:978-1-259-64403-0]
 synonym: "neuromuscular disease" EXACT [DOID:440, MONDO:0002986, Orphanet:68381]
+synonym: "neuromuscular disorder" EXACT [https://orcid.org/0000-0001-5208-3432]
 xref: DOID:440 {source="MONDO:equivalentTo"}
 xref: EFO:1001902 {source="MONDO:equivalentTo", source="MONDO:EFO"}
 xref: ICD10CM:G70-G73 {source="https://github.com/monarch-initiative/mondo/issues/4536", source="https://orcid.org/0000-0001-5208-3432", source="https://orcid.org/0000-0002-4142-7153"}
@@ -466472,6 +466474,7 @@ is_a: MONDO:0005071 {source="ISBN-13:978-1-259-64403-0"} ! nervous system disord
 relationship: curated_content_resource https://search.clinicalgenome.org/kb/conditions/MONDO:0019056 {source="MONDO:CLINGEN"}
 property_value: curated_content_resource "https://www.malacards.org/card/neuromuscular_disease" xsd:anyURI {source="MONDO:MalaCards"}
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10487" xsd:anyURI
+property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10815" xsd:anyURI
 
 [Term]
 id: MONDO:0019057
