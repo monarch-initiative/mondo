@@ -98223,9 +98223,8 @@ property_value: curated_content_resource "https://www.malacards.org/card/lower_g
 
 [Term]
 id: MONDO:0004714
-name: atrophic muscular disease
-def: "A group of primary or secondary disorders affecting the muscles. It is characterized by an abnormal reduction in the muscle volume and atrophy. The atrophy may be caused by diseases of the muscle tissues or diseases of the peripheral nerves." [NCIT:P378]
-comment: This term is scheduled for obsoletion based on the fact that it is a grouping class (classification not supported in Mondo). After obsoletion, this term will not have a replacement ID, but one could consider the following term: -
+name: obsolete atrophic muscular disease
+def: "OBSOLETE. A group of primary or secondary disorders affecting the muscles. It is characterized by an abnormal reduction in the muscle volume and atrophy. The atrophy may be caused by diseases of the muscle tissues or diseases of the peripheral nerves." [NCIT:P378]
 subset: doid {source="DOID:913"}
 subset: gard_rare {source="GARD:0024096", source="MONDO:GARD"}
 subset: ncit {source="NCIT:C84574"}
@@ -98233,16 +98232,15 @@ subset: ncit_rare {source="NCIT:C84574"}
 subset: obsoletion_candidate
 subset: rare
 synonym: "atrophic muscular disorder" EXACT [NCIT:C84574]
-xref: DOID:913 {source="MONDO:equivalentTo"}
+xref: DOID:913 {source="MONDO:obsoleteEquivalent"}
 xref: GARD:0024096 {source="MONDO:GARD"}
-xref: MEDGEN:156267 {source="MONDO:equivalentTo", source="MONDO:MEDGEN"}
+xref: MEDGEN:156267 {source="MONDO:obsoleteEquivalent", source="MONDO:MEDGEN"}
 xref: MESH:D020966 {source="DOID:913"}
-xref: NCIT:C84574 {source="MONDO:equivalentTo", source="DOID:913"}
-xref: UMLS:C0752352 {source="MONDO:equivalentTo", source="MEDGEN:156267", source="MONDO:MEDGEN"}
-is_a: MONDO:0003939 {source="DOID:913"} ! muscle tissue disorder
-is_a: MONDO:0019056 {source="DOID:913"} ! neuromuscular disease
+xref: NCIT:C84574 {source="MONDO:obsoleteEquivalent", source="DOID:913"}
+xref: UMLS:C0752352 {source="MONDO:obsoleteEquivalent", source="MEDGEN:156267", source="MONDO:MEDGEN"}
+property_value: IAO:0000231 OMO:0001000 {source="MONDO:excludeGrouping"}
 property_value: IAO:0000233 "https://github.com/monarch-initiative/mondo/issues/10816" xsd:anyURI
-property_value: IAO:0006012 "2027-01-01" xsd:string
+is_obsolete: true
 
 [Term]
 id: MONDO:0004715
