@@ -1,0 +1,59 @@
+# Draft. This belongs in .github/workflows/ on master: GitHub only runs schedules from the default branch.
+#
+# Once a month, tops up the contributors data (scripts/contributors/update.mjs on gh-pages) with what
+# changed since the last run, commits it to the contributors-data branch, and rebuilds the website.
+# The first back-fill is pushed to contributors-data by hand; this only runs incremental updates.
+# An incremental run is a few dozen requests, far under the 1,000 requests per hour of GITHUB_TOKEN.
+name: Update contributors data
+
+on:
+  schedule:
+    # The 2nd of each month, after the monthly release
+    - cron: '0 6 2 * *'
+  workflow_dispatch:
+
+concurrency:
+  group: contributors-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.repository == 'monarch-initiative/mondo'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the script
+        uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: site
+          sparse-checkout: scripts/contributors
+      - name: Check out the data
+        uses: actions/checkout@v7
+        with:
+          ref: contributors-data
+          path: data
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Fetch new contributions
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node site/scripts/contributors/update.mjs --data data/contributors.json
+      - name: Commit to contributors-data
+        working-directory: data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add contributors.json
+          git commit -m "Update contributors data" || exit 0
+          git push origin contributors-data
+
+  rebuild:
+    needs: update
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: monarch-initiative/mondo/.github/workflows/deploy-site.yml@gh-pages

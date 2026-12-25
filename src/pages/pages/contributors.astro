@@ -2,6 +2,12 @@
 import Page from "../../layouts/Page.astro";
 import { url } from "../../lib/data";
 import { GOVERNANCE_LIVE, governance } from "../../lib/governance";
+import { loadContributors, TYPES } from "../../lib/contributors";
+
+const contributors = await loadContributors();
+const people = contributors.contributors;
+const updated = new Date(contributors.generated_at).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+const avatar = (src: string) => `${src}${src.includes("?") ? "&" : "?"}s=112`;
 
 // The ways to contribute, from the Mondo Governance and Operations docs. Until that site is published,
 // the cards show without links. The community calls card always links to our own page.
@@ -53,7 +59,30 @@ const actions = [...governance.routes]
     <h2 id="thanks">Thank you for contributing</h2>
     <p>Mondo is built by hundreds of people who request terms, report issues, share expertise and write code.</p>
     <p>We appreciate every one of you.</p>
-    <p class="thanks-link"><a class="btn-team" href="https://github.com/monarch-initiative/mondo/graphs/contributors">See our contributors on GitHub</a></p>
+  </section>
+
+  <section class="block people-block" aria-labelledby="people">
+    <h2 id="people">Contributors on GitHub</h2>
+    <p class="lede-sm">{people.length.toLocaleString("en-US")} people have opened issues and pull requests, commented, reviewed or committed in <a href="https://github.com/monarch-initiative/mondo">mondo</a> and <a href="https://github.com/monarch-initiative/mondo-ingest">mondo-ingest</a>. Counted from public GitHub activity, last updated {updated}.</p>
+    <ul class="people">
+      {people.map((p) => (
+        <li>
+          {p.avatar
+            ? <img src={avatar(p.avatar)} alt="" width="56" height="56" loading="lazy" decoding="async" />
+            : <span class="avatar-blank" aria-hidden="true"></span>}
+          <div class="who">
+            {p.name && <span class="p-name">{p.name}</span>}
+            <a class="p-handle" href={`https://github.com/${p.handle}`}>@{p.handle}</a>
+            <span class="p-total">{p.total.toLocaleString("en-US")} contributions{p.first && `, since ${p.first.slice(0, 4)}`}</span>
+            <ul class="p-counts">
+              {TYPES.filter((t) => p.counts[t.key]).map((t) => (
+                <li>{t.label} <b>{p.counts[t.key].toLocaleString("en-US")}</b></li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      ))}
+    </ul>
   </section>
   <section class="team-band" aria-labelledby="team">
     <div>
@@ -92,7 +121,17 @@ const actions = [...governance.routes]
   .thanks { margin: 40px 0 24px; padding: 22px 26px; border-left: 4px solid var(--teal-deep); border-radius: 0 var(--radius-lg) var(--radius-lg) 0; background: #fff; border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .thanks p { margin: 0; text-wrap: pretty; }
   .thanks p + p { margin-top: 4px; }
-  .thanks p.thanks-link { margin-top: 14px; }
+  .people-block { padding: 8px 0 40px; }
+  .people { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .people > li { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  .people img, .avatar-blank { flex: none; width: 56px; height: 56px; border-radius: 50%; background: var(--teal-wash); }
+  .who { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .p-name { font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+  .p-handle { color: var(--teal-deep); font-weight: 500; overflow-wrap: anywhere; }
+  .p-total { font-size: 0.88rem; color: var(--ink-soft); }
+  .p-counts { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+  .p-counts li { font-size: 0.78rem; padding: 2px 8px; border-radius: 999px; background: var(--teal-wash); color: var(--ink-soft); }
+  .p-counts b { font-weight: 600; color: var(--teal-deep); }
   .btn-team { display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border-radius: 999px; background: var(--teal-deep); color: #fff; text-decoration: none; font-weight: 500; }
   .btn-team:hover { background: #003d43; color: #fff; }
   .btn-team:focus-visible { outline: 3px solid var(--teal-deep); outline-offset: 3px; }
