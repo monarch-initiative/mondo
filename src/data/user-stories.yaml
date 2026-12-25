@@ -1,0 +1,95 @@
+# User stories, shown on /pages/users/ in this order.
+# Each story says how Mondo is used there. Every claim links to a public source
+# (the user's own page, docs, paper or announcement) that states it.
+# Fields: name, url (the user's homepage), kind (short tag), story (Markdown links allowed)
+# No logos: add one only if the user publishes it under a licence that allows reuse.
+
+- name: Every Cure
+  url: https://everycure.org/
+  kind: Drug repurposing
+  story: >-
+    Every Cure's MATRIX project makes candidate suggestions for drug repurposing.
+    Its disease list, the set of diseases MATRIX scores drugs against, is extracted from Mondo
+    and then enriched with curated annotations. Mondo subsets such as the Harrison's view
+    are used to group diseases, for example to split training and test sets by disease area
+    ([MATRIX disease list docs](https://docs.dev.everycure.org/pipeline/data/drug_disease_lists/)).
+    The list is published on [Hugging Face](https://huggingface.co/datasets/everycure/disease-list) under CC BY 4.0.
+
+- name: NORD
+  url: https://rarediseases.org/
+  kind: Patient advocacy
+  story: >-
+    The National Organization for Rare Disorders builds its
+    [Rare Disease Database](https://rarediseases.org/rare-diseases/) from established rare disease
+    ontologies, in close collaboration with Mondo, Orphanet and OMIM.
+    NORD also maintains a spreadsheet of Mondo IDs that updates the `nord_rare` subset in Mondo every month
+    ([Rare Diseases](/pages/rare-disease/)).
+
+- name: ClinGen
+  url: https://clinicalgenome.org/
+  kind: Clinical genomics
+  story: >-
+    ClinGen's Gene Curation Expert Panels classify the evidence that a gene causes a disease.
+    In ClinGen's curation interfaces (GCI and VCI), the disease is entered as a Mondo ID
+    ([GCI and VCI help](https://vci-gci-docs.clinicalgenome.org/vci-gci-docs/external-tools/mondo-search-help)),
+    so the published gene validity curations are annotated with Mondo IDs.
+    Open Targets reported that this made mapping ClinGen's curations into its platform nearly automatic
+    ([Open Targets blog](https://blog.opentargets.org/introducing-clingen-gene-validity-curations/)).
+
+- name: IMO Health and Epic
+  url: https://www.imohealth.com/
+  kind: Electronic health records
+  story: >-
+    IMO Health mapped nearly 5,000 new rare disease diagnoses and more than 25,000 existing IMO terms to Mondo.
+    Clinicians document with the IMO terms they know, and those terms are connected to Mondo IDs behind the scenes
+    ([IMO Health](https://www.imohealth.com/resources/operationalizing-rare-disease-knowledge-in-clinical-workflows/)).
+    Since Epic's February 2026 software update, health systems that use IMO Core can use Mondo disease codes
+    directly in Epic EHRs, and UNC Health planned to make them available across its 20 hospitals and more than 900 clinics within the year
+    ([UNC Health](https://news.unchealthcare.org/2026/02/unc-health-launches-revolutionary-coding-standard-to-transform-rare-disease-diagnosis-nationwide/)).
+
+- name: GenCC
+  url: https://thegencc.org/
+  kind: Gene-disease validity
+  story: >-
+    The Gene Curation Coalition brings together gene-disease validity classifications from many submitters.
+    It maps every submitted disease term (OMIM, Orphanet or Mondo) to Mondo and shows the Mondo ID on each entry.
+    Its gene pages count "disease equivalents" as the number of distinct Mondo terms with a reported association
+    ([GenCC FAQ](https://thegencc.org/faq/)).
+
+- name: NCBI MedGen
+  url: https://www.ncbi.nlm.nih.gov/medgen/
+  kind: Clinical reference
+  story: >-
+    MedGen loads Mondo every month: its terms, identifiers, definitions, and its mappings to GARD,
+    OMIM phenotypic series and Orphanet. Orphanet concepts are processed into MedGen based on the
+    mappings Mondo establishes each month
+    ([MedGen data sources](https://www.ncbi.nlm.nih.gov/medgen/docs/data/)).
+
+- name: EMBL-EBI
+  url: https://www.ebi.ac.uk/
+  kind: Research data
+  story: >-
+    The Experimental Factor Ontology (EFO) mapped its disease branch to Mondo and imports the mapped Mondo terms.
+    Terms imported from Mondo keep their Mondo IDs. EFO is the core ontology for
+    [Open Targets](https://www.opentargets.org/) and is used for the
+    [NHGRI-EBI GWAS Catalog](https://www.ebi.ac.uk/gwas/)
+    ([EFO](https://github.com/EBISPOT/efo)).
+
+- name: RCSB PDB
+  url: https://www.rcsb.org/
+  kind: Structural biology
+  story: >-
+    The Protein Data Bank's Disease Ontology browser is built on Mondo. Mondo diseases are mapped to UniProt
+    sequences by the IDG Knowledge Management Center, so users can browse disease terms, or enter a Mondo ID,
+    and find the PDB entities associated with a disease
+    ([RCSB PDB help](https://www.rcsb.org/docs/search-and-browse/browse-options/disease-ontology)).
+
+- name: GA4GH
+  url: https://www.ga4gh.org/
+  kind: Standards
+  story: >-
+    The GA4GH Phenopacket schema recommends Mondo, OMIM or Orphanet terms for rare disease diagnoses
+    ([Phenopackets docs](https://phenopacket-schema.readthedocs.io/en/latest/disease.html)).
+    In May 2026, GA4GH named Mondo the first resource recognised under its endorsement programme
+    for externally developed standards
+    ([GA4GH announcement](https://www.ga4gh.org/news_item/ga4gh-launches-formal-endorsement-programme-for-externally-developed-standards-mondo-disease-ontology-named-first-recognised-resource/)).

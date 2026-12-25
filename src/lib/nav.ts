@@ -13,6 +13,7 @@ export const nav: NavItem[] = [
     children: [
       { label: "What is Mondo?", href: "/pages/what-is-mondo/", blurb: "An introduction to Mondo and why it exists" },
       { label: "Sources", href: "/pages/sources/", blurb: "Resources Mondo integrates and aligns with" },
+      { label: "User stories", href: "/pages/users/", blurb: "How organisations use Mondo" },
       { label: "Team", href: "/pages/team/", blurb: "The people who build and maintain Mondo" },
       { label: "Funding", href: "/pages/funding/", blurb: "Grants that support Mondo" },
     ],

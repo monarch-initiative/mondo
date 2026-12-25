@@ -26,6 +26,7 @@ Most updates are a single entry in a YAML (a plain-text data format) file. No HT
 | Workshops | `src/data/workshops.yaml` |
 | Team | `src/data/team.yaml` (photos go in `public/img/team/`) |
 | Funding | `src/data/funding.yaml` |
+| User stories | `src/data/user-stories.yaml` (every claim links to a public source) |
 | What is Mondo? | `src/pages/pages/what-is-mondo.md` |
 | Training Materials | `src/pages/pages/training-materials.md` |
 | Rare Diseases | `src/pages/pages/rare-disease.mdx` (Markdown, plus the `<RareOverlap />` chart) |
@@ -48,7 +49,6 @@ Every existing page URL keeps working. Retired pages redirect (see `astro.config
 - `/pages/editors/` and `/pages/howToMakeAGoodTermRequest/` go to Contribute (`/pages/contributors/`)
 - `/pages/outreach-calls/` goes to Community Calls (`/pages/community-calls/`)
 - `/pages/about/` goes to What is Mondo? (`/pages/what-is-mondo/`)
-- `/pages/users/` goes to the homepage
 - `/pages/faq/` goes to the FAQ in the Mondo documentation
 - `/pages/analysis/` goes to Rare Diseases
 - `/pages/disease-naming/` goes to the disease naming section of the editors guide
