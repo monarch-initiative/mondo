@@ -1,0 +1,54 @@
+---
+import Page from "../../layouts/Page.astro";
+import Icon from "../../components/Icon.astro";
+import { loadYaml, url } from "../../lib/data";
+
+interface Story { name: string; url: string; kind: string; story: string }
+const stories = loadYaml<Story[]>("user-stories.yaml");
+
+// Minimal Markdown for stories: links and inline code. Site-internal links get the base path.
+const md = (s: string) =>
+  s.trim()
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, text, href) => `<a href="${url(href)}">${text}</a>`);
+const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
+---
+<Page title="User stories" eyebrow="About" intro="How organisations use Mondo in their products, pipelines and data." wide>
+  <section class="us-intro">
+    <p>
+      Each story says where Mondo is used and links to the user's own documentation or announcement.
+      Using Mondo somewhere that should be on this page? <a href="https://github.com/monarch-initiative/mondo/issues/new">Tell us on the issue tracker</a>.
+    </p>
+  </section>
+
+  <ul class="grid stories">
+    {stories.map((s) => (
+      <li>
+        <article class="card story" aria-labelledby={`story-${host(s.url)}`}>
+          <span class="pill alt">{s.kind}</span>
+          <h2 id={`story-${host(s.url)}`}>{s.name}</h2>
+          <p set:html={md(s.story)} />
+          <a class="site" href={s.url}>{host(s.url)} <Icon name="external" size={14} /></a>
+        </article>
+      </li>
+    ))}
+  </ul>
+  <div class="end"></div>
+</Page>
+
+<style>
+  .us-intro { padding: 40px 0 8px; max-width: 760px; }
+  .us-intro p { margin: 0; font-size: 1.05rem; }
+  .stories { list-style: none; margin: 28px 0 0; padding: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 1024px) { .stories { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 700px) { .stories { grid-template-columns: 1fr; } }
+  .stories > li { display: flex; }
+  .story { display: flex; flex-direction: column; width: 100%; }
+  .story .pill { align-self: flex-start; }
+  .story h2 { font-size: 1.2rem; margin: 10px 0 8px; }
+  .story p { margin: 0 0 16px; font-size: 0.95rem; text-wrap: pretty; }
+  .story p :global(code) { font-size: 0.88em; }
+  .site { margin-top: auto; align-self: flex-start; font-size: 0.88rem; font-weight: 500; color: var(--teal-deep); }
+  .end { height: 72px; }
+</style>

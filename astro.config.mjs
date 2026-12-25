@@ -16,7 +16,6 @@ const redirects = {
   "/pages/analysis": "/pages/rare-disease/",
   "/pages/disease-naming": "https://mondo.readthedocs.io/en/latest/editors-guide/f-entities/#disease-naming",
   "/pages/howToMakeAGoodTermRequest": "/pages/contributors/",
-  "/pages/users": "/",
 };
 
 // Writes /sitemap.xml (every page except the redirects) and /feed.xml, the two files the old Jekyll site had.
